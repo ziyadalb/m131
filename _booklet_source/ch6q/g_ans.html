@@ -1,0 +1,424 @@
+<section class="page sol" id="p-ans1" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh" id="s-least"><span>الدرس 1 · السلايدات: أصغر عنصر</span><a class="back" href="#q-least">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الطبيعية</i></div><div class="v">\(\mathbb{N}\) has a least element, namely 1.<div class="ex2"><div class="a full">أصغر عدد طبيعي هو الواحد.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>المغلقة</i></div><div class="v">\([0, 1]\) has a least element, namely 0.<div class="ex2"><div class="a">القوس المربع يعني الصفر داخل المجموعة، وهو أصغر شي فيها.</div><div class="m">\(0 \in [0, 1]\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المفتوحة</i></div><div class="v">\((0, 1)\) has no least element: for every \(x \in (0, 1)\), \(\frac{x}{2} \in (0, 1)\) and \(\frac{x}{2} \lt x\).<div class="ex2"><div class="a">القوس العادي يعني الصفر برا. وأي عدد تختاره، نصه أصغر منه وداخل المجموعة.</div><div class="m">\(0 \lt \frac{x}{2} \lt x\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الكسور</i></div><div class="v">\(A\) has no least element: for every \(\frac{1}{n} \in A\), \(\frac{1}{n+1} \in A\) and \(\frac{1}{n+1} \lt \frac{1}{n}\).<div class="ex2"><div class="a">الكسور تصغر وتقرب من الصفر وما توصله. فأي كسر تختاره، الكسر اللي بعده أصغر منه.</div><div class="m">\(1, \frac{1}{2}, \frac{1}{3}, \ldots\)</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-wo"><span>الدرس 1 · السلايدات: الترتيب الحسن</span><a class="back" href="#q-wo">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>المنتهية</i></div><div class="v">\(\{2, 3, 6, 10\}\) is well-ordered, since every nonempty finite set of real numbers is well-ordered.<div class="ex2"><div class="a full">أي مجموعة جزئية منها فيها أعداد قليلة، ونشوف أصغرها على طول.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفترة</i></div><div class="v">\([0, 1]\) is not well-ordered, since \((0, 1)\) is a nonempty subset of \([0, 1]\) having no least element.<div class="ex2"><div class="a">صحيح إن لها أصغر عنصر، بس هذا ما يكفي. الشرط على كل مجموعة جزئية، والفترة المفتوحة داخلها وما لها أصغر عنصر.</div><div class="m">\((0, 1) \subseteq [0, 1]\)</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-61"><span>الدرس 1 · الخطة 6.1</span><a class="back" href="#q-61">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>لا</i></div><div class="v">Not well-ordered: \(T = \{x \in \mathbb{Q} : x \gt -10\}\) is a nonempty subset of \(S\) with no least element.<div class="ex2"><div class="a">الكسور اللي أكبر من سالب 10 تقرب منه وما لها أول. أي كسر تختاره، المتوسط بينه وبين سالب 10 كسر أصغر منه.</div><div class="m">\(-10 \lt \frac{r - 10}{2} \lt r\)</div></div></div></div>
+    <div class="r"><div class="l">(b)<i>نعم</i></div><div class="v">Well-ordered, since \(S\) is a nonempty finite set.<div class="ex2"><div class="a full">خمسة أعداد بس، فهي منتهية.</div></div></div></div>
+    <div class="r"><div class="l">(c)<i>لا</i></div><div class="v">Not well-ordered: \(T\) \(= \{x \in \mathbb{Q} : 0 \lt x \le 1\}\) is a nonempty subset of \(S\) with no least element.<div class="ex2"><div class="a">نفس فكرة الفترة المفتوحة: نص أي كسر موجب كسر موجب أصغر منه.</div><div class="m">\(0 \lt \frac{x}{2} \lt x\)</div></div></div></div>
+    <div class="r"><div class="l">(d)<i>نعم</i></div><div class="v">Well-ordered: every nonempty subset of \(S\) is a nonempty subset of \(\mathbb{N}\), so it has a least element by the Well-Ordering Principle.<div class="ex2"><div class="a full">الأعداد الأولية أعداد طبيعية. وأي مجموعة جزئية غير خالية من الطبيعية لها أصغر عنصر.</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-uniq"><span>الدرس 1 · السلايدات: أصغر عنصر وحيد</span><a class="back" href="#q-uniq">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v">Let \(m_1\) and \(m_2\) be least elements of \(A\).<div class="ex2"><div class="a full">عشان نثبت «وحيد»، نفرض فيه اثنين ونوري إنهم نفس العدد.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans2" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 1 · السلايدات: أصغر عنصر وحيد (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>نقارن</i></div><div class="v">Since \(m_1\) is a least element, \(m_2 \ge m_1\). Also, since \(m_2\) is a least element, \(m_1 \ge m_2\).<div class="ex2"><div class="a full">الأصغر أصغر من أو يساوي كل عنصر، والثاني واحد من العناصر. ونفس الشي بالعكس.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Therefore, \(m_1 = m_2\).<div class="ex2"><div class="a full">كل واحد أكبر من أو يساوي الثاني، فلازم يتساوون.</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-max"><span>الدرس 1 · توأم: أكبر عنصر وحيد</span><a class="back" href="#q-max">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v">Let \(M_1\) and \(M_2\) be largest elements of \(A\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نقارن</i></div><div class="v">Since \(M_1\) is a largest element and \(M_2 \in A\), \(M_2 \le M_1\). Since \(M_2\) is a largest element and \(M_1 \in A\), \(M_1 \le M_2\).<div class="ex2"><div class="a full">نفس برهان الأصغر بالضبط، بس الإشارة تنقلب.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Therefore, \(M_1 = M_2\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex1"><span>الدرس 2 · البنات، والسلايدات مثال 1</span><a class="back" href="#q-ex1">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1 = \frac{1 \cdot 2}{2}\), the formula holds for \(n = 1\).<div class="ex2"><div class="a">عوّض الواحد: اليسار واحد، واليمين واحد ضرب اثنين على اثنين.</div><div class="m">\(\frac{1 \cdot 2}{2} = 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 + 2 + \cdots + k = \frac{k(k+1)}{2}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 + 2 + \cdots + (k+1)\) \(= \frac{(k+1)(k+2)}{2}\).<div class="ex2"><div class="a">العدد اللي بعده يدخل في القوسين: يصير الحرف وزايد واحد، والحرف وزايد اثنين.</div><div class="m">\((k+1)\big((k+1)+1\big) = (k+1)(k+2)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 + 2 + \cdots + (k+1)\) \(= \big[1 + 2 + \cdots + k\big] + (k+1)\) \(= \frac{k(k+1)}{2} + (k+1)\) \(= \frac{k(k+1) + 2(k+1)}{2}\) \(= \frac{(k+1)(k+2)}{2}\).<div class="ex2"><div class="a">نفصل آخر حد، ونعوّض القوس من الفرض.</div><div class="m">\(\big[\ldots\big] = \frac{k(k+1)}{2}\)</div><div class="a">نوحّد المقام: آخر حد نضربه في اثنين فوق وتحت.</div><div class="m">\(k + 1 = \frac{2(k+1)}{2}\)</div><div class="a">وبعدها نطلّع العدد اللي بعده عامل مشترك من البسط.</div><div class="m">\(k(k+1) + 2(k+1) = (k+1)(k+2)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, \(1 + 2 + \cdots + n = \frac{n(n+1)}{2}\) for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-t1"><span>الدرس 2 · توأم: مجموع الزوجيات</span><a class="back" href="#q-t1">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(2 = 1 \cdot 2\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(2 + 4 + \cdots + 2k = k(k+1)\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(2 + 4 + \cdots + 2(k+1) = (k+1)(k+2)\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans3" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 2 · توأم: مجموع الزوجيات (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(2 + 4 + \cdots + 2(k+1)\) \(= \big[2 + 4 + \cdots + 2k\big] + 2(k+1)\) \(= k(k+1) + 2(k+1)\) \(= (k+1)(k+2)\).<div class="ex2"><div class="a">نفس الحركة: نفصل آخر حد، ونعوّض الفرض، ونطلّع العامل المشترك.</div><div class="m">\(k(k+1) + 2(k+1) = (k+1)(k+2)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-65"><span>الدرس 2 · الخطة 6.5</span><a class="back" href="#q-65">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1 = 2 \cdot 1^2 - 1\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 + 5 + 9 + \cdots + (4k-3) = 2k^2 - k\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 + 5 + 9 + \cdots + (4k+1)\) \(= 2(k+1)^2 - (k+1)\).<div class="ex2"><div class="a">آخر حد: أربعة في العدد اللي بعده، ناقص ثلاثة.</div><div class="m">\(4(k+1) - 3 = 4k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 + 5 + \cdots + (4k+1)\) \(= \big[1 + 5 + \cdots + (4k-3)\big] + (4k+1)\) \(= 2k^2 - k + 4k + 1\) \(= 2k^2 + 3k + 1\). Also, \(2(k+1)^2 - (k+1)\) \(= 2k^2 + 4k + 2 - k - 1\) \(= 2k^2 + 3k + 1\).<div class="ex2"><div class="a">التريك: لو ما عرفت ترتّب الناتج، فك الطرف اليمين للمطلوب لحاله، وشوف إن الاثنين نفس الشي.</div><div class="m">\(2k^2 + 3k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-t2"><span>الدرس 2 · توأم: مجموع المربعات</span><a class="back" href="#q-t2">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1^2 = \frac{1 \cdot 2 \cdot 3}{6}\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1^2 + 2^2 + \cdots + k^2\) \(= \frac{k(k+1)(2k+1)}{6}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1^2 + 2^2 + \cdots + (k+1)^2\) \(= \frac{(k+1)(k+2)(2k+3)}{6}\).<div class="ex2"><div class="a">في الطرف اليمين كل حرف يصير العدد اللي بعده. وضعفه وزايد واحد يطلع ضعف الحرف وزايد ثلاثة.</div><div class="m">\(2(k+1) + 1 = 2k + 3\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1^2 + \cdots + (k+1)^2\) \(= \frac{k(k+1)(2k+1)}{6} + (k+1)^2\) \(= \frac{(k+1)\big[k(2k+1) + 6(k+1)\big]}{6}\) \(= \frac{(k+1)(2k^2 + 7k + 6)}{6}\) \(= \frac{(k+1)(k+2)(2k+3)}{6}\).<div class="ex2"><div class="a">بعد التعويض نوحّد المقام بستة، ونطلّع العدد اللي بعده عامل مشترك.</div><div class="m">\((k+1)^2 = \frac{6(k+1)(k+1)}{6}\)</div><div class="a">وبعدها نحلّل اللي داخل القوس. تقدر تتأكد بالضرب.</div><div class="m">\((k+2)(2k+3) = 2k^2 + 7k + 6\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-t3"><span>الدرس 2 · توأم: مجموع حاصل ضرب عددين</span><a class="back" href="#q-t3">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1 \cdot 2\) \(= \frac{1 \cdot 2 \cdot 3}{3}\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 \cdot 2 + \cdots + k(k+1)\) \(= \frac{k(k+1)(k+2)}{3}\) for a positive integer \(k\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans4" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 2 · توأم: مجموع حاصل ضرب عددين (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 \cdot 2 + \cdots + (k+1)(k+2)\) \(= \frac{(k+1)(k+2)(k+3)}{3}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 \cdot 2 + \cdots + (k+1)(k+2)\) \(= \frac{k(k+1)(k+2)}{3} + (k+1)(k+2)\) \(= \frac{(k+1)(k+2)(k+3)}{3}\).<div class="ex2"><div class="a">القوسين موجودين في الحدين، فنطلّعهم مرة وحدة، ويبقى ثلث الحرف وزايد واحد.</div><div class="m">\((k+1)(k+2)\big[\frac{k}{3} + 1\big] = (k+1)(k+2) \cdot \frac{k+3}{3}\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex2"><span>الدرس 2 · السلايدات مثال 2</span><a class="back" href="#q-ex2">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(\frac{1}{2 \cdot 3}\) \(= \frac{1}{6}\) \(= \frac{1}{2 \cdot 1 + 4}\), the formula holds for \(n = 1\).<div class="ex2"><div class="a full">عند الواحد المجموع فيه أول كسر بس.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(\frac{1}{2 \cdot 3} + \cdots + \frac{1}{(k+1)(k+2)}\) \(= \frac{k}{2k+4}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(\frac{1}{2 \cdot 3} + \cdots + \frac{1}{(k+2)(k+3)}\) \(= \frac{k+1}{2k+6}\).<div class="ex2"><div class="a">في آخر كسر كل قوس يزيد واحد. وفي اليمين: ضعف العدد اللي بعده وزايد أربعة.</div><div class="m">\(2(k+1) + 4 = 2k + 6\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(\frac{1}{2 \cdot 3} + \cdots + \frac{1}{(k+2)(k+3)}\) \(= \frac{k}{2(k+2)} + \frac{1}{(k+2)(k+3)}\) \(= \frac{k(k+3) + 2}{2(k+2)(k+3)}\) \(= \frac{(k+1)(k+2)}{2(k+2)(k+3)}\) \(= \frac{k+1}{2k+6}\).<div class="ex2"><div class="a">بعد التعويض نكتب المقام الأول ضعف القوس، عشان يبان المشترك.</div><div class="m">\(2k + 4 = 2(k+2)\)</div><div class="a">نوحّد المقامات: الكسر الأول ناقصه القوس الثاني، والكسر الثاني ناقصه الاثنين.</div><div class="m">\(\frac{k(k+3) + 2}{2(k+2)(k+3)}\)</div><div class="a">نفك البسط ونحلّله، ونشطب القوس اللي فوق وتحت.</div><div class="m">\(k^2 + 3k + 2 = (k+1)(k+2)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-611"><span>الدرس 2 · الخطة 6.11</span><a class="back" href="#q-611">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(\frac{1}{3 \cdot 4}\) \(= \frac{1}{12}\) \(= \frac{1}{3 \cdot 1 + 9}\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(\frac{1}{3 \cdot 4} + \cdots + \frac{1}{(k+2)(k+3)}\) \(= \frac{k}{3k+9}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(\frac{1}{3 \cdot 4} + \cdots + \frac{1}{(k+3)(k+4)}\) \(= \frac{k+1}{3k+12}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(\frac{1}{3 \cdot 4} + \cdots + \frac{1}{(k+3)(k+4)}\) \(= \frac{k}{3(k+3)} + \frac{1}{(k+3)(k+4)}\) \(= \frac{k(k+4) + 3}{3(k+3)(k+4)}\) \(= \frac{(k+1)(k+3)}{3(k+3)(k+4)}\) \(= \frac{k+1}{3k+12}\).<div class="ex2"><div class="a">نفس خطوات مثال 2 بالضبط: المقام الأول ثلاثة أضعاف القوس، ونوحّد، ونحلّل، ونشطب.</div><div class="m">\(k^2 + 4k + 3 = (k+1)(k+3)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-64b"><span>الدرس 2 · الخطة 6.4 الجزء 2: بطريقة الجمع</span><a class="back" href="#q-64b">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>مرتين</i></div><div class="v">Let \(S = 1 + 3 + 5 + \cdots + (2n-1)\). Then also \(S = (2n-1) + (2n-3) + \cdots + 1\).<div class="ex2"><div class="a full">نكتب نفس المجموع مرتين: مرة من الأول، ومرة من الآخر.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans5" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 2 · الخطة 6.4 الجزء 2: بطريقة الجمع (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>نجمع</i></div><div class="v">Adding the two sums term by term, \(2S = 2n + 2n + \cdots + 2n\), where there are \(n\) terms.<div class="ex2"><div class="a">كل حدين فوق بعض مجموعهم ضعف الحرف. وعدد الحدود هو الحرف نفسه.</div><div class="m">\(1 + (2n-1) = 2n,\ \ 3 + (2n-3) = 2n\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">So \(2S = n \cdot 2n = 2n^2\), and therefore \(S = n^2\).<div class="ex2"><div class="a full">نقسم الطرفين على اثنين.</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-613"><span>الدرس 2 · الكتاب 6.13: حاصل ضرب</span><a class="back" href="#q-613">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1 = \frac{2!}{2^1 \cdot 1!}\), the formula holds for \(n = 1\).<div class="ex2"><div class="a">مضروب العدد: ضرب كل الأعداد من الواحد لين العدد. مضروب الاثنين اثنين.</div><div class="m">\(\frac{2!}{2 \cdot 1!} = \frac{2}{2} = 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 \cdot 3 \cdot 5 \cdots (2k-1)\) \(= \frac{(2k)!}{2^k \cdot k!}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 \cdot 3 \cdot 5 \cdots (2k+1)\) \(= \frac{(2k+2)!}{2^{k+1} \cdot (k+1)!}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 \cdot 3 \cdots (2k+1)\) \(= \big[1 \cdot 3 \cdots (2k-1)\big](2k+1)\) \(= \frac{(2k)!\,(2k+1)}{2^k \cdot k!}\) \(= \frac{(2k+1)!}{2^k \cdot k!} \cdot \frac{2k+2}{2(k+1)}\) \(= \frac{(2k+2)!}{2^{k+1} \cdot (k+1)!}\).<div class="ex2"><div class="a">هنا ضرب، فنفصل آخر عامل ونضربه في الفرض.</div><div class="m">\(\big[\ldots\big](2k+1)\)</div><div class="a">مضروب ضعف الحرف ضرب العدد اللي بعده، يطلع مضروب اللي بعده.</div><div class="m">\((2k)!\,(2k+1) = (2k+1)!\)</div><div class="a">التريك: نضرب فوق وتحت في نفس العدد، يعني نضرب في كسر يساوي واحد.</div><div class="m">\(\frac{2k+2}{2(k+1)} = 1\)</div><div class="a">فوق: المضروب يكمل للعدد اللي بعده.</div><div class="m">\((2k+1)!\,(2k+2) = (2k+2)!\)</div><div class="a">وتحت: الاثنين تزيد الأس واحد، والعدد اللي بعده يكمّل مضروبه.</div><div class="m">\(2^k \cdot 2 = 2^{k+1},\ \ k!\,(k+1) = (k+1)!\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-611b"><span>الدرس 3 · الكتاب 6.11</span><a class="back" href="#q-611b">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. When \(n = 0\), \(2^{2n} - 1 = 0\). Since \(3 \mid 0\), the statement is true for \(n = 0\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(3 \mid (2^{2k} - 1)\), where \(k\) is a nonnegative integer.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(3 \mid (2^{2k+2} - 1)\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Since \(3 \mid (2^{2k} - 1)\), \(2^{2k} - 1 = 3x\) for some integer \(x\), so \(2^{2k} = 3x + 1\). Then \(2^{2k+2} - 1\) \(= 4 \cdot 2^{2k} - 1\) \(= 4(3x + 1) - 1\) \(= 12x + 3\) \(= 3(4x + 1)\).<div class="ex2"><div class="a">نفس خطوات مثال 5: الأس زاد اثنين، فنضرب في اثنين تربيع، يعني أربعة.</div><div class="m">\(2^{2k+2} = 2^2 \cdot 2^{2k}\)</div><div class="a">وأربعة ناقص واحد تطلع ثلاثة، فنطلّع الثلاثة عامل مشترك.</div><div class="m">\(12x + 3 = 3(4x + 1)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">Since \(4x + 1 \in \mathbb{Z}\), \(3 \mid (2^{2k+2} - 1)\). By the Principle of Mathematical Induction, \(3 \mid (2^{2n} - 1)\) for every nonnegative integer \(n\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans6" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh" id="s-616"><span>الدرس 3 · الخطة 6.16</span><a class="back" href="#q-616">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. When \(n = 1\), \(3^{4n+1} - 5^{2n-1}\) \(= 3^5 - 5\) \(= 238\) \(= 7 \cdot 34\). So the statement is true for \(n = 1\).<div class="ex2"><div class="a">ثلاثة أس خمسة تساوي 243، وناقص خمسة تطلع 238، وهي سبعة ضرب 34.</div><div class="m">\(3^5 = 243\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(7 \mid (3^{4k+1} - 5^{2k-1})\) for a positive integer \(k\). Then \(3^{4k+1} - 5^{2k-1} = 7x\) for some integer \(x\), so \(3^{4k+1} = 7x + 5^{2k-1}\).<div class="ex2"><div class="a full">فيه أسين، فنطلّع الأول من الفرض ونخلي الثاني معه.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(7 \mid (3^{4k+5} - 5^{2k+1})\).<div class="ex2"><div class="a">الأس الأول زاد أربعة، والثاني زاد اثنين.</div><div class="m">\(4(k+1) + 1 = 4k + 5,\ \ 2(k+1) - 1 = 2k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(3^{4k+5} - 5^{2k+1}\) \(= 3^4 \cdot 3^{4k+1} - 5^2 \cdot 5^{2k-1}\) \(= 81(7x + 5^{2k-1}) - 25 \cdot 5^{2k-1}\) \(= 7 \cdot 81x + 56 \cdot 5^{2k-1}\) \(= 7(81x + 8 \cdot 5^{2k-1})\).<div class="ex2"><div class="a">نفصل كل أس: ثلاثة أس أربعة تساوي 81، وخمسة تربيع 25.</div><div class="m">\(3^4 = 81,\ \ 5^2 = 25\)</div><div class="a">بعد التعويض يبقى 81 ناقص 25 من نفس الحد، وتطلع 56، وهي سبعة ضرب ثمانية.</div><div class="m">\(81 - 25 = 56 = 7 \cdot 8\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">Since \(81x + 8 \cdot 5^{2k-1} \in \mathbb{Z}\), \(7 \mid (3^{4k+5} - 5^{2k+1})\). By the Principle of Mathematical Induction, the statement is true for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex3"><span>الدرس 3 · السلايدات مثال 3</span><a class="back" href="#q-ex3">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. The inequality holds for \(n = 0\) since \(2^0 = 1 \gt 0\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(2^k \gt k\), where \(k\) is a nonnegative integer.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(2^{k+1} \gt k + 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الصفر</i></div><div class="v">When \(k = 0\), we have \(2^{k+1} = 2 \gt 1 = k + 1\).<div class="ex2"><div class="a full">السلسلة الجاية تحتاج الحرف واحد أو أكبر، فالصفر نتحقق منه لحاله.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">We therefore assume that \(k \ge 1\). Then \(2^{k+1}\) \(= 2 \cdot 2^k\) \(\gt 2k\) \(= k + k\) \(\ge k + 1\).<div class="ex2"><div class="a">نفصل الأس، ونستخدم الفرض. وضعف الحرف هو الحرف مرتين، والثاني أكبر من أو يساوي واحد.</div><div class="m">\(k + k \ge k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, \(2^n \gt n\) for every nonnegative integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-622"><span>الدرس 3 · الخطة 6.22</span><a class="back" href="#q-622">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(3^1 = 3 \gt 1 = 1^2\), the inequality holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(3^k \gt k^2\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(3^{k+1} \gt (k+1)^2\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الواحد</i></div><div class="v">When \(k = 1\), \(3^{k+1} = 9 \gt 4 = (k+1)^2\).<div class="ex2"><div class="a full">السلسلة تحتاج الحرف اثنين أو أكبر، فالواحد نتحقق منه لحاله.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans7" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 3 · الخطة 6.22 (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">So assume that \(k \ge 2\). Then \(3^{k+1}\) \(= 3 \cdot 3^k\) \(\gt 3k^2\) \(= k^2 + k^2 + k^2\) \(\ge k^2 + 2k + 2k\) \(\ge k^2 + 2k + 4\) \(\gt k^2 + 2k + 1\) \(= (k+1)^2\).<div class="ex2"><div class="a">ثلاثة أضعاف المربع نكتبها ثلاث مربعات، ونخلي الأول زي ما هو.</div><div class="m">\(3k^2 = k^2 + k^2 + k^2\)</div><div class="a">والحرف اثنين أو أكبر، فمربعه أكبر من أو يساوي ضعفه، وضعفه أكبر من أو يساوي أربعة.</div><div class="m">\(k^2 \ge 2k,\ \ 2k \ge 4\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, \(3^n \gt n^2\) for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-627"><span>الدرس 3 · الخطة 6.27</span><a class="back" href="#q-627">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(1 \le 2 - \frac{1}{1} = 1\), the inequality holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 + \frac{1}{4} + \cdots + \frac{1}{k^2}\) \(\le 2 - \frac{1}{k}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 + \frac{1}{4} + \cdots + \frac{1}{(k+1)^2}\) \(\le 2 - \frac{1}{k+1}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 + \frac{1}{4} + \cdots + \frac{1}{(k+1)^2}\) \(\le 2 - \frac{1}{k} + \frac{1}{(k+1)^2}\) \(= 2 - \frac{k^2 + k + 1}{k(k+1)^2}\) \(\lt 2 - \frac{k^2 + k}{k(k+1)^2}\) \(= 2 - \frac{1}{k+1}\).<div class="ex2"><div class="a">نفصل آخر حد، ونعوّض الفرض. هنا تجي «أصغر من أو يساوي».</div><div class="m">\(\big[\ldots\big] \le 2 - \frac{1}{k}\)</div><div class="a">اللي ننقصه من الاثنين نخليه كسر واحد بمقام موحّد.</div><div class="m">\(\frac{1}{k} - \frac{1}{(k+1)^2} = \frac{k^2 + k + 1}{k(k+1)^2}\)</div><div class="a">التريك: لو صغّرنا البسط ننقص أقل، فالناتج يكبر. وبعدها الكسر يختصر.</div><div class="m">\(\frac{k^2 + k}{k(k+1)^2} = \frac{k(k+1)}{k(k+1)^2} = \frac{1}{k+1}\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the inequality holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-619"><span>الدرس 3 · الخطة 6.19</span><a class="back" href="#q-619">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. For \(n = 2\), the implication is the given fact: if \(x_1 x_2 = 0\), then \(x_1 = 0\) or \(x_2 = 0\).<div class="ex2"><div class="a full">الجملة تبدأ من الاثنين، وحالة الاثنين معطاة في السؤال.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an integer \(k \ge 2\) that if \(x_1, x_2, \ldots, x_k\) are any \(k\) real numbers with \(x_1 x_2 \cdots x_k = 0\), then at least one of them is 0.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">Let \(x_1, x_2, \ldots, x_{k+1}\) be real numbers with \(x_1 x_2 \cdots x_{k+1} = 0\). We show that at least one of them is 0.</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \((x_1 x_2 \cdots x_k)\, x_{k+1} = 0\). By the fact for two numbers, \(x_1 x_2 \cdots x_k = 0\) or \(x_{k+1} = 0\). If \(x_{k+1} = 0\), we are done. If \(x_1 x_2 \cdots x_k = 0\), then by the inductive hypothesis, \(x_i = 0\) for some \(i\) with \(1 \le i \le k\).<div class="ex2"><div class="a">التريك: نشوف حاصل الضرب كعددين بس: الكبير بين القوسين، وآخر واحد.</div><div class="m">\((x_1 \cdots x_k) \cdot x_{k+1}\)</div><div class="a full">حالة الاثنين تقول واحد منهم صفر. لو آخر واحد خلصنا، ولو القوس نستخدم الفرض.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the implication is true for every integer \(n \ge 2\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans8" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh" id="s-pa"><span>الدرس 3 · السلايدات: عدد المجموعات الجزئية</span><a class="back" href="#q-pa">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. If \(|A| = 0\), then \(A = \emptyset\), so \(\mathcal{P}(A) = \{\emptyset\}\) and \(|\mathcal{P}(A)| = 1 = 2^0\).<div class="ex2"><div class="a full">المجموعة الخالية لها مجموعة جزئية وحدة: نفسها.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that if \(B\) is any set with \(|B| = k\) for some nonnegative integer \(k\), then \(|\mathcal{P}(B)| = 2^k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">Let \(C = \{c_1, c_2, \ldots, c_{k+1}\}\). We show that \(|\mathcal{P}(C)| = 2^{k+1}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">By the inductive hypothesis, there are \(2^k\) subsets of \(\{c_1, \ldots, c_k\}\), that is, \(2^k\) subsets of \(C\) not containing \(c_{k+1}\). Every subset of \(C\) containing \(c_{k+1}\) is \(D \cup \{c_{k+1}\}\), where \(D \subseteq \{c_1, \ldots, c_k\}\), and again there are \(2^k\) such subsets. So \(|\mathcal{P}(C)| = 2^k + 2^k = 2^{k+1}\).<div class="ex2"><div class="a full">نقسم المجموعات الجزئية قسمين: اللي ما فيها آخر عنصر، واللي فيها.</div><div class="a">اللي ما فيها مجموعات جزئية من المجموعة بدون آخر عنصر، وعددها من الفرض. واللي فيها نفس العدد، لأن كل وحدة منها وحدة من الأولى وزايد آخر عنصر.</div><div class="m">\(2^k + 2^k = 2 \cdot 2^k = 2^{k+1}\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, if \(|A| = n\), then \(|\mathcal{P}(A)| = 2^n\) for every nonnegative integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-614"><span>الدرس 3 · الكتاب 6.14</span><a class="back" href="#q-614">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. For \(n = 2\): if \(x = 2a\), then \(x^2 = 2(2a^2)\) is even; if \(x = 2a + 1\), then \(x^2 = 2(2a^2 + 2a) + 1\) is odd. So \(x^2\) is even if and only if \(x\) is even.<div class="ex2"><div class="a full">نشيّك الحالتين: الزوجي مربعه زوجي، والفردي مربعه فردي. فالمربع زوجي بالضبط لما العدد زوجي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an integer \(k \ge 2\) that \(x^k\) is even if and only if \(x\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(x^{k+1}\) is even if and only if \(x\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الاتجاه 1</i></div><div class="v">If \(x\) is even, then \(x = 2a\), so \(x^{k+1} = 2(2^k a^{k+1})\) is even.<div class="ex2"><div class="a">الزوجي أس أي عدد يظل زوجي: نطلّع منه اثنين.</div><div class="m">\((2a)^{k+1} = 2 \cdot 2^k a^{k+1}\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الاتجاه 2</i></div><div class="v">If \(x\) is odd, then \(x^k\) is odd by the inductive hypothesis, so \(x^{k+1} = x \cdot x^k\) is a product of two odd integers, which is odd.<div class="ex2"><div class="a">هذا عكس النقيض: نثبت إن الفردي يعطي فردي. والفرض يقول الأس الأصغر فردي، وفردي ضرب فردي يطلع فردي.</div><div class="m">\(x^{k+1} = x \cdot x^k\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">Hence \(x^{k+1}\) is even if and only if \(x\) is even. By the Principle of Mathematical Induction, the result holds for every integer \(n \ge 2\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-615"><span>الدرس 3 · الكتاب 6.15</span><a class="back" href="#q-615">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. For \(n = 2\), \(\overline{A_1 \cup A_2}\) \(= \overline{A_1} \cap \overline{A_2}\) is De Morgan's law.<div class="ex2"><div class="a full">حالة المجموعتين هي قانون دي مورغان اللي درسناه.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an integer \(k \ge 2\) that \(\overline{A_1 \cup \cdots \cup A_k}\) \(= \overline{A_1} \cap \cdots \cap \overline{A_k}\) for any \(k\) sets.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">Let \(A_1, \ldots, A_{k+1}\) be sets. We show that \(\overline{A_1 \cup \cdots \cup A_{k+1}}\) \(= \overline{A_1} \cap \cdots \cap \overline{A_{k+1}}\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans9" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 3 · الكتاب 6.15 (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(\overline{A_1 \cup \cdots \cup A_{k+1}}\) \(= \overline{(A_1 \cup \cdots \cup A_k) \cup A_{k+1}}\) \(= \overline{A_1 \cup \cdots \cup A_k} \cap \overline{A_{k+1}}\) \(= (\overline{A_1} \cap \cdots \cap \overline{A_k}) \cap \overline{A_{k+1}}\).<div class="ex2"><div class="a">نفس تريك 6.19: نشوف الاتحاد الكبير كمجموعتين بس، ونطبّق قانون الاثنين.</div><div class="m">\(\overline{X \cup Y} = \overline{X} \cap \overline{Y}\)</div><div class="a full">وبعدها نعوّض اللي بين القوسين من الفرض.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the result holds for every integer \(n \ge 2\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex9"><span>الدرس 3 · السلايدات مثال 9: أصغر مثال مضاد</span><a class="back" href="#q-ex9">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v">Assume, to the contrary, that there are positive integers \(n\) such that \(6 \nmid (n^3 - n)\). Then there is a smallest such positive integer; call it \(m\).<div class="ex2"><div class="a full">نفرض إن فيه أعداد تخرب، وناخذ أصغرها. وهو موجود بسبب الترتيب الحسن.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>مو صغير</i></div><div class="v">If \(n = 1\), then \(n^3 - n = 0\); if \(n = 2\), then \(n^3 - n = 6\). Since \(6 \mid 0\) and \(6 \mid 6\), \(m \ge 3\). So we can write \(m = k + 2\), where \(1 \le k \lt m\).<div class="ex2"><div class="a full">الواحد والاثنين يمشون، فأصغر عدد يخرب ثلاثة أو أكبر. فنكتبه عدد أصغر منه وزايد اثنين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>نحسب</i></div><div class="v">Observe that \(m^3 - m\) \(= (k+2)^3 - (k+2)\) \(= (k^3 + 6k^2 + 12k + 8) - (k + 2)\) \(= (k^3 - k) + (6k^2 + 12k + 6)\).<div class="ex2"><div class="a">نفك المكعب، ونرتّب عشان يطلع نفس التعبير للعدد الأصغر.</div><div class="m">\((k+2)^3 = k^3 + 6k^2 + 12k + 8\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الأصغر</i></div><div class="v">Since \(k \lt m\), \(6 \mid (k^3 - k)\). Hence \(k^3 - k = 6x\) for some integer \(x\). So \(m^3 - m\) \(= 6x + 6(k^2 + 2k + 1)\) \(= 6(x + k^2 + 2k + 1)\).<div class="ex2"><div class="a full">العدد الأصغر أصغر من أصغر عدد يخرب، فهو يمشي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>تناقض</i></div><div class="v">Since \(x + k^2 + 2k + 1\) is an integer, \(6 \mid (m^3 - m)\), which produces a contradiction.</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex10"><span>الدرس 3 · السلايدات مثال 10: أصغر مثال مضاد</span><a class="back" href="#q-ex10">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v">Assume, to the contrary, that there are nonnegative integers \(n\) for which \(3 \nmid (2^{2n} - 1)\). Let \(m\) be the smallest such integer.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>مو صفر</i></div><div class="v">Since \(3 \mid (2^{2n} - 1)\) when \(n = 0\), \(m \ge 1\). So \(m = k + 1\), where \(0 \le k \lt m\). Thus \(3 \mid (2^{2k} - 1)\), so \(2^{2k} = 3x + 1\) for some integer \(x\).<div class="ex2"><div class="a full">الصفر يمشي، فأصغر عدد يخرب واحد أو أكبر. واللي قبله يمشي لأنه أصغر منه.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>نحسب</i></div><div class="v">Observe that \(2^{2m} - 1\) \(= 2^{2k+2} - 1\) \(= 4 \cdot 2^{2k} - 1\) \(= 4(3x + 1) - 1\) \(= 12x + 3\) \(= 3(4x + 1)\).<div class="ex2"><div class="a full">نفس حساب الاستقراء بالضبط. الفرق بس في الكلام اللي قبله.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>تناقض</i></div><div class="v">Since \(4x + 1\) is an integer, \(3 \mid (2^{2m} - 1)\), which produces a contradiction.</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex7"><span>الدرس 4 · السلايدات مثال 7</span><a class="back" href="#q-ex7">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(a_1 = 1 = 1^2\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an arbitrary positive integer \(k\) that \(a_i = i^2\) for every integer \(i\) with \(1 \le i \le k\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans10" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 4 · السلايدات مثال 7 (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(a_{k+1} = (k+1)^2\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الواحد</i></div><div class="v">Since \(a_2 = 4\), it follows that \(a_{k+1} = (k+1)^2\) when \(k = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">Thus, we may assume that \(k \ge 2\). Hence \(k + 1 \ge 3\) and so \(a_{k+1}\) \(= 2a_k - a_{k-1} + 2\) \(= 2k^2 - (k-1)^2 + 2\) \(= 2k^2 - (k^2 - 2k + 1) + 2\) \(= k^2 + 2k + 1\) \(= (k+1)^2\).<div class="ex2"><div class="a">نفس سؤال نوفمبر: القانون، وبعدها الفرض مرتين. وانتبه للسالب قدام القوس: يقلب كل اللي داخله.</div><div class="m">\(-(k^2 - 2k + 1) = -k^2 + 2k - 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Strong Principle of Mathematical Induction, \(a_n = n^2\) for all \(n \in \mathbb{N}\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-t5"><span>الدرس 4 · توأم: متتابعة قوى الاثنين</span><a class="back" href="#q-t5">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(1)<i>أوجد</i></div><div class="v">\(a_3 = a_2 + 2a_1 = 4 + 4 = 8\) and \(a_4 = a_3 + 2a_2 = 8 + 8 = 16\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(a_1 = 2 = 2^1\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an arbitrary positive integer \(k\) that \(a_i = 2^i\) for every integer \(i\) with \(1 \le i \le k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(a_{k+1} = 2^{k+1}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الواحد</i></div><div class="v">Since \(a_2 = 4 = 2^2\), the formula holds when \(k = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">So assume that \(k \ge 2\). Then \(k + 1 \ge 3\), and so \(a_{k+1}\) \(= a_k + 2a_{k-1}\) \(= 2^k + 2 \cdot 2^{k-1}\) \(= 2^k + 2^k\) \(= 2^{k+1}\).<div class="ex2"><div class="a">اثنين ضرب اثنين أس العدد اللي قبل: الأس يزيد واحد.</div><div class="m">\(2 \cdot 2^{k-1} = 2^k\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Strong Principle of Mathematical Induction, \(a_n = 2^n\) for all \(n \in \mathbb{N}\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-633"><span>الدرس 4 · الخطة 6.33</span><a class="back" href="#q-633">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نخمّن</i></div><div class="v">Since \(a_1 = 1\), \(a_2 = 2\), \(a_3 = 4\) and \(a_4 = 8\), we conjecture that \(a_n = 2^{n-1}\) for every positive integer \(n\).<div class="ex2"><div class="a">كل حد ضعف اللي قبله، فهي قوى الاثنين: الأس أقل من رقم الحد بواحد.</div><div class="m">\(2^0, 2^1, 2^2, 2^3\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الأساس</i></div><div class="v">We verify this by induction. Since \(a_1 = 1 = 2^0\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الفرض</i></div><div class="v">Assume that \(a_k = 2^{k-1}\) for a positive integer \(k\).<div class="ex2"><div class="a full">هنا الفرض العادي يكفي، لأن القانون يستخدم حد واحد قبل.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Since \(k + 1 \ge 2\), \(a_{k+1} = 2a_k = 2 \cdot 2^{k-1} = 2^k\).</div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, \(a_n = 2^{n-1}\) for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-636"><span>الدرس 4 · الخطة 6.36: فيبوناتشي</span><a class="back" href="#q-636">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>القانون</i></div><div class="v">\(F_1 = F_2 = 1\) and \(F_n = F_{n-1} + F_{n-2}\) for \(n \ge 3\).<div class="ex2"><div class="a">كل حد مجموع اللي قبله واللي قبل قبله.</div><div class="m">\(1, 1, 2, 3, 5, 8\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans11" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 4 · الخطة 6.36: فيبوناتشي (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(b)<i>الفكرة</i></div><div class="v">We show by induction on \(k \ge 1\) that \(F_{3k-2}\) and \(F_{3k-1}\) are odd and \(F_{3k}\) is even.<div class="ex2"><div class="a full">التريك: الزوجية تتكرر كل ثلاث حدود: فردي، فردي، زوجي. فنثبت كل ثلاثة مع بعض.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">For \(k = 1\): \(F_1 = 1\) and \(F_2 = 1\) are odd, and \(F_3 = 2\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الخطوة</i></div><div class="v">Assume that \(F_{3k-2}\) and \(F_{3k-1}\) are odd and \(F_{3k}\) is even. Then \(F_{3k+1} = F_{3k} + F_{3k-1}\) is odd, \(F_{3k+2} = F_{3k+1} + F_{3k}\) is odd, and \(F_{3k+3} = F_{3k+2} + F_{3k+1}\) is even.<div class="ex2"><div class="a full">زوجي وفردي يطلع فردي، وفردي وزوجي فردي، وفردي وفردي زوجي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, this holds for every \(k \ge 1\). Since every positive integer \(n\) is \(3k - 2\), \(3k - 1\) or \(3k\) for some \(k \ge 1\), \(F_n\) is even if and only if \(n = 3k\). That is, \(2 \mid F_n\) if and only if \(3 \mid n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-ex8"><span>الدرس 4 · السلايدات مثال 8</span><a class="back" href="#q-ex8">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(8 = 3 \cdot 1 + 5 \cdot 1\), the statement is true for \(n = 8\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for each integer \(i\) with \(8 \le i \le k\), where \(k \ge 8\) is an arbitrary integer, that there are nonnegative integers \(s\) and \(t\) such that \(i = 3s + 5t\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that there are nonnegative integers \(x\) and \(y\) such that \(k + 1 = 3x + 5y\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>9 و10</i></div><div class="v">Since \(9 = 3 \cdot 3 + 5 \cdot 0\) and \(10 = 3 \cdot 0 + 5 \cdot 2\), this is true if \(k + 1 = 9\) and \(k + 1 = 10\).<div class="ex2"><div class="a">الخطوة بتطرح ثلاثة. فلو العدد 9 أو 10، يطلع أصغر من 8 والفرض ما يشمله. فنتحقق منها لحالها.</div><div class="m">\(9 - 3 = 6,\ \ 10 - 3 = 7\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">Hence, we may assume that \(k + 1 \ge 11\). Thus, \(8 \le (k+1) - 3 \lt k\). By the induction hypothesis, there are nonnegative integers \(a\) and \(b\) such that \((k+1) - 3 = 3a + 5b\), and so \(k + 1 = 3(a+1) + 5b\).<div class="ex2"><div class="a">العدد ناقص ثلاثة بين 8 والحرف، فالفرض يشمله. وبعدها نرجّع الثلاثة: تزيد الأول واحد.</div><div class="m">\(x = a + 1,\ \ y = b\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Strong Principle of Mathematical Induction, the statement is true for every integer \(n \ge 8\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-623"><span>الدرس 4 · الكتاب 6.23</span><a class="back" href="#q-623">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. For \(n = 1\), \(r + \frac{1}{r}\) is an integer by assumption.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for a positive integer \(k\) that \(r^i + \frac{1}{r^i}\) is an integer for every integer \(i\) with \(1 \le i \le k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الواحد</i></div><div class="v">If \(k = 1\), then \(r^2 + \frac{1}{r^2}\) \(= \big(r + \frac{1}{r}\big)^2 - 2\) is an integer.<div class="ex2"><div class="a">مربع المجموع فيه اثنين زيادة: ضعف حاصل ضرب العدد في مقلوبه.</div><div class="m">\(\big(r + \frac{1}{r}\big)^2 = r^2 + 2 + \frac{1}{r^2}\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans12" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الدرس 4 · الكتاب 6.23 (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">If \(k \ge 2\), then \(\big(r^k + \frac{1}{r^k}\big)\big(r + \frac{1}{r}\big)\) \(= r^{k+1} + \frac{1}{r^{k+1}} + r^{k-1} + \frac{1}{r^{k-1}}\). So \(r^{k+1} + \frac{1}{r^{k+1}}\) \(= \big(r^k + \frac{1}{r^k}\big)\big(r + \frac{1}{r}\big) - \big(r^{k-1} + \frac{1}{r^{k-1}}\big)\), which is an integer by the inductive hypothesis.<div class="ex2"><div class="a full">التريك: نضرب حالة الحرف في حالة الواحد. يطلع اللي نبيه، وزايد حالة العدد اللي قبل.</div><div class="a full">وكل اللي في الطرف اليمين أعداد صحيحة من الفرض. والصحيح ضرب صحيح ناقص صحيح يطلع صحيح.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Strong Principle of Mathematical Induction, \(r^n + \frac{1}{r^n}\) is an integer for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-m14"><span>الاختبار · 1.4</span><a class="back" href="#q-m14">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">The statement is true. We proceed by induction. Since \(1 = \frac{1 \cdot 2}{2}\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(1 + 4 + \cdots + (3k - 2)\) \(= \frac{k(3k-1)}{2}\) for a positive integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(1 + 4 + \cdots + (3k + 1)\) \(= \frac{(k+1)(3k+2)}{2}\).<div class="ex2"><div class="a">آخر حد: ثلاثة في العدد اللي بعده ناقص اثنين. وفي اليمين: ثلاثة في العدد اللي بعده ناقص واحد.</div><div class="m">\(3(k+1) - 2 = 3k + 1,\ \ 3(k+1) - 1 = 3k + 2\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(1 + 4 + \cdots + (3k+1)\) \(= \big[1 + 4 + \cdots + (3k-2)\big] + (3k + 1)\) \(= \frac{k(3k-1)}{2} + (3k + 1)\) \(= \frac{3k^2 + 5k + 2}{2}\) \(= \frac{(k+1)(3k+2)}{2}\).<div class="ex2"><div class="a">نفصل آخر حد ونعوّض الفرض، ونوحّد المقام، ونجمع، ونحلّل البسط.</div><div class="m">\(3k^2 - k + 6k + 2 = (k+1)(3k+2)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, the formula holds for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-m15"><span>الاختبار · 1.5</span><a class="back" href="#q-m15">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">The statement is true. We proceed by induction. Since \(5^1 - 1 = 4\) and \(4 \mid 4\), it is true for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(4 \mid (5^k - 1)\) for a positive integer \(k\). Then \(5^k - 1 = 4x\) for some integer \(x\), so \(5^k = 4x + 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(4 \mid (5^{k+1} - 1)\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(5^{k+1} - 1\) \(= 5 \cdot 5^k - 1\) \(= 5(4x + 1) - 1\) \(= 20x + 4\) \(= 4(5x + 1)\).<div class="ex2"><div class="a">نفس خطوات القسمة: نفصل الأس، ونعوّض، وخمسة ناقص واحد تطلع أربعة.</div><div class="m">\(5 - 1 = 4\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">Since \(5x + 1 \in \mathbb{Z}\), \(4 \mid (5^{k+1} - 1)\). By the Principle of Mathematical Induction, \(4 \mid (5^n - 1)\) for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-m16"><span>الاختبار · 1.6</span><a class="back" href="#q-m16">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v">Assume, to the contrary, that the theorem is false. Then (1) and (2) are satisfied but there exist positive integers \(n\) for which \(P(n)\) is false.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>المجموعة</i></div><div class="v">Let \(S\) \(= \{n \in \mathbb{N} : P(n) \text{ is false}\}\). Since \(S\) is a nonempty subset of \(\mathbb{N}\), by the Well-Ordering Principle \(S\) contains a least element \(s\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page sol" id="p-ans13" style="gap:1.3mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+  <h2 class="t">الحلول<span class="tag sol">شيّك</span></h2>
+<div class="ansb">  <h3 class="sh"><span>الاختبار · 1.6 (تكملة)</span></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">3</b><i>مو 1</i></div><div class="v">Since \(P(1)\) is true, \(1 \notin S\). Thus, \(s \ge 2\) and \(s - 1 \in \mathbb{N}\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>تناقض</i></div><div class="v">Therefore, \(s - 1 \notin S\), so \(P(s-1)\) is true. By (2), \(P(s)\) is true, and so \(s \notin S\). This contradicts that \(s \in S\).<div class="ex2"><div class="a full">نفس الأسطر الست في الدرس 1، بس مجموعة في أربع.</div></div></div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-m3"><span>الاختبار · 3</span><a class="back" href="#q-m3">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(1)<i>أوجد</i></div><div class="v">\(a_3 = 2a_2 - a_1 = 2 \cdot 5 - 1 = 9\) and \(a_4 = 2a_3 - a_2 = 2 \cdot 9 - 5 = 13\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(a_1 = 4 \cdot 1 - 3 = 1\), the formula holds for \(n = 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume for an arbitrary positive integer \(k\) that \(a_i = 4i - 3\) for all integers \(i\) with \(1 \le i \le k\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(a_{k+1} = 4(k+1) - 3 = 4k + 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الواحد</i></div><div class="v">If \(k = 1\), then \(a_{k+1} = a_2 = 5 = 4 \cdot 1 + 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الخطوة</i></div><div class="v">So assume that \(k \ge 2\). Since \(k + 1 \ge 3\), \(a_{k+1}\) \(= 2a_k - a_{k-1}\) \(= 2(4k - 3) - (4k - 7)\) \(= 4k + 1\).<div class="ex2"><div class="a">نفس سؤال نوفمبر، بس الصيغة تغيرت. والحد اللي قبل: أربعة في العدد اللي قبل ناقص ثلاثة.</div><div class="m">\(4(k-1) - 3 = 4k - 7\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>الختام</i></div><div class="v">By the Strong Principle of Mathematical Induction, \(a_n = 4n - 3\) for every positive integer \(n\).</div></div>
+  </div>
+</div>
+<div class="ansb">  <h3 class="sh" id="s-mx"><span>الاختبار · الإضافي</span><a class="back" href="#q-mx">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(2^3 = 8 \gt 7 = 2 \cdot 3 + 1\), the inequality holds for \(n = 3\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v">Assume that \(2^k \gt 2k + 1\), where \(k \ge 3\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(2^{k+1} \gt 2(k+1) + 1 = 2k + 3\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(2^{k+1}\) \(= 2 \cdot 2^k\) \(\gt 2(2k + 1)\) \(= 4k + 2\) \(= (2k + 3) + (2k - 1)\) \(\gt 2k + 3\).<div class="ex2"><div class="a">بعد الفرض نكتب الناتج الهدف وزايد الباقي، والباقي موجب لأن الحرف ثلاثة أو أكبر.</div><div class="m">\(2k - 1 \gt 0\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">By the Principle of Mathematical Induction, \(2^n \gt 2n + 1\) for every integer \(n \ge 3\).</div></div>
+  </div>
+</div>
+</section>

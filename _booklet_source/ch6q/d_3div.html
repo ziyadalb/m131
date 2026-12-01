@@ -1,0 +1,69 @@
+<section class="page" id="p-u3" style="gap:2mm">
+  <div class="hdr"><span class="u">الوحدة 3 · القسمة والمتباينات · 6.1 و6.2</span><span class="lv top">★ مرشّح للبديل</span><span class="pn"></span></div>
+  <h2 class="t">القسمة بالاستقراء<span class="tag sol">45 دقيقة</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. «يقسم» مع أس</p><div class="ex2"><div class="a">الفرض: اكتبه «يساوي العدد ضرب عدد صحيح»، وانقل الباقي عشان يصير الأس لحاله.</div><div class="m">\(4^{3k} - 1 = 9x\ \Rightarrow\ 4^{3k} = 9x + 1\)</div><div class="a">الخطوة: افصل الأس في المطلوب، وعوّض، وطلّع العدد عامل مشترك.</div><div class="m">\(4^{3k+3} - 1 = 64 \cdot 4^{3k} - 1\)</div><div class="a">ولو فيه أسين: نفس الشي، تطلّع واحد منهم من الفرض وتعوّضه.</div><div class="m">\(3^{4k+1} = 7x + 5^{2k-1}\)</div></div>
+    <p class="mq">2. «أكبر من» مع أس</p><div class="ex2"><div class="a">ابدأ من الطرف اليسار للمطلوب، وافصل الأس، واستخدم الفرض. هنا تجيك «أكبر من».</div><div class="m">\(2^{k+1} = 2 \cdot 2^k \gt 2k^2\)</div><div class="a">بعدها كبّر بالشرط خطوة خطوة، لين توصل الطرف اليمين للمطلوب.</div><div class="m">\(2k^2 \ge \cdots \gt (k+1)^2\)</div><div class="a">ولو الشرط ما يمشي مع أول عدد، افصله وتحقق منه لحاله.</div><div class="m">When \(k = 0\), \(\ldots\)</div></div>
+    <p class="mq">3. البداية مو الواحد</p><div class="ex2"><div class="a">الأساس من أول عدد في الجملة، والفرض فيه نفس الشرط.</div><div class="m">\(n \ge 5\): base \(n = 5\), assume \(k \ge 5\)</div></div>
+    <p class="mq">4. أعداد أو مجموعات كثيرة</p><div class="ex2"><div class="a">افصل آخر واحد، واستخدم حالة الاثنين، وبعدها الفرض.</div><div class="m">\(x_1 \cdots x_{k+1} = (x_1 \cdots x_k)\, x_{k+1}\)</div></div>
+    <p class="mq">5. «أصغر مثال مضاد»</p><div class="ex2"><div class="a">تناقض: نفرض إن فيه أعداد تخرب، وناخذ أصغرها. نكتبه عدد أصغر منه وزايد، والأصغر يمشي، فنوصل إن أصغرها يمشي.</div><div class="m">\(m = k + 1,\ \ 0 \le k \lt m\)</div></div>
+  </div>
+  <div class="qbox"><div class="lab"><span>السلايدات · مثال 5 (وهو 6.12 في الكتاب)</span></div>
+    <p class="en"><span class="lb">Result.</span> For every nonnegative integer \(n\), \(9 \mid (4^{3n} - 1)\).</p>
+  </div>
+  <h3>الحل: السطر الإنجليزي هو اللي تكتبه، وتحته كيف وليش</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v"><span class="k1">We proceed by induction.</span> When \(n = 0\), \(4^{3n} - 1 = 0\). Since \(9 \mid 0\), the statement is true when \(n = 0\).<div class="ex2"><div class="a">«غير سالب» يعني نبدأ من الصفر. وأي عدد أس صفر يطلع واحد.</div><div class="m">\(4^0 - 1 = 1 - 1 = 0\)</div><div class="a">والصفر يقبل القسمة على أي عدد، لأنه تسعة ضرب صفر.</div><div class="m">\(0 = 9 \cdot 0\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v"><span class="k1">Assume that</span> \(9 \mid (4^{3k} - 1)\), where \(k\) is a nonnegative integer.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v"><span class="k1">We show that</span> \(9 \mid (4^{3k+3} - 1)\).<div class="ex2"><div class="a">الحرف يصير العدد اللي بعده: ثلاثة ضرب العدد اللي بعده تطلع ثلاثة أضعاف الحرف وزايد ثلاثة.</div><div class="m">\(3(k+1) = 3k + 3\)</div></div></div></div>
+  </div>
+
+</section>
+
+<section class="page" id="p-u3b" style="gap:2mm">
+  <div class="hdr"><span class="u">الوحدة 3 · القسمة والمتباينات · 6.1 و6.2</span><span class="lv top">★ مرشّح للبديل</span><span class="pn"></span></div>
+  <h2 class="t">مثال 5 (تكملة)، والمتباينة<span class="tag sol">تابع الدرس 3</span></h2>
+  <h3>تكملة الحل</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Since \(9 \mid (4^{3k} - 1)\), it follows that \(4^{3k} - 1 = 9x\) for some integer \(x\). Hence \(4^{3k} = 9x + 1\). Now observe that \(4^{3k+3} - 1\) \(= 4^3 \cdot 4^{3k} - 1\) \(= 64(9x + 1) - 1\) \(= 64 \cdot 9x + 63\) \(= 9(64x + 7)\).<div class="ex2"><div class="a">التريك: نكتب الفرض «تسعة ضرب عدد صحيح»، وننقل الواحد عشان يصير الأس لحاله.</div><div class="m">\(4^{3k} = 9x + 1\)</div><div class="a">نفصل الأس: الأس الجديد هو القديم وزايد ثلاثة، والأربعة أس ثلاثة تساوي 64.</div><div class="m">\(4^{3k+3} = 4^3 \cdot 4^{3k}\)</div><div class="a">نعوّض ونفك القوس. و63 فيها تسعة سبع مرات، فنطلّع التسعة عامل مشترك.</div><div class="m">\(64 - 1 = 63 = 9 \cdot 7\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">Since \(64x + 7\) is an integer, \(9 \mid (4^{3k+3} - 1)\). <span class="k1">By the Principle of Mathematical Induction,</span> \(9 \mid (4^{3n} - 1)\) for every nonnegative integer \(n\).<div class="ex2"><div class="a full">قل إن اللي في القوس عدد صحيح، وبعدها اسم المبدأ.</div></div></div></div>
+  </div>
+  <div class="qbox"><div class="lab"><span>السلايدات · مثال 4 (وهو 6.10 في الكتاب)</span></div>
+    <p class="en"><span class="lb">Result.</span> For every integer \(n \ge 5\), \(2^n \gt n^2\).</p>
+  </div>
+  <h3>الحل: السطر الإنجليزي هو اللي تكتبه، وتحته كيف وليش</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الأساس</i></div><div class="v">We proceed by induction. Since \(2^5 \gt 5^2\), the inequality holds for \(n = 5\).<div class="ex2"><div class="a">الجملة «لكل عدد من خمسة وفوق»، فالأساس عند الخمسة مو الواحد.</div><div class="m">\(2^5 = 32 \gt 25 = 5^2\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفرض</i></div><div class="v"><span class="k1">Assume that \(2^k \gt k^2\), where \(k \ge 5\).</span><div class="ex2"><div class="a">لازم تكتب الشرط في الفرض، لأنك بتستخدمه في الخطوة.</div><div class="m">\(k \ge 5\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>المطلوب</i></div><div class="v">We show that \(2^{k+1} \gt (k+1)^2\).</div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الخطوة</i></div><div class="v">Observe that \(2^{k+1}\) \(= 2 \cdot 2^k\) \(\gt 2k^2\) \(= k^2 + k^2\) \(\ge k^2 + 5k\) \(= k^2 + 2k + 3k\) \(\ge k^2 + 2k + 15\) \(\gt k^2 + 2k + 1\) \(= (k+1)^2\).<div class="ex2"><div class="a">نفصل الأس، ونستخدم الفرض: نضرب طرفيه في اثنين. هنا جات «أكبر من».</div><div class="m">\(2 \cdot 2^k \gt 2k^2\)</div><div class="a">ضعف المربع نكتبه مربعين، ونكبّر الثاني بالشرط: الحرف خمسة أو أكبر، فمربعه أكبر من أو يساوي خمسة أضعافه.</div><div class="m">\(k^2 = k \cdot k \ge 5k\)</div><div class="a">خمسة أضعافه نكتبها ضعفين وثلاثة أضعاف. والثلاثة أضعاف أكبر من أو يساوي 15، و15 أكبر من الواحد.</div><div class="m">\(3k \ge 15 \gt 1\)</div><div class="a">وليش كذا بالضبط؟ لأن الهدف مفكوك هو المربع وضعفين وواحد، فنرتّب السلسلة عشان توصل له.</div><div class="m">\((k+1)^2 = k^2 + 2k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الختام</i></div><div class="v">Therefore, \(2^{k+1} \gt (k+1)^2\). By the Principle of Mathematical Induction, \(2^n \gt n^2\) for every integer \(n \ge 5\).</div></div>
+  </div>
+
+</section>
+
+<section class="page" id="p-u3x" style="gap:2.4mm">
+  <div class="hdr"><span class="u">الوحدة 3 · القسمة والمتباينات · 6.1 و6.2</span><span class="lv top">★ مرشّح للبديل</span><span class="pn"></span></div>
+  <h2 class="t">القسمة والمتباينات (أسئلة، وتمارين)</h2>
+  <div class="faq">
+    <p class="ft">أسئلة تجيك وأنت تذاكر</p>
+    <p class="fq">ليش هالمتباينة تبدأ من الخمسة؟</p><div class="ex2"><div class="a">لأنها تخرب قبلها: عند الأربعة الطرفين متساويين.</div><div class="m">\(2^4 = 16 = 4^2\)</div></div>
+    <p class="fq">وش فرق «يقسم» عن المتباينة في الخطوة؟</p><div class="ex2"><div class="a full">في القسمة نعوّض الفرض كمساواة. وفي المتباينة نستخدمه كـ«أكبر من»، وبعدها نكمّل بالشرط.</div></div>
+    <p class="fq">وش اللي يخلينا نبدأ من أي عدد؟</p><div class="ex2"><div class="a">نظرية في السلايدات: الأعداد الصحيحة اللي تبدأ من عدد معيّن مرتبة ترتيب حسن، فالاستقراء يشتغل منها.</div><div class="m">\(\{i \in \mathbb{Z} : i \ge m\}\) is well-ordered</div></div>
+  </div>
+  <div class="qbox ex"><div class="lab"><span>تمارين الدرس 3: حلها على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-611b"><span class="qt">Prove that \(3 \mid (2^{2n} - 1)\) for every nonnegative integer \(n\).</span><span class="side"><span class="tl">الكتاب · 6.11</span><a class="go" href="#s-611b">الحل <span class="ref" data-to="s-611b"></span></a></span></div>
+    <div class="tw" id="q-616"><span class="qt">Prove that \(7 \mid \left[3^{4n+1} - 5^{2n-1}\right]\) for every positive integer \(n\).</span><span class="side"><span class="tl">الخطة · 6.16</span><a class="go" href="#s-616">الحل <span class="ref" data-to="s-616"></span></a></span></div>
+    <div class="tw" id="q-ex3"><span class="qt">Prove that \(2^n \gt n\) for every nonnegative integer \(n\).</span><span class="side"><span class="tl">السلايدات · مثال 3</span><a class="go" href="#s-ex3">الحل <span class="ref" data-to="s-ex3"></span></a></span></div>
+    <div class="tw" id="q-622"><span class="qt">Prove that \(3^n \gt n^2\) for every positive integer \(n\).</span><span class="side"><span class="tl">الخطة · 6.22</span><a class="go" href="#s-622">الحل <span class="ref" data-to="s-622"></span></a></span></div>
+    <div class="tw" id="q-627"><span class="qt">Prove that \(1 + \frac{1}{4} + \frac{1}{9} + \cdots + \frac{1}{n^2}\) \(\le 2 - \frac{1}{n}\) for every positive integer \(n\).</span><span class="side"><span class="tl">الخطة · 6.27</span><a class="go" href="#s-627">الحل <span class="ref" data-to="s-627"></span></a></span></div>
+    <div class="tw" id="q-619"><span class="qt">Prove the following implication for every integer \(n \ge 2\): If \(x_1, x_2, \ldots, x_n\) are any \(n\) real numbers such that \(x_1 \cdot x_2 \cdots x_n = 0\), then at least one of the numbers \(x_1, x_2, \ldots, x_n\) is \(0\). (Use the fact that if the product of two real numbers is \(0\), then at least one of the numbers is \(0\).)</span><span class="side"><span class="tl">الخطة · 6.19</span><a class="go" href="#s-619">الحل <span class="ref" data-to="s-619"></span></a></span></div>
+    <div class="tw" id="q-pa"><span class="qt">Prove that if \(A\) is a finite set of cardinality \(n \ge 0\), then the cardinality of its power set \(\mathcal{P}(A)\) is \(2^n\).</span><span class="side"><span class="tl">السلايدات · نظرية</span><a class="go" href="#s-pa">الحل <span class="ref" data-to="s-pa"></span></a></span></div>
+    <div class="tw" id="q-614"><span class="qt">Let \(x \in \mathbb{Z}\). Prove that for every integer \(n \ge 2\), \(x^n\) is even if and only if \(x\) is even.</span><span class="side"><span class="tl">الكتاب · 6.14</span><a class="go" href="#s-614">الحل <span class="ref" data-to="s-614"></span></a></span></div>
+    <div class="tw" id="q-615"><span class="qt">Prove that if \(A_1, A_2, \ldots, A_n\) are \(n \ge 2\) sets, then \(\overline{A_1 \cup A_2 \cup \cdots \cup A_n}\) \(= \overline{A_1} \cap \overline{A_2} \cap \cdots \cap \overline{A_n}\).</span><span class="side"><span class="tl">الكتاب · 6.15</span><a class="go" href="#s-615">الحل <span class="ref" data-to="s-615"></span></a></span></div>
+    <div class="tw" id="q-ex9"><span class="qt">Use a proof by minimum counterexample to prove that \(6 \mid (n^3 - n)\) for every positive integer \(n\).</span><span class="side"><span class="tl">السلايدات · مثال 9</span><a class="go" href="#s-ex9">الحل <span class="ref" data-to="s-ex9"></span></a></span></div>
+    <div class="tw" id="q-ex10"><span class="qt">Use a proof by minimum counterexample to prove that \(3 \mid (2^{2n} - 1)\) for every nonnegative integer \(n\).</span><span class="side"><span class="tl">السلايدات · مثال 10</span><a class="go" href="#s-ex10">الحل <span class="ref" data-to="s-ex10"></span></a></span></div>
+  </div>
+
+</section>

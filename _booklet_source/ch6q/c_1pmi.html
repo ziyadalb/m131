@@ -1,0 +1,47 @@
+<section class="page" id="p-u1" style="gap:2mm">
+  <div class="hdr"><span class="u">الوحدة 1 · المبدأ والترتيب الحسن · 6.1</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+  <h2 class="t">برهان مبدأ الاستقراء<span class="tag past">3 درجات</span><span class="tag sol">20 دقيقة</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. «هل المجموعة مرتبة ترتيب حسن؟»</p><div class="ex2"><div class="a">المعنى: كل مجموعة جزئية منها، غير خالية، لها أصغر عنصر.</div><div class="m">well-ordered</div><div class="a">لو المجموعة منتهية، أو أعداد صحيحة تبدأ من عدد معيّن: نعم.</div><div class="m">\(\{2, 3, 6, 10\},\ \ \{i \in \mathbb{Z} : i \ge m\}\)</div><div class="a">لو لقيت مجموعة جزئية منها ما لها أصغر عنصر: لا، واكتبها.</div><div class="m">\((0, 1) \subseteq [0, 1]\)</div></div>
+    <p class="mq">2. «وش أصغر عنصر؟»</p><div class="ex2"><div class="a">لو أصغر حد داخل المجموعة، هو أصغر عنصر. ولو برا المجموعة، ما لها أصغر عنصر.</div><div class="m">\([0, 1]:\ 0,\ \ \ (0, 1):\ \text{none}\)</div></div>
+    <p class="mq">3. «برهن إن أصغر عنصر وحيد»</p><div class="ex2"><div class="a">نفرض فيه اثنين. كل واحد أصغر من أو يساوي الثاني، فهم متساويين.</div><div class="m">\(m_2 \ge m_1,\ \ m_1 \ge m_2\)</div></div>
+    <p class="mq">4. «برهن مبدأ الاستقراء»</p><div class="ex2"><div class="a">ست أسطر تحفظها: نفرض العكس، ونجمع الأعداد اللي تخرب في مجموعة، وناخذ أصغرها. هو مو الواحد، فاللي قبله يمشي، فهو يمشي. تناقض.</div><div class="m">\(S = \{n \in \mathbb{N} : P(n) \text{ is false}\}\)</div></div>
+  </div>
+  <div class="qbox"><div class="lab"><span>السؤال · ميد 1447 (وبرهانه في السلايدات)</span></div>
+    <p class="en"><span class="lb">8-</span> For each positive integer \(n\), let \(P(n)\) be a statement. If (1) \(P(1)\) is true and (2) the implication: \(P(k) \Rightarrow P(k+1)\), is true for every positive integer \(k\), then \(P(n)\) is true for every positive integer \(n\). <span class="mk">(3 marks)</span></p>
+  </div>
+  <h3>الحل: السطر الإنجليزي هو اللي تكتبه، وتحته كيف وليش</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v"><span class="k1">Assume, to the contrary, that the theorem is false.</span> Then conditions (1) and (2) are satisfied but there exist some positive integers \(n\) for which \(P(n)\) is a false statement.<div class="ex2"><div class="a full">نفرض العكس: الشرطين صح، بس فيه أعداد الجملة عندها غلط.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>المجموعة</i></div><div class="v"><span class="k1">Let \(S\) \(= \{n \in \mathbb{N} : P(n) \text{ is false}\}\).</span><div class="ex2"><div class="a full">نجمع كل الأعداد اللي الجملة عندها غلط في مجموعة. وهي مو خالية، لأننا فرضنا إن فيه أعداد كذا.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>أصغرها</i></div><div class="v">Since \(S\) is a nonempty subset of \(\mathbb{N}\), it follows by the <span class="k1">Well-Ordering Principle</span> that \(S\) contains a least element \(s\).<div class="ex2"><div class="a">مبدأ الترتيب الحسن: أي مجموعة جزئية غير خالية من الأعداد الطبيعية لها أصغر عنصر. نسميه حرف.</div><div class="m">\(s\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>مو 1</i></div><div class="v">Since \(P(1)\) is true, \(1 \notin S\). Thus, \(s \ge 2\) and \(s - 1 \in \mathbb{N}\).<div class="ex2"><div class="a">الشرط الأول يقول الجملة صح عند الواحد، فالواحد مو في المجموعة. فأصغر عنصر 2 أو أكبر، واللي قبله عدد طبيعي.</div><div class="m">\(s \ge 2\)</div></div></div></div>
+  </div>
+
+</section>
+
+<section class="page" id="p-u1x" style="gap:2.4mm">
+  <div class="hdr"><span class="u">الوحدة 1 · المبدأ والترتيب الحسن · 6.1</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+  <h2 class="t">برهان المبدأ (تكملة)، والتمارين</h2>
+  <h3>تكملة الحل</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">5</b><i>اللي قبله</i></div><div class="v">Therefore, \(s - 1 \notin S\) and so \(P(s-1)\) is a true statement. By condition (2), \(P(s)\) is also true and so \(s \notin S\).<div class="ex2"><div class="a">اللي قبل أصغر عنصر أصغر منه، فما يمكن يكون في المجموعة. يعني الجملة عنده صح.</div><div class="m">\(s - 1 \lt s\)</div><div class="a">والشرط الثاني ينقل الصح من أي عدد للي بعده. فالجملة صح عند أصغر عنصر نفسه.</div><div class="m">\(P(s-1) \Rightarrow P(s)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">6</b><i>تناقض</i></div><div class="v">This, however, contradicts our assumption that \(s \in S\).<div class="ex2"><div class="a full">طلع أصغر عنصر مو في المجموعة، وإحنا أخذناه منها. هذا تناقض، فالمبدأ صحيح.</div></div></div></div>
+  </div>
+  <div class="faq">
+    <p class="ft">أسئلة تجيك وأنت تذاكر</p>
+    <p class="fq">ليش برهان بالتناقض؟</p><div class="ex2"><div class="a full">الجملة عن كل الأعداد، وما نقدر نجرّبها كلها. فنفرض إن فيه عدد يخرب، ونوصل لشي مستحيل.</div></div>
+    <p class="fq">وش دخل الترتيب الحسن هنا؟</p><div class="ex2"><div class="a">هو اللي يعطينا أصغر عدد يخرب. بدونه ما نقدر نقول «ناخذ أصغرها».</div><div class="m">Well-Ordering Principle</div></div>
+    <p class="fq">ليش أصغر عنصر ما يمكن يكون الواحد؟</p><div class="ex2"><div class="a">لأن الشرط الأول يقول الجملة صح عند الواحد. فالواحد مو من الأعداد اللي تخرب.</div><div class="m">\(P(1)\) is true \(\Rightarrow 1 \notin S\)</div></div>
+    <p class="fq">وش أكتب في الاختبار بالضبط؟</p><div class="ex2"><div class="a full">الأسطر الإنجليزية الست بنفس الترتيب، لأن كل سطر يعتمد على اللي قبله.</div></div>
+  </div>
+  <div class="qbox ex"><div class="lab"><span>تمارين الدرس 1: من الأسهل للأصعب. حلها على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-least"><span class="qt">Which of the following sets has a least element: \(\mathbb{N}\), \([0, 1]\), \((0, 1)\), and \(A = \{\frac{1}{n} : n \in \mathbb{N}\}\)?</span><span class="side"><span class="tl">السلايدات</span><a class="go" href="#s-least">الحل <span class="ref" data-to="s-least"></span></a></span></div>
+    <div class="tw" id="q-wo"><span class="qt">Is \(S = \{2, 3, 6, 10\}\) well-ordered? Is \(S = [0, 1]\) well-ordered?</span><span class="side"><span class="tl">السلايدات</span><a class="go" href="#s-wo">الحل <span class="ref" data-to="s-wo"></span></a></span></div>
+    <div class="tw" id="q-61"><span class="qt">Which of the following sets are well-ordered?<br>(a) \(S = \{x \in \mathbb{Q} : x \ge -10\}\) &nbsp;&nbsp; (b) \(S = \{-2, -1, 0, 1, 2\}\)<br>(c) \(S\) \(= \{x \in \mathbb{Q} : -1 \le x \le 1\}\) &nbsp;&nbsp; (d) \(S\) \(= \{p : p \text{ is a prime}\}\) \(= \{2, 3, 5, 7, 11, 13, 17, \ldots\}\)</span><span class="side"><span class="tl">الخطة · 6.1</span><a class="go" href="#s-61">الحل <span class="ref" data-to="s-61"></span></a></span></div>
+    <div class="tw" id="q-uniq"><span class="qt">Prove that if a set \(A\) of real numbers has a least element, then \(A\) has a unique least element.</span><span class="side"><span class="tl">السلايدات · نظرية</span><a class="go" href="#s-uniq">الحل <span class="ref" data-to="s-uniq"></span></a></span></div>
+    <div class="tw" id="q-max"><span class="qt">A number \(M\) in a set \(A \subseteq \mathbb{R}\) is a largest element of \(A\) if \(x \le M\) for every \(x \in A\). Prove that if \(A\) has a largest element, then \(A\) has a unique largest element.</span><span class="side"><span class="tl">توأم</span><a class="go" href="#s-max">الحل <span class="ref" data-to="s-max"></span></a></span></div>
+  </div>
+
+</section>
