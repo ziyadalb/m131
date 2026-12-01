@@ -14,6 +14,6 @@ EX = {
     '5.46': r'Prove that there exists a unique real number solution to the equation \(x^3 + x^2 - 1 = 0\) between \(x = 2/3\) and \(x = 1\).',
     '5.51': r'Prove for every integer \(n \ge 8\) that there exist nonnegative integers \(a\) and \(b\) such that \(n = 3a + 5b\).',
     '5.53': r'Prove that there exists a set \(S\) of four distinct primes such that the sum of every three elements of \(S\) is also a prime.',
-    '5.55': r'Disprove the statement: There exist odd integers \(a\) and \(b\) such that \(4 \mid (3a^2 + 7b^2)\).',
+    '5.55': r'Disprove the statement: There exist odd integers \(a\) and \(b\) such that \(4 \mid (3a^2 + 7b^2).\)',
     '5.57': r'Disprove the statement: There is an integer \(n\) such that \(n^4 + n^3 + n^2 + n\) is odd.',
 }

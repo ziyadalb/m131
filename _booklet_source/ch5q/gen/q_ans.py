@@ -7,8 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from h5 import *
 from qh import ANS_DIR
 
-GAP = 2.4          # mm, flex gap on answer pages
-SAFE = 3.0         # mm kept free at the bottom of every page
+GAP = 1.8          # mm, flex gap on answer pages
+SAFE = 2.0         # mm kept free at the bottom of every page
 TITLE = 'الحلول' + tag('sol', 'شيّك')
 OPEN, TPL, TPL_END = '<div class="ansb">', '  <div class="tpl">\n', '  </div>\n'
 

@@ -52,7 +52,8 @@ P.append(page('p-qrt2', UQ, 'top', TITLE + ' (تكملة)',
           [('الأسطر الإنجليزية الأربعة بس. الشرح العربي عشان تفهم، ما تكتبه.', None)])]) +
     twins([('q-521', 'توأم · 5.21', r'Prove that \(\sqrt{3}\) is irrational. [Hint: for an integer \(a\), \(3 \mid a^2\) if and only if \(3 \mid a\).]', 's-521'),
            ('q-cube', 'نهائي 1446', r'Use a proof by contradiction to prove that \(\sqrt[3]{7}\) is irrational.', 's-cube'),
-           ('q-518', 'نوع جديد · 5.18', r'Prove that the product of an irrational number and a nonzero rational number is irrational.', 's-518')],
+           ('q-518', 'نوع جديد · 5.18', r'Prove that the product of an irrational number and a nonzero rational number is irrational.', 's-518'),
+           ('q-rsum', 'توأم 5.18', r'Prove that the sum of a rational number and an irrational number is irrational.', 's-rsum')],
           'تمارين: من الأسهل للأصعب. حلها على ورقتك، وبعدها اضغط «الحل»'), style='gap:1.8mm'))
 
 A = []
@@ -90,6 +91,15 @@ A.append(ablock('الجذر · نوع جديد: الخطة 5.18', 's-518', 'q-51
             ('والمقام الجديد مو صفر، لأن العدد النسبي مو صفر.', r'\(np \ne 0\)')]),
           ('3', 'تناقض', r'Since \(mq, np \in \mathbb{Z}\) and \(np \ne 0\), \(x\) is rational, a contradiction.',
            [('طلع كسر من أعداد صحيحة، يعني نسبي، وهو غير نسبي. هذا التناقض.', None)])])))
+
+A.append(ablock('الجذر · توأم 5.18: المجموع', 's-rsum', 'q-rsum', rows([
+    ('1', 'نفرض', r'Assume, to the contrary, that \(r\) is rational, \(x\) is irrational, and \(r + x\) is rational.',
+     [('نفس فكرة الضرب: نفرض إن المجموع نسبي، ونطلّع العدد غير النسبي لحاله.', None)]),
+    ('2', 'نطلّعه', r'Then \(r = \frac{a}{b}\) and \(r + x = \frac{c}{d}\), where \(a, b, c, d \in \mathbb{Z}\), \(b, d \ne 0\). So ' + k1(r'\(x = (r + x) - r\)') + r' \(= \frac{c}{d} - \frac{a}{b} = \frac{bc - ad}{bd}\).',
+     [('نطرح النسبي من المجموع، فيبقى العدد غير النسبي.', r'\(x = (r + x) - r\)'),
+      ('ونطرح الكسرين بتوحيد المقامات: نضرب فوق وتحت.', r'\(\frac{c}{d} - \frac{a}{b} = \frac{bc - ad}{bd}\)')]),
+    ('3', 'تناقض', r'Since \(bc - ad, bd \in \mathbb{Z}\) and \(bd \ne 0\), \(x\) is rational, a contradiction.',
+     [('طلع كسر من أعداد صحيحة والمقام مو صفر، يعني نسبي، وهو غير نسبي.', None)])])))
 
 save('c_q2.html', P)
 save_ans('3_rt', A)

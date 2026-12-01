@@ -60,7 +60,8 @@ P.append(page('p-q3b', UQ, 'top', TITLE + ' (تكملة)',
           [('الأسطر الإنجليزية بس، كل طريقة سطرين. الشرح العربي عشان تفهم.', None)])]) +
     twins([('q-girls', 'البنات', r'Prove that if \(n\) is an even integer, then \(5n + 1\) is odd, by the three ways.', 's-girls'),
            ('q-536', 'ميد 1446', r'Prove that if \(n\) is an odd integer, then \(7n - 5\) is even, by the three ways.', 's-536'),
-           ('q-539', 'نوع جديد · 5.39', r'Let \(x, y \in \mathbb{R}^+\). Prove that if \(x \le y\), then \(x^2 \le y^2\), by the three ways.', 's-539')],
+           ('q-539', 'نوع جديد · 5.39', r'Let \(x, y \in \mathbb{R}^+\). Prove that if \(x \le y\), then \(x^2 \le y^2\), by the three ways.', 's-539'),
+           ('q-3bk', 'الكتاب · مثال في 5.3', r'Let \(x\) be a nonzero real number. Prove that if \(x + \frac{1}{x} \lt 2\), then \(x \lt 0\), by the three ways.', 's-3bk')],
           'تمارين: من الأسهل للأصعب. حلها على ورقتك، وبعدها اضغط «الحل»'), style='gap:1.8mm'))
 
 A = []
@@ -98,6 +99,18 @@ A.append(ablock('ثلاث طرق · نوع جديد: الخطة 5.39', 's-539', 
             ('القوس الثاني موجب لأنه مجموع موجبين. وحاصل الضرب موجب، فالقوس الأول لازم يكون موجب بعد.', r'\(x - y \gt 0\)')]),
           ('(c)', 'تناقض', k1(r'Assume, to the contrary, that \(x \le y\) and \(x^2 \gt y^2\).') + r' Then \((x - y)(x + y) \gt 0\). Since \(x + y \gt 0\), \(x \gt y\), contradicting \(x \le y\).',
            [('نفس حساب الطريقة الثانية، والتناقض إن طلع عكس اللي فارضينه.', r'\(x \gt y,\ \ x \le y\)')])])))
+
+A.append(ablock('ثلاث طرق · الكتاب: مثال في 5.3', 's-3bk', 'q-3bk', rows([
+    ('(a)', 'مباشر', k1(r'Assume \(x + \frac{1}{x} \lt 2\).') + r' Since \(x^2 \gt 0\), we get \(x^3 + x \lt 2x^2\), so \(x(x - 1)^2 \lt 0\). Since \((x - 1)^2 \ge 0\), it follows that \(x \lt 0\).',
+     [('نضرب في مربع العدد، لأنه موجب دايماً (العدد مو صفر)، فالإشارة ما تنقلب.', r'\(x^3 + x \lt 2x^2\)'),
+      ('ننقل كل شي لطرف، ونطلّع العدد عامل مشترك، والباقي مربع كامل.', r'\(x^3 - 2x^2 + x = x(x - 1)^2\)'),
+      ('المربع ما يصير سالب، وحاصل الضرب سالب، فالسالب لازم يجي من العدد نفسه.', r'\(x \lt 0\)')]),
+    ('(b)', 'عكس النقيض', k1(r'Assume \(x \ge 0\).') + r' Since \(x \ne 0\), \(x \gt 0\). Since \((x - 1)^2 \ge 0\), \(x^2 + 1 \ge 2x\). Dividing by \(x \gt 0\), \(x + \frac{1}{x} \ge 2\).',
+     [('عكس «سالب» هو «صفر أو أكبر»، والعدد مو صفر، فهو موجب.', None),
+      ('التريك: نبدأ من مربع، لأن المربع صفر أو أكثر دايماً، ونفكه.', r'\((x - 1)^2 = x^2 - 2x + 1 \ge 0\)'),
+      ('ننقل، ونقسم على العدد الموجب، والإشارة ما تنقلب.', r'\(x + \frac{1}{x} \ge 2\)')]),
+    ('(c)', 'تناقض', k1(r'Assume, to the contrary, that \(x + \frac{1}{x} \lt 2\) and \(x \ge 0\).') + r' Then \(x \gt 0\), so \(x^2 + 1 \lt 2x\), and \((x - 1)^2 \lt 0\), which is impossible.',
+     [('نضرب في العدد الموجب، وننقل لطرف: يطلع مربع أصغر من صفر، والمربع ما يصير سالب.', r'\(x^2 - 2x + 1 \lt 0\)')])])))
 
 save('d_q3.html', P)
 save_ans('4_q3', A)

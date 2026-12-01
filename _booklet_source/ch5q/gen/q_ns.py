@@ -2,7 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from h5 import *
-from qh import twins, k1, rows, ar_ok, faq, ablock, save_ans
+from qh import twins, k1, rows, ar_ok, faq, ablock, save_ans, tools
 
 UQ = 'الوحدة 2 · التناقض · 5.2'
 TITLE = 'ما فيه أصغر عدد'
@@ -34,10 +34,16 @@ P.append(page('p-ns', UQ, 'top', TITLE + tag('past', '3 درجات') + tag('sol'
          ('وش أكتب في الاختبار بالضبط؟',
           [('الأسطر الإنجليزية الثلاثة بس.', None)])]), style='gap:1.6mm'))
 
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ce_twins.part'), encoding='utf-8') as fh:
-    CE_TWINS = fh.read()
-P.append(page('p-ex12', 'الوحدة 2 · تمارين الوحدتين 1 و2', 'top', 'تمارين: المثال المضاد، وما فيه أصغر عدد',
-    CE_TWINS +
+NEG = tools([('كيف تكتب أول سطر في التناقض: اقلب الجملة', [
+    ('«ما فيه» تنقلب «فيه».', r'There is no smallest … \(\to\) there is a smallest …'),
+    ('«غير نسبي» تنقلب «نسبي».', r'\(\sqrt{2}\) is irrational \(\to\) \(\sqrt{2}\) is rational'),
+    ('«ولا واحد يقدر» تنقلب «فيه واحد يقدر».', r'No odd integer can … \(\to\) there exists an odd integer that can …'),
+    ('«إذا الشرط فالنتيجة» تنقلب: الشرط صح، والنتيجة غلط، مع بعض.', r'If \(P\), then \(Q\) \(\to\) \(P\) and not \(Q\)'),
+    ('«و» تنقلب «أو»، و«أو» تنقلب «و».', r'\(5 \nmid x\) and \(5 \nmid y\) \(\to\) \(5 \mid x\) or \(5 \mid y\)'),
+    ('«ما يقسم» تنقلب «يقسم»، و«أصغر من» تنقلب «أكبر من أو يساوي».', r'\(\nmid\ \to\ \mid,\ \ \lt\ \to\ \ge\)')])])
+
+P.append(page('p-nsx', UQ, 'top', TITLE + ' (العكس، والتمارين)',
+    NEG +
     twins([('q-ns1', 'توأم', r'Prove that there is no largest negative real number.', 's-ns1'),
            ('q-512', 'الخطة · 5.12', EX['5.12'], 's-512'),
            ('q-sl6', 'السلايدات · مثال 6', r'Prove that no odd integer can be expressed as the sum of three even integers.', 's-sl6'),
