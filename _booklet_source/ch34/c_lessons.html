@@ -1,0 +1,433 @@
+<section class="page" id="p-s1" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرس 1 · 3.1</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <h2 class="t" id="l1">الدرس 1: البرهان التافه والفارغ<span class="tag sol">3.1</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. التافه: النتيجة صحيحة دايماً</p><div class="ex2"><div class="a">لو النتيجة صحيحة لكل عدد، الجملة كلها صحيحة، مهما كان الشرط.</div><div class="m">\(Q(x)\) always true</div></div>
+    <p class="mq">2. الفارغ: الشرط غلط دايماً</p><div class="ex2"><div class="a">لو الشرط مستحيل يصير، الجملة صحيحة، مهما كانت النتيجة.</div><div class="m">\(P(x)\) always false</div></div>
+    <p class="mq">3. كيف تعرف أي واحد</p><div class="ex2"><div class="a full">شوف الشرط أول: لو مستحيل، فارغ. وإلا شوف النتيجة: لو صحيحة دايماً، تافه.</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 1</i></div><div class="v">Let \(x \in \mathbb{R}\). If \(x \lt 0\), then \(x^2 + 1 \gt 0\).<div class="ex2"><div class="a full">برهان تافه.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>النتيجة</i></div><div class="v">Since \(x^2 \ge 0\) for each real number \(x\), it follows that \(x^2 + 1 \gt x^2 \ge 0\). Hence, \(x^2 + 1 \gt 0\).<div class="ex2"><div class="a">المربع ما يكون سالب أبداً، فلو زدنا عليه واحد صار أكبر من صفر. ما احتجنا الشرط أصلاً.</div><div class="m">\(x^2 \ge 0\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 2</i></div><div class="v">Let \(x \in \mathbb{R}\). If \(x^2 - 2x + 2 \le 0\), then \(x^3 \ge 8\).<div class="ex2"><div class="a full">برهان فارغ.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نكمل المربع</i></div><div class="v">First observe that \(x^2 - 2x + 1 = (x-1)^2 \ge 0\). Therefore, \(x^2 - 2x + 2 = (x-1)^2 + 1 \ge 1 \gt 0\).<div class="ex2"><div class="a">التريك: نكمل المربع. نكتب الشرط مربع وزايد عدد موجب، فيطلع موجب دايماً.</div><div class="m">\(x^2 - 2x + 2 = (x - 1)^2 + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الختام</i></div><div class="v">Thus, \(x^2 - 2x + 2 \le 0\) is false for all \(x \in \mathbb{R}\) and the implication is true.<div class="ex2"><div class="a full">الشرط مستحيل يصير، فالجملة صحيحة.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 3</i></div><div class="v">Let \(S = \{n \in \mathbb{Z} : n \ge 2\}\) and let \(n \in S\). If \(2n + \frac{2}{n} \lt 5\), then \(4n^2 + \frac{4}{n^2} \lt 25\).<div class="ex2"><div class="a full">برهان فارغ.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>أول عدد</i></div><div class="v">If \(n = 2\), then \(2n + \frac{2}{n} = 5\). Of course, \(5 \lt 5\) is false.<div class="ex2"><div class="a">نبدأ من أول عدد في المجموعة: الاثنين.</div><div class="m">\(4 + 1 = 5\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الباقي</i></div><div class="v">If \(n \ge 3\), then \(2n + \frac{2}{n} \gt 2n \ge 6\). Thus, \(2n + \frac{2}{n} \lt 5\) is false for all \(n \in S\), and the implication is true.<div class="ex2"><div class="a full">الكسر موجب، فالمجموع أكبر من ضعف العدد، وضعفه ستة أو أكثر.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>ميد 1447</i></div><div class="v">6- If 3 is an even number, then \(3^2 = 9\). <span class="mk">(1 mark)</span></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الحل</i></div><div class="v">Since 3 is odd, “3 is even” is a false statement, and so the implication is true.<div class="ex2"><div class="a full">الشرط غلط، فالجملة صحيحة بدون ما نشوف النتيجة. وهذا حل الإجابة الرسمية.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s2" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 1 و2</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e1"><span class="qt">Let \(x \in \mathbb{R}\). If \(x^2 - 4x + 5 \le 0\), then \(x = 3\).</span><span class="side"><span class="tl">تمرين 1</span><a class="go" href="#s-e1">الحل <span class="ref" data-to="s-e1"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l2">الدرس 2: البرهان المباشر<span class="tag sol">3.2</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">الخطوات</p><div class="ex2"><div class="a">1. افرض الشرط.</div><div class="m">Assume that \(n\) is odd.</div><div class="a">2. اكتبه بالتعريف، ومعه حرف جديد عدد صحيح.</div><div class="m">Then \(n = 2k + 1\) for some integer \(k\).</div><div class="a">3. عوّض في المطلوب ورتّبه: الزوجي اثنين ضرب قوس، والفردي اثنين ضرب قوس وزايد واحد.</div><div class="m">\(3n + 7 = 2(3k + 5)\)</div><div class="a">4. قل إن اللي داخل القوس عدد صحيح، واختم.</div><div class="m">Since \(3k + 5 \in \mathbb{Z}\), \(3n + 7\) is even.</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 4</i></div><div class="v">If \(n\) is an odd integer, then \(3n + 7\) is an even integer.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v"><span class="k1">Assume that \(n\) is an odd integer.</span> Since \(n\) is odd, we can write \(n = 2k + 1\) for some integer \(k\).<div class="ex2"><div class="a">نبدأ من الشرط، ونكتبه بتعريف الفردي.</div><div class="m">\(n = 2k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">Now, \(3n + 7\) \(= 3(2k + 1) + 7\) \(= 6k + 3 + 7\) \(= 6k + 10\) \(= 2(3k + 5)\).<div class="ex2"><div class="a">المطلوب زوجي، فنرتّب الناتج على شكل اثنين ضرب قوس.</div><div class="m">\(6k + 10 = 2(3k + 5)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Since \(3k + 5\) is an integer, \(3n + 7\) is even.</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 5</i></div><div class="v">If \(n\) is an even integer, then \(3n^5\) is an even integer.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Since \(n\) is an even integer, \(n = 2x\) for some integer \(x\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">Therefore, \(3n^5\) \(= 3(2x)^5\) \(= 3(32x^5)\) \(= 96x^5\) \(= 2(48x^5)\). Since \(48x^5 \in \mathbb{Z}\), the integer \(3n^5\) is even.<div class="ex2"><div class="a">الأس يدخل على الاثنين وعلى الحرف، واثنين أس خمسة تساوي 32.</div><div class="m">\((2x)^5 = 32x^5\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e2"><span class="qt">Prove that if \(n\) is an odd integer, then \(n^2 + 3n\) is even.</span><span class="side"><span class="tl">تمرين 2</span><a class="go" href="#s-e2">الحل <span class="ref" data-to="s-e2"></span></a></span></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s3" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرس 3 · 3.3</span><span class="lv must">أساسي</span><span class="pn"></span></div>
+<div class="it">
+  <h2 class="t" id="l3">الدرس 3: البرهان بعكس النقيض<span class="tag sol">3.3</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. متى تستخدمه؟</p><div class="ex2"><div class="a">لو الشرط صعب تبدأ منه، زي «التعبير زوجي»، والنتيجة سهلة، زي «العدد فردي».</div><div class="m">\(5x - 7\) even \(\Rightarrow x\) odd</div></div>
+    <p class="mq">2. الخطوات</p><div class="ex2"><div class="a">افرض عكس النتيجة، واكتبه بالتعريف.</div><div class="m">Assume that \(x\) is even. Then \(x = 2a\).</div><div class="a">عوّض في الشرط، ووصّل لعكسه. هذا يثبت الجملة الأصلية.</div><div class="m">\(5x - 7 = 2(5a - 4) + 1\) is odd.</div></div>
+    <p class="mq">3. «إذا وفقط إذا»</p><div class="ex2"><div class="a">برهانين: الجملة وعكسها. وكل واحد تختار له مباشر أو عكس النقيض.</div><div class="m">(1) \(P \Rightarrow Q\) and (2) \(Q \Rightarrow P\)</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 6</i></div><div class="v">Let \(x \in \mathbb{Z}\). If \(5x - 7\) is even, then \(x\) is odd.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v"><span class="k1">Assume that \(x\) is even.</span> Then \(x = 2a\) for some integer \(a\).<div class="ex2"><div class="a full">عكس النقيض: نفرض عكس النتيجة. عكس «فردي» هو «زوجي».</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">So \(5x - 7\) \(= 5(2a) - 7\) \(= 10a - 7\) \(= 10a - 8 + 1\) \(= 2(5a - 4) + 1\). Since \(5a - 4 \in \mathbb{Z}\), the integer \(5x - 7\) is odd.<div class="ex2"><div class="a">التريك: الفردي يبي شكل «زوجي وزايد واحد»، فنكتب سالب سبعة سالب ثمانية وزايد واحد.</div><div class="m">\(-7 = -8 + 1\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 7</i></div><div class="v">Let \(x \in \mathbb{Z}\). Then \(11x - 7\) is even if and only if \(x\) is odd.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>اتجاه 1</i></div><div class="v">(1) Assume that \(x\) is odd. Then \(x = 2r + 1\), where \(r \in \mathbb{Z}\). So \(11x - 7\) \(= 22r + 11 - 7\) \(= 22r + 4\) \(= 2(11r + 2)\), and \(11x - 7\) is even.<div class="ex2"><div class="a full">الاتجاه الأول مباشر: من الفردي للتعبير.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>اتجاه 2</i></div><div class="v">(2) For the converse, assume that \(x\) is even. Then \(x = 2s\), where \(s \in \mathbb{Z}\). So \(11x - 7\) \(= 22s - 7\) \(= 22s - 8 + 1\) \(= 2(11s - 4) + 1\), and \(11x - 7\) is odd.<div class="ex2"><div class="a full">الاتجاه الثاني بعكس النقيض: نفرض العدد زوجي، ونطلّع التعبير فردي.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>نظرية</i></div><div class="v"><span class="lb">Theorem.</span> Let \(x \in \mathbb{Z}\). Then \(x^2\) is even if and only if \(x\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>اتجاه 1</i></div><div class="v">Assume that \(x\) is even. Then \(x = 2a\), so \(x^2 = 4a^2 = 2(2a^2)\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العكس</i></div><div class="v">For the converse, assume that \(x\) is odd. Then \(x = 2b + 1\), so \(x^2 = 4b^2 + 4b + 1 = 2(2b^2 + 2b) + 1\) is odd.<div class="ex2"><div class="a full">نظرية نستخدمها كثير: لو المربع زوجي، العدد نفسه زوجي.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 8</i></div><div class="v">Let \(x \in \mathbb{Z}\). If \(5x - 7\) is odd, then \(9x + 2\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>المساعدة</i></div><div class="v"><b>Lemma.</b> If \(5x - 7\) is odd, then \(x\) is even. Proof: assume that \(x\) is odd, so \(x = 2y + 1\). Then \(5x - 7 = 10y - 2 = 2(5y - 1)\) is even.<div class="ex2"><div class="a full">التريك: نثبت جملة مساعدة أول بعكس النقيض: الفردي يعطي التعبير زوجي.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s4" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 3 و4</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <p class="cont">تكملة: مثال 8</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>البرهان</i></div><div class="v">Let \(5x - 7\) be odd. By the lemma, \(x\) is even, so \(x = 2z\) for some integer \(z\). Thus, \(9x + 2 = 18z + 2 = 2(9z + 1)\) is even.<div class="ex2"><div class="a full">وبعدها برهان مباشر: الشرط يعطي العدد زوجي، ونعوّض.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e3"><span class="qt">Let \(x \in \mathbb{Z}\). Prove that if \(x^2 - 6x + 5\) is even, then \(x\) is odd.</span><span class="side"><span class="tl">تمرين 3</span><a class="go" href="#s-e3">الحل <span class="ref" data-to="s-e3"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l4">الدرس 4: البرهان بالحالات<span class="tag past">ميد 1447 · نهائي 1447</span><span class="tag sol">3.4</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. متى؟</p><div class="ex2"><div class="a">لو ما تدري العدد زوجي ولا فردي، أو السؤال فيه «نفس الزوجية».</div><div class="m">If \(n \in \mathbb{Z}\), then …</div></div>
+    <p class="mq">2. الخطوات</p><div class="ex2"><div class="a">قسّم: الحالة الأولى زوجي، والثانية فردي.</div><div class="m">Case 1. \(n\) is even. Case 2. \(n\) is odd.</div><div class="a">في كل حالة عوّض ورتّب، زي البرهان المباشر.</div><div class="m">\(n = 2x,\ \ n = 2y + 1\)</div><div class="a">ولو الحالتين نفس الشي، احلّ وحدة واكتب «بدون خسارة العموم».</div><div class="m">Without loss of generality, …</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 9</i></div><div class="v">If \(n \in \mathbb{Z}\), then \(n^2 + 3n + 5\) is an odd integer.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>زوجي</i></div><div class="v">Case 1. \(n\) is even. Then \(n = 2x\), so \(n^2 + 3n + 5\) \(= 4x^2 + 6x + 5\) \(= 2(2x^2 + 3x + 2) + 1\), which is odd.<div class="ex2"><div class="a">الخمسة نكتبها أربعة وواحد، عشان نطلّع الاثنين من الباقي.</div><div class="m">\(5 = 4 + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>فردي</i></div><div class="v">Case 2. \(n\) is odd. Then \(n = 2y + 1\), so \(n^2 + 3n + 5\) \(= (2y+1)^2 + 3(2y+1) + 5\) \(= 4y^2 + 10y + 9\) \(= 2(2y^2 + 5y + 4) + 1\), which is odd.<div class="ex2"><div class="a">نفك المربع ونجمع: واحد وثلاثة وخمسة تطلع تسعة، يعني ثمانية وواحد.</div><div class="m">\(9 = 8 + 1\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>نظرية</i></div><div class="v"><span class="lb">Theorem.</span> Let \(x, y \in \mathbb{Z}\). Then \(x\) and \(y\) are of the same parity if and only if \(x + y\) is even.<div class="ex2"><div class="a full">جا في ميد 1447 بأربع درجات، بالحرف.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نفس الزوجية</i></div><div class="v">Assume that \(x\) and \(y\) are of the same parity. Case 1. Both are even: \(x = 2a\), \(y = 2b\), so \(x + y = 2(a + b)\). Case 2. Both are odd: \(x = 2a + 1\), \(y = 2b + 1\), so \(x + y = 2(a + b + 1)\). In both cases, \(x + y\) is even.<div class="ex2"><div class="a full">«نفس الزوجية» يعني الاثنين زوجيين أو الاثنين فرديين، فحالتين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العكس</i></div><div class="v">For the converse, assume that \(x\) and \(y\) are of opposite parity. Without loss of generality, \(x\) is even and \(y\) is odd: \(x = 2a\), \(y = 2b + 1\). Then \(x + y = 2(a + b) + 1\) is odd.<div class="ex2"><div class="a full">العكس بعكس النقيض: لو مختلفين في الزوجية، المجموع فردي. والحالتين متشابهة، فنحلّ وحدة.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s5" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 4 و5</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>نظرية</i></div><div class="v"><span class="lb">Theorem.</span> Let \(a, b \in \mathbb{Z}\). Then \(ab\) is even if and only if \(a\) is even or \(b\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>اتجاه 1</i></div><div class="v">Assume that \(a\) is even or \(b\) is even. Without loss of generality, \(a = 2x\). Then \(ab = 2(xb)\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العكس</i></div><div class="v">For the converse, assume that \(a\) and \(b\) are odd: \(a = 2x + 1\), \(b = 2y + 1\). Then \(ab\) \(= 4xy + 2x + 2y + 1\) \(= 2(2xy + x + y) + 1\) is odd.<div class="ex2"><div class="a full">عكس «زوجي أو زوجي» هو «فردي وفردي». يعني فردي ضرب فردي يطلع فردي.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e4"><span class="qt">Show that \(5n^2 + 3n + 1\) is odd for all integers \(n\).</span><span class="side"><span class="tl">نهائي 1447 · 3 درجات</span><a class="go" href="#s-e4">الحل <span class="ref" data-to="s-e4"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l5">الدرس 5: تقييم البراهين<span class="tag past">نهائي 1447</span><span class="tag sol">3.5</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. «وش اللي انبرهن؟»</p><div class="ex2"><div class="a">شوف من وين بدأ البرهان، ووين وصل. الجملة: إذا اللي بدأ منه، فإن اللي وصله. وعكس نقيضها نفس الجملة.</div><div class="m">Assume … \(\Rightarrow\) … is even</div></div>
+    <p class="mq">2. «قيّم البرهان»: دوّر هالأخطاء</p><div class="ex2"><div class="a">أعداد معيّنة بدل حروف: هذا مثال، مو برهان.</div><div class="m">Let \(x = 6\) and \(y = 2\).</div><div class="a">نفس الحرف لعددين: كأنه فرضهم مرتبطين.</div><div class="m">\(m = 2k\) and \(n = 2k + 1\)</div><div class="a full">وبعد ما تلقى الخطأ، اكتب البرهان الصح.</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 10</i></div><div class="v">Proof. Assume that \(n\) is an odd integer. Then \(n = 2k + 1\). Then \(3n - 5 = 6k - 2 = 2(3k - 1)\). Since \(3k - 1\) is an integer, \(3n - 5\) is even. Which is proved? (1) \(3n - 5\) is an even integer. (2) If \(n\) is odd, then \(3n - 5\) is even. (3) If \(3n - 5\) is even, then \(n\) is odd. (4) If \(3n - 5\) is odd, then \(n\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">Statements (2) and (4) are proved.<div class="ex2"><div class="a full">البرهان بدأ من «فردي» ووصل «التعبير زوجي»، وهذا رقم 2. ورقم 4 عكس نقيضه، فهو نفس الجملة.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>ليش لا</i></div><div class="v">(1) is false for \(n = 2\). (3) is the converse of (2), and the proof above does not prove it.<div class="ex2"><div class="a full">رقم 1 بدون شرط، ويخرب عند الاثنين. ورقم 3 عكس الجملة، مو عكس نقيضها.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 11</i></div><div class="v">If \(x\) and \(y\) are integers of the same parity, then \(x - y\) is even. Proposed proof: Case 1. Let \(x = 6\) and \(y = 2\); then \(x - y = 4\). Case 2. Let \(x = 7\) and \(y = 1\); then \(x - y = 6\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الخطأ</i></div><div class="v">The proof only checks two examples. This is not a proof.<div class="ex2"><div class="a full">أمثلة بأرقام ما تثبت «لكل». لازم حروف.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الصح</i></div><div class="v">Case 1. \(x = 2a\), \(y = 2b\): \(x - y = 2(a - b)\). Case 2. \(x = 2a + 1\), \(y = 2b + 1\): \(x - y = 2(a - b)\). So \(x - y\) is even.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s6" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 5 و6</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 12</i></div><div class="v">If \(m\) is even and \(n\) is odd, then \(3m + 5n\) is odd. Proposed proof: \(m = 2k\) and \(n = 2k + 1\). So \(3m + 5n = 16k + 5 = 2(8k + 2) + 1\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الخطأ</i></div><div class="v">The proof uses the same \(k\) for \(m\) and \(n\), so it only covers \(n = m + 1\).<div class="ex2"><div class="a full">نفس الحرف يعني ربطنا العددين ببعض، والسؤال عن أي زوجي وأي فردي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الصح</i></div><div class="v">Let \(m = 2a\) and \(n = 2b + 1\), where \(a, b \in \mathbb{Z}\). Then \(3m + 5n\) \(= 6a + 10b + 5\) \(= 2(3a + 5b + 2) + 1\), which is odd.</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e5"><span class="qt">Evaluate the proposed proof of the following result: “If \(x\) and \(y\) are even numbers, then \(x + y\) is even.” Proof: Take the even numbers \(x = 2k\) and \(y = 2k\) for some integer \(k\). Observe that \(x + y = 2k + 2k = 4k = 2(2k)\). Since \(2k\) is an integer, \(x + y\) is even.</span><span class="side"><span class="tl">نهائي 1447 · درجتين</span><a class="go" href="#s-e5">الحل <span class="ref" data-to="s-e5"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l6">الدرس 6: القسمة<span class="tag past">ميد 1447</span><span class="tag sol">4.1</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. التعريف</p><div class="ex2"><div class="a">«يقسم»: الثاني يساوي الأول ضرب عدد صحيح.</div><div class="m">\(a \mid b \iff b = ac\) for some \(c \in \mathbb{Z}\)</div></div>
+    <p class="mq">2. الخطوات</p><div class="ex2"><div class="a">كل «يقسم» في الشرط اكتبها مساواة بحرف جديد.</div><div class="m">\(a \mid b\ \Rightarrow\ b = ax\)</div><div class="a">عوّض، وطلّع العدد اللي يقسم عامل مشترك.</div><div class="m">\(c = (ax)y = a(xy)\)</div><div class="a">لو «ما يقسم» في الشرط: اقلب بعكس النقيض.</div><div class="m">\(5 \nmid \ldots\ \to\ 5 \mid \ldots\)</div><div class="a">«ما يقسمه ثلاثة» يعني الباقي واحد أو اثنين: حالتين.</div><div class="m">\(x = 3p + 1\) or \(x = 3p + 2\)</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 1</i></div><div class="v">Let \(a, b, c \in \mathbb{Z}\) with \(a \ne 0\) and \(b \ne 0\). If \(a \mid b\) and \(b \mid c\), then \(a \mid c\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Assume that \(a \mid b\) and \(b \mid c\). Then \(b = ax\) and \(c = by\), where \(x, y \in \mathbb{Z}\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">Therefore, \(c = by = (ax)y = a(xy)\). Since \(xy\) is an integer, \(a \mid c\).<div class="ex2"><div class="a full">نعوّض الأولى في الثانية، ونطلّع العدد الأول.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 2</i></div><div class="v">Let \(x \in \mathbb{Z}\). If \(2 \mid (x^2 - 1)\), then \(4 \mid (x^2 - 1)\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>فردي</i></div><div class="v">Assume that \(2 \mid (x^2 - 1)\). So \(x^2 - 1 = 2y\), and \(x^2 = 2y + 1\) is odd. It follows that \(x\) is odd, so \(x = 2z + 1\) for some integer \(z\).<div class="ex2"><div class="a full">المربع فردي، فالعدد نفسه فردي، من نظرية المربع في الدرس 3.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">Then \(x^2 - 1\) \(= (2z + 1)^2 - 1\) \(= 4z^2 + 4z\) \(= 4(z^2 + z)\). Since \(z^2 + z \in \mathbb{Z}\), \(4 \mid (x^2 - 1)\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s7" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 6 و7</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 3</i></div><div class="v">Let \(n \in \mathbb{Z}\). If \(5 \nmid (n^2 + 4)\), then \(5 \nmid (n - 1)\) and \(5 \nmid (n + 1)\).<div class="ex2"><div class="a full">جا في ميد 1447 بأربع درجات، بالحرف.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v"><span class="k1">Assume that \(5 \mid (n - 1)\) or \(5 \mid (n + 1)\).</span> We consider these two cases.<div class="ex2"><div class="a full">عكس النقيض: عكس «ما يقسم وما يقسم» هو «يقسم أو يقسم». وفيه «أو»، فحالتين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>حالة 1</i></div><div class="v">Case 1. \(5 \mid (n - 1)\). Then \(n = 5a + 1\), so \(n^2 + 4\) \(= 25a^2 + 10a + 5\) \(= 5(5a^2 + 2a + 1)\).<div class="ex2"><div class="a">الواحد وأربعة تطلع خمسة، فنطلّع الخمسة.</div><div class="m">\((5a + 1)^2 + 4\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>حالة 2</i></div><div class="v">Case 2. \(5 \mid (n + 1)\). Then \(n = 5b - 1\), so \(n^2 + 4\) \(= 25b^2 - 10b + 5\) \(= 5(5b^2 - 2b + 1)\). In both cases, \(5 \mid (n^2 + 4)\).</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 4</i></div><div class="v">Let \(x, y \in \mathbb{Z}\). Then \(3 \mid xy\) if and only if \(3 \mid x\) or \(3 \mid y\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>اتجاه 1</i></div><div class="v">Assume that \(3 \mid x\) or \(3 \mid y\). Without loss of generality, \(x = 3z\). Then \(xy = 3(zy)\), so \(3 \mid xy\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العكس</i></div><div class="v">For the converse, assume that \(3 \nmid x\) and \(3 \nmid y\). Then \(x = 3p + 1\) or \(3p + 2\), and \(y = 3q + 1\) or \(3q + 2\): four cases. Case 1: \(xy\) \(= (3p + 1)(3q + 1)\) \(= 3(3pq + p + q) + 1\), so \(3 \nmid xy\). The other cases are similar.<div class="ex2"><div class="a full">بعكس النقيض. وكل عدد له حالتين، فالمجموع أربع حالات، وكلها نفس الطريقة.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e6"><span class="qt">Let \(n \in \mathbb{Z}\). Prove that if \(3 \nmid (n^2 + 2)\), then \(3 \mid n\).</span><span class="side"><span class="tl">تمرين 6</span><a class="go" href="#s-e6">الحل <span class="ref" data-to="s-e6"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l7">الدرس 7: التطابق<span class="tag sol">4.2</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. التعريف</p><div class="ex2"><div class="a">العددين متطابقين لو الفرق بينهم يقبل القسمة على العدد.</div><div class="m">\(a \equiv b \pmod{n} \iff n \mid (a - b)\)</div><div class="a">أمثلة: الفرق 15 يقبل القسمة على 3، والفرق 10 ما يقبل القسمة على 6.</div><div class="m">\(17 \equiv 2 \pmod 3,\ \ 14 \not\equiv 4 \pmod 6\)</div></div>
+    <p class="mq">2. الخطوات</p><div class="ex2"><div class="a">حوّل كل تطابق في الشرط إلى فرق يساوي العدد ضرب حرف جديد.</div><div class="m">\(a - b = nx,\ \ c - d = ny\)</div><div class="a">في الجمع: اجمع المعادلتين. وفي الضرب: اكتب كل عدد لحاله، واضرب.</div><div class="m">\(a = b + nx,\ \ c = d + ny\)</div><div class="a">طلّع العدد عامل مشترك، وارجع للتطابق.</div><div class="m">\(ac - bd = n(\ldots)\)</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 5</i></div><div class="v">Let \(a, b, c, d, n \in \mathbb{Z}\), \(n \ge 2\). If \(a \equiv b \pmod{n}\) and \(c \equiv d \pmod{n}\), then \(a + c \equiv b + d \pmod{n}\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Assume that \(a \equiv b \pmod{n}\) and \(c \equiv d \pmod{n}\). Then \(a - b = nx\) and \(c - d = ny\) for some integers \(x\) and \(y\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s8" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 7 و8</span><span class="lv must">أساسي</span><span class="pn"></span></div>
+<div class="it">
+  <p class="cont">تكملة: مثال 5</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>نجمع</i></div><div class="v">Adding these two equations, \((a + c) - (b + d) = nx + ny = n(x + y)\). Since \(x + y\) is an integer, \(n \mid [(a + c) - (b + d)]\). Hence, \(a + c \equiv b + d \pmod{n}\).<div class="ex2"><div class="a full">نرتّب: الأعداد اللي على اليسار مع بعض، واللي على اليمين مع بعض.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 6</i></div><div class="v">With the same assumptions, \(ac \equiv bd \pmod{n}\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Then \(a - b = nx\) and \(c - d = ny\), where \(x, y \in \mathbb{Z}\). Thus, \(a = b + nx\) and \(c = d + ny\).<div class="ex2"><div class="a full">في الضرب نكتب كل عدد لحاله، عشان نضربهم.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نضرب</i></div><div class="v">So \(ac\) \(= (b + nx)(d + ny)\) \(= bd + dnx + bny + n^2xy\) \(= bd + n(dx + by + nxy)\). Thus \(ac - bd = n(dx + by + nxy)\), and \(ac \equiv bd \pmod{n}\).<div class="ex2"><div class="a full">نفك القوسين. وكل حد غير الأول فيه العدد، فنطلّعه.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e7"><span class="qt">Let \(a, b, n \in \mathbb{Z}\), \(n \ge 2\). Prove that if \(a \equiv b \pmod{n}\), then \(a^2 \equiv b^2 \pmod{n}\).</span><span class="side"><span class="tl">تمرين 7</span><a class="go" href="#s-e7">الحل <span class="ref" data-to="s-e7"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l8">الدرس 8: الأعداد الحقيقية<span class="tag sol">السلايدات</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. حقائق تحتاجها</p><div class="ex2"><div class="a">المربع، وأي أس زوجي، ما يطلع سالب. والسالب أس فردي يظل سالب.</div><div class="m">\(a^2 \ge 0,\ \ a \lt 0 \Rightarrow a^3 \lt 0\)</div></div>
+    <p class="mq">2. حاصل ضرب يساوي صفر</p><div class="ex2"><div class="a">حالتين: الأول صفر، أو مو صفر فنضرب في مقلوبه.</div><div class="m">\(xy = 0 \Rightarrow x = 0\) or \(y = 0\)</div></div>
+    <p class="mq">3. معادلة تكعيبية</p><div class="ex2"><div class="a">حلّل بالتجميع: طلّع عامل مشترك من كل حدين، ويطلع قوس مشترك.</div><div class="m">\(x^2(x - 7) + 3(x - 7)\)</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 7</i></div><div class="v">Let \(x, y \in \mathbb{R}\). If \(xy = 0\), then \(x = 0\) or \(y = 0\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>حالة 1</i></div><div class="v">Assume that \(xy = 0\). Case 1. \(x = 0\). Then we have the desired conclusion.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>حالة 2</i></div><div class="v">Case 2. \(x \ne 0\). Multiplying \(xy = 0\) by \(\frac{1}{x}\), we obtain \(\frac{1}{x}(xy) = 0\). Since \(\frac{1}{x}(xy) = (\frac{1}{x}x)y = y\), it follows that \(y = 0\).<div class="ex2"><div class="a full">نقدر نضرب في المقلوب لأن العدد مو صفر. والعدد ضرب مقلوبه يساوي واحد.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 8</i></div><div class="v">Let \(x \in \mathbb{R}\). If \(x^3 - 7x^2 + 3x - 21 = 0\), then \(x = 7\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نحلّل</i></div><div class="v">Observe that \(x^3 - 7x^2 + 3x - 21\) \(= x^2(x - 7) + 3(x - 7)\) \(= (x^2 + 3)(x - 7)\) \(= 0\).<div class="ex2"><div class="a full">التريك: من أول حدين نطلّع مربع العدد، ومن آخر حدين ثلاثة، فيطلع نفس القوس.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الختام</i></div><div class="v">Therefore, \(x - 7 = 0\) or \(x^2 + 3 = 0\). Since \(x^2 + 3 \ne 0\), it follows that \(x = 7\).<div class="ex2"><div class="a">مربع العدد وزايد ثلاثة موجب دايماً، فما يصير صفر.</div><div class="m">\(x^2 + 3 \ge 3\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s9" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرسين 8 و9</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e8"><span class="qt">Let \(x \in \mathbb{R}\). Prove that if \(x^3 + 2x^2 + 5x + 10 = 0\), then \(x = -2\).</span><span class="side"><span class="tl">تمرين 8</span><a class="go" href="#s-e8">الحل <span class="ref" data-to="s-e8"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="l9">الدرس 9: المجموعات<span class="tag past">ميد 1447</span><span class="tag sol">4.4 إلى 4.6</span></h2>
+  <div class="method">
+    <p class="mt">طريقة الحل لكل سؤال في هالدرس</p>
+    <p class="mq">1. «مجموعة جزء من مجموعة»</p><div class="ex2"><div class="a">خذ عنصر من الأولى، وأثبت إنه في الثانية.</div><div class="m">Let \(x \in A\). … Thus \(x \in B\).</div></div>
+    <p class="mq">2. «مجموعتين متساويتين»</p><div class="ex2"><div class="a">اتجاهين: كل وحدة جزء من الثانية.</div><div class="m">\(A \subseteq B\) and \(B \subseteq A\)</div></div>
+    <p class="mq">3. حاصل الضرب الديكارتي</p><div class="ex2"><div class="a">العنصر زوج: الأول من المجموعة الأولى، والثاني من الثانية.</div><div class="m">\((x, y) \in A \times B \iff x \in A,\ y \in B\)</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 9</i></div><div class="v">For every two sets \(A\) and \(B\), \(A - B = A \cap \overline{B}\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الاتجاه 1</i></div><div class="v">Let \(x \in A - B\). Then \(x \in A\) and \(x \notin B\), so \(x \in \overline{B}\). Therefore, \(x \in A \cap \overline{B}\). Hence, \(A - B \subseteq A \cap \overline{B}\).<div class="ex2"><div class="a full">الفرق يعني في الأولى ومو في الثانية. و«مو في الثانية» يعني في مكمّلتها.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الاتجاه 2</i></div><div class="v">Let \(y \in A \cap \overline{B}\). Then \(y \in A\) and \(y \in \overline{B}\), so \(y \notin B\). Thus, \(y \in A - B\). Hence, \(A \cap \overline{B} \subseteq A - B\).</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 10</i></div><div class="v">Let \(A\) and \(B\) be sets. Then \(A \cup B = A\) if and only if \(B \subseteq A\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>اتجاه 1</i></div><div class="v">(By contrapositive.) Assume that \(B \not\subseteq A\). Then there is \(x \in B\) with \(x \notin A\). Since \(x \in B\), \(x \in A \cup B\). But \(x \notin A\), so \(A \cup B \ne A\).<div class="ex2"><div class="a full">عكس «جزء من» هو: فيه عنصر في الأولى مو في الثانية.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>اتجاه 2</i></div><div class="v">Assume that \(B \subseteq A\). Clearly, \(A \subseteq A \cup B\). Let \(y \in A \cup B\). Then \(y \in A\) or \(y \in B\). If \(y \in B\), then \(y \in A\), since \(B \subseteq A\). So \(A \cup B \subseteq A\), and \(A \cup B = A\).<div class="ex2"><div class="a full">التساوي اتجاهين، والأول واضح. والثاني فيه «أو»، فحالتين.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>مثال 11</i></div><div class="v">For sets \(A\), \(B\) and \(C\), \(A \times (B \cup C)\) \(= (A \times B) \cup (A \times C)\).<div class="ex2"><div class="a full">جا في ميد 1447 بأربع درجات، بالحرف.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الاتجاه 1</i></div><div class="v">Let \((x, y) \in A \times (B \cup C)\). Then \(x \in A\) and \(y \in B \cup C\). Thus, \(y \in B\) or \(y \in C\), say the former. Then \((x, y) \in A \times B\), and so \((x, y) \in (A \times B) \cup (A \times C)\).<div class="ex2"><div class="a full">«نقول الأولى»: الحالتين نفس الشي، فنحلّ وحدة.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الاتجاه 2</i></div><div class="v">Let \((x, y) \in (A \times B) \cup (A \times C)\). Then \((x, y) \in A \times B\) or \((x, y) \in A \times C\), say the former. Then \(x \in A\) and \(y \in B \subseteq B \cup C\). Hence, \((x, y) \in A \times (B \cup C)\).</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s10" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الدرس 9 · 4.4 إلى 4.6</span><span class="lv top">★ يتكرر في الاختبارات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلّه على ورقتك، وبعدها اضغط «الحل»</span></div>
+    <div class="tw" id="q-e9"><span class="qt">Prove that for sets \(A\), \(B\) and \(C\), \(A \times (B \cap C)\) \(= (A \times B) \cap (A \times C)\).</span><span class="side"><span class="tl">تمرين 9</span><a class="go" href="#s-e9">الحل <span class="ref" data-to="s-e9"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="p-answers">الحلول<span class="tag sol">شيّك</span></h2>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e1"><span>تمرين 1 · البرهان الفارغ</span><a class="back" href="#q-e1">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نكمل المربع</i></div><div class="v">Observe that \(x^2 - 4x + 5\) \(= (x - 2)^2 + 1\) \(\ge 1\) \(\gt 0\).<div class="ex2"><div class="a">نفس مثال 2: نكمل المربع. نص معامل الحرف اثنين، ومربعه أربعة.</div><div class="m">\(x^2 - 4x + 4 = (x - 2)^2\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الختام</i></div><div class="v">Thus, \(x^2 - 4x + 5 \le 0\) is false for all \(x \in \mathbb{R}\), and the implication is true.<div class="ex2"><div class="a full">الشرط مستحيل، فالجملة صحيحة. وما يهم إن النتيجة غريبة.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e2"><span>تمرين 2 · البرهان المباشر</span><a class="back" href="#q-e2">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Assume that \(n\) is odd. Then \(n = 2k + 1\) for some integer \(k\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">So \(n^2 + 3n\) \(= (2k+1)^2 + 3(2k+1)\) \(= 4k^2 + 4k + 1 + 6k + 3\) \(= 4k^2 + 10k + 4\) \(= 2(2k^2 + 5k + 2)\).<div class="ex2"><div class="a">نفك المربع: مربع الأول، وضعف حاصل الضرب، ومربع الثاني.</div><div class="m">\((2k+1)^2 = 4k^2 + 4k + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Since \(2k^2 + 5k + 2 \in \mathbb{Z}\), \(n^2 + 3n\) is even.</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e3"><span>تمرين 3 · عكس النقيض</span><a class="back" href="#q-e3">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v">Assume that \(x\) is even. Then \(x = 2a\) for some integer \(a\).<div class="ex2"><div class="a full">الشرط فيه مربع وصعب نبدأ منه، فنفرض عكس النتيجة.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نعوّض</i></div><div class="v">So \(x^2 - 6x + 5\) \(= 4a^2 - 12a + 5\) \(= 2(2a^2 - 6a + 2) + 1\).<div class="ex2"><div class="a">الخمسة نكتبها أربعة وواحد.</div><div class="m">\(5 = 4 + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Since \(2a^2 - 6a + 2 \in \mathbb{Z}\), \(x^2 - 6x + 5\) is odd.</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e4"><span>تمرين 4 · نهائي 1447: الحالات</span><a class="back" href="#q-e4">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>زوجي</i></div><div class="v">Case 1. \(n\) is even. Then \(n = 2x\), so \(5n^2 + 3n + 1\) \(= 20x^2 + 6x + 1\) \(= 2(10x^2 + 3x) + 1\), which is odd.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>فردي</i></div><div class="v">Case 2. \(n\) is odd. Then \(n = 2y + 1\), so \(5n^2 + 3n + 1\) \(= 5(4y^2 + 4y + 1) + 6y + 3 + 1\) \(= 20y^2 + 26y + 9\) \(= 2(10y^2 + 13y + 4) + 1\), which is odd.<div class="ex2"><div class="a">اجمع الأعداد لحالها: خمسة وثلاثة وواحد تطلع تسعة، يعني ثمانية وواحد.</div><div class="m">\(9 = 8 + 1\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>طريقة ثانية</i></div><div class="v">(The official answer uses the two theorems: if \(n\) is even, \(5n^2\) and \(3n\) are even; if \(n\) is odd, they are both odd. Either way, \(5n^2 + 3n\) is even, so \(5n^2 + 3n + 1\) is odd.)<div class="ex2"><div class="a full">هذي طريقة الإجابة الرسمية بنظرية الزوجية ونظرية حاصل الضرب. والطريقتين صح.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s11" style="gap:1.5mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e5"><span>تمرين 5 · نهائي 1447: قيّم البرهان</span><a class="back" href="#q-e5">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الخطأ</i></div><div class="v">The proof is not correct: it takes \(x = y = 2k\), while \(x\) and \(y\) must be arbitrary even integers.<div class="ex2"><div class="a full">نفس الحرف للعددين يعني فرض إنهم متساويين. والسؤال عن أي عددين زوجيين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الصح</i></div><div class="v">Let \(x = 2a\) and \(y = 2b\), where \(a, b \in \mathbb{Z}\). Then \(x + y = 2a + 2b = 2(a + b)\). Since \(a + b \in \mathbb{Z}\), \(x + y\) is even.</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e6"><span>تمرين 6 · القسمة بعكس النقيض</span><a class="back" href="#q-e6">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v">Assume that \(3 \nmid n\). Then \(n = 3q + 1\) or \(n = 3q + 2\) for some integer \(q\).<div class="ex2"><div class="a full">عكس النقيض: عكس «يقسم» هو «ما يقسم»، والباقي واحد أو اثنين: حالتين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>حالة 1</i></div><div class="v">Case 1. \(n = 3q + 1\). Then \(n^2 + 2\) \(= 9q^2 + 6q + 3\) \(= 3(3q^2 + 2q + 1)\).<div class="ex2"><div class="a full">واحد واثنين تطلع ثلاثة، فنطلّع الثلاثة.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>حالة 2</i></div><div class="v">Case 2. \(n = 3q + 2\). Then \(n^2 + 2\) \(= 9q^2 + 12q + 6\) \(= 3(3q^2 + 4q + 2)\). In both cases, \(3 \mid (n^2 + 2)\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e7"><span>تمرين 7 · التطابق</span><a class="back" href="#q-e7">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الفرض</i></div><div class="v">Assume that \(a \equiv b \pmod{n}\). Then \(a - b = nx\) for some integer \(x\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نحلّل</i></div><div class="v">So \(a^2 - b^2\) \(= (a - b)(a + b)\) \(= nx(a + b)\) \(= n[x(a + b)]\). Since \(x(a + b) \in \mathbb{Z}\), \(n \mid (a^2 - b^2)\). Hence, \(a^2 \equiv b^2 \pmod{n}\).<div class="ex2"><div class="a">التريك: فرق مربعين يتحلل لقوسين، وواحد منهم هو الفرق اللي عندنا.</div><div class="m">\(a^2 - b^2 = (a - b)(a + b)\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e8"><span>تمرين 8 · الأعداد الحقيقية</span><a class="back" href="#q-e8">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نحلّل</i></div><div class="v">Observe that \(x^3 + 2x^2 + 5x + 10\) \(= x^2(x + 2) + 5(x + 2)\) \(= (x^2 + 5)(x + 2)\) \(= 0\).<div class="ex2"><div class="a full">نفس تريك مثال 8: من أول حدين مربع العدد، ومن آخر حدين خمسة.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الختام</i></div><div class="v">So \(x + 2 = 0\) or \(x^2 + 5 = 0\). Since \(x^2 + 5 \ne 0\), it follows that \(x = -2\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-e9"><span>تمرين 9 · المجموعات</span><a class="back" href="#q-e9">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الاتجاه 1</i></div><div class="v">Let \((x, y) \in A \times (B \cap C)\). Then \(x \in A\), \(y \in B\) and \(y \in C\). So \((x, y) \in A \times B\) and \((x, y) \in A \times C\). Thus, \((x, y) \in (A \times B) \cap (A \times C)\).<div class="ex2"><div class="a full">هنا «و» مو «أو»، فما فيه حالات.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الاتجاه 2</i></div><div class="v">Let \((x, y) \in (A \times B) \cap (A \times C)\). Then \(x \in A\), \(y \in B\) and \(y \in C\). So \(y \in B \cap C\), and \((x, y) \in A \times (B \cap C)\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Hence, \(A \times (B \cap C)\) \(= (A \times B) \cap (A \times C)\).</div></div>
+  </div>
+</div>
+</section>
