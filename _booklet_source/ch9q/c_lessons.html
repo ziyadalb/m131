@@ -1,0 +1,548 @@
+<section class="page" id="p-s1" style="gap:1.2mm">
+  <div class="hdr"><span class="u">القاموس والجمل الجاهزة</span><span class="pn"></span></div>
+<div class="it">
+  <h2 class="t" id="p-dict">القاموس والجمل الجاهزة<span class="tag sol">3 دقايق</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>انعكاسية:</b> كل عنصر مرتبط بنفسه.</div><div class="m">\(x \rel x\) for every \(x \in A\)</div><div class="a"><b>تماثلية:</b> لو الأول مرتبط بالثاني، فالثاني مرتبط بالأول.</div><div class="m">\(x \rel y \Rightarrow y \rel x\)</div><div class="a"><b>متعدية:</b> لو الأول بالثاني، والثاني بالثالث، فالأول بالثالث.</div><div class="m">\(x \rel y,\ y \rel z \Rightarrow x \rel z\)</div><div class="a"><b>علاقة تكافؤ:</b> الخصائص الثلاث مع بعض.</div><div class="m">equivalence relation</div><div class="a"><b>فئة التكافؤ:</b> كل العناصر المرتبطة بالعنصر.</div><div class="m">\([a] = \{x \in A : x \rel a\}\)</div><div class="a"><b>تجزئة:</b> مجموعات غير خالية، ما تتقاطع، وتغطي المجموعة كلها.</div><div class="m">partition</div></div></div>
+</div>
+<div class="it">
+  <h3>الجمل الجاهزة: احفظها، وتنفعك في أي سؤال</h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><i>انعكاسية</i></div><div class="v"><span class="k1">Let \(a \in A\).</span> Then … <span class="k1">Thus \(a \rel a\), and \(R\) is reflexive.</span></div></div>
+    <div class="r"><div class="l"><i>تماثلية</i></div><div class="v"><span class="k1">Assume that \(a \rel b\).</span> Then … <span class="k1">Hence \(b \rel a\), and \(R\) is symmetric.</span></div></div>
+    <div class="r"><div class="l"><i>متعدية</i></div><div class="v"><span class="k1">Assume that \(a \rel b\) and \(b \rel c\).</span> Then … <span class="k1">Hence \(a \rel c\), and \(R\) is transitive.</span></div></div>
+    <div class="r"><div class="l"><i>تنفي</i></div><div class="v"><span class="k1">\(R\) is not symmetric since</span> \((a, b) \in R\) but \((b, a) \notin R\). <span class="k1">\(R\) is not transitive. For example,</span> \(0 \rel 2\) and \(2 \rel 4\), but \(0 \nrel 4\).<div class="ex2"><div class="a full">لو الخاصية غلط، يكفي مثال واحد: زوج من الأزواج، أو أرقام في القاعدة.</div></div></div></div>
+    <div class="r"><div class="l"><i>الختام</i></div><div class="v"><span class="k1">Therefore, \(R\) is an equivalence relation.</span></div></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="c1">1. العلاقة والمعكوس<span class="tag sol">سهل وسريع</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>الطريقة:</b> المجال الأوائل في الأزواج، والمدى الثواني، والمعكوس نقلب كل زوج.</div><div class="m">\((a, s) \to (s, a)\)</div><div class="a"><b>بالقاعدة:</b> المعكوس نفس القاعدة، بس نبدّل مكان الحرفين.</div><div class="m">\(x + 4y \to y + 4x\)</div><div class="a full"><b>انتبه:</b> المجال والمدى مجموعات، فالعنصر المكرر نكتبه مرة وحدة.</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-901"><div class="l"><i>9.1</i></div><div class="v">For the sets \(A = \{a, b, c\}\) and \(B = \{r, s, t, u\}\), let \(R = \{(a, s), (a, t), (b, t)\}\) be a relation from \(A\) to \(B\). Determine \(\text{dom}(R)\) and \(\text{range}(R)\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>المجال</i></div><div class="v"><span class="k1">\(\text{dom}(R) = \{a, b\}\).</span><div class="ex2"><div class="a">الأوائل في الأزواج، والمكرر مرة. وما فيه زوج يبدأ بهذا:</div><div class="m">\(c \notin \text{dom}(R)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>المدى</i></div><div class="v"><span class="k1">\(\text{range}(R) = \{s, t\}\).</span><div class="ex2"><div class="a">الثواني في الأزواج. وهذولي ما جوا ثواني:</div><div class="m">\(r, u \notin \text{range}(R)\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-907"><div class="l"><i>9.7</i></div><div class="v">Determine the inverse relation \(R^{-1}\) for the relation \(R = \{(x, y) : x + 4y \text{ is odd}\}\) defined on \(\mathbb{N}\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نبدّل</i></div><div class="v">\(R^{-1} = \{(x, y) : (y, x) \in R\}\) \(= \{(x, y) : y + 4x \text{ is odd}\}\).<div class="ex2"><div class="a">نحط الثاني مكان الأول في القاعدة، والأول مكان الثاني.</div><div class="m">\(x + 4y \to y + 4x\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نبسّط</i></div><div class="v">Since \(4x\) is even, \(y + 4x\) is odd if and only if \(y\) is odd. So \(R^{-1} = \{(x, y) : y \text{ is odd}\}\).<div class="ex2"><div class="a full">أربعة في أي عدد يطلع زوجي، والزوجي ما يغيّر الفردي.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s2" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.1 · العلاقة والمعكوس</span><span class="pn"></span></div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-904"><span class="qt">Let \(A = \{a, b, c\}\) and \(B = \{1, 2, 3, 4\}\). Then \(R_1 = \{(a, 2), (a, 3), (b, 1), (b, 3), (c, 4)\}\) is a relation from \(A\) to \(B\), while \(R_2 = \{(1, b), (1, c), (2, a), (2, b),\) \((3, c), (4, a), (4, c)\}\) is a relation from \(B\) to \(A\). A relation \(R\) is defined on \(A\) by \(x \rel y\) if there exists \(z \in B\) such that \(x \mathrel{R_1} z\) and \(z \mathrel{R_2} y\). Express \(R\) by listing its elements.</span><span class="side"><span class="tl">9.4</span><a class="go" href="#s-904">الحل <span class="ref" data-to="s-904"></span></a></span></div>
+    <div class="tw" id="q-910"><span class="qt">Let \(A\) be a set with \(|A| = 4\). What is the maximum number of elements that a relation \(R\) on \(A\) can contain so that \(R \cap R^{-1} = \emptyset\)?</span><span class="side"><span class="tl">9.10</span><a class="go" href="#s-910">الحل <span class="ref" data-to="s-910"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <div class="same"><span class="st">نفس الطريقة، ما تحتاج تحلها. جوابها المختصر:</span><a class="go" href="#s-905">9.5 <span class="ref" data-to="s-905"></span></a><a class="go" href="#s-906">9.6 <span class="ref" data-to="s-906"></span></a><a class="go" href="#s-908">9.8 <span class="ref" data-to="s-908"></span></a><a class="go" href="#s-902">9.2 <span class="ref" data-to="s-902"></span></a><a class="go" href="#s-903">9.3 <span class="ref" data-to="s-903"></span></a><a class="go" href="#s-909">9.9 <span class="ref" data-to="s-909"></span></a></div>
+</div>
+<div class="it">
+  <h2 class="t" id="c2">2. الخصائص لعلاقة مكتوبة بالأزواج<span class="tag past">★ متوقع</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>انعكاسية:</b> كل عنصر في المجموعة لازم زوجه مع نفسه. واحد ناقص يكفي، واكتبه.</div><div class="m">\((b, b) \notin R\)</div><div class="a"><b>تماثلية:</b> لكل زوج: مقلوبه موجود؟ واحد ناقص يكفي.</div><div class="m">\((a, b) \in R,\ (b, a) \notin R\)</div><div class="a"><b>متعدية:</b> لكل زوجين يتسلسلون، يعني الثاني يبدأ بآخر الأول: الزوج من البداية للنهاية موجود؟</div><div class="m">\((x, y), (y, z) \Rightarrow (x, z)\)</div><div class="a"><b>التريك:</b> في المتعدية، الأزواج اللي من العنصر لنفسه ما تحتاج تشييك. بس انتبه: الزوج ومقلوبه يبون العنصر مع نفسه.</div><div class="m">\((a, b), (b, a) \Rightarrow (a, a)\)</div><div class="a"><b>انتبه:</b> لو ما فيه ولا تسلسل، فهي متعدية. وهذي تجي كثير.</div><div class="m">\(\{(a, b)\}\) is transitive</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-911"><div class="l"><i>9.11</i></div><div class="v">Let \(A = \{a, b, c, d\}\) and let \(R = \{(a, a), (a, b), (a, c), (a, d), (b, b),\) \((b, c), (b, d), (c, c), (c, d), (d, d)\}\) be a relation on \(A\). Which of the properties reflexive, symmetric and transitive does the relation \(R\) possess? If \(R\) does not possess one of these properties, explain why.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v"><span class="k1">\(R\) is reflexive since</span> \((a, a), (b, b), (c, c), (d, d) \in R\).<div class="ex2"><div class="a full">الحروف الأربعة كلها مرتبطة بنفسها.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v"><span class="k1">\(R\) is not symmetric since</span> \((a, b) \in R\) but \((b, a) \notin R\).<div class="ex2"><div class="a full">زوج واحد مقلوبه ناقص يكفي، واكتبه بالاسم.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v">The pairs \((x, y), (y, z) \in R\) with \(x \ne y\) and \(y \ne z\) are \((a, b), (b, c)\); \((a, b), (b, d)\); \((a, c), (c, d)\); \((b, c), (c, d)\). Since \((a, c), (a, d), (b, d) \in R\), <span class="k1">\(R\) is transitive.</span> (Pairs with \(x = y\) or \(y = z\) need no check.)<div class="ex2"><div class="a full">نكتب كل تسلسل بين حروف مختلفة، ونتأكد إن زوجه موجود: أربع تسلسلات، وكلها زوجها موجود.</div><div class="a">وبطريقة أسرع: العلاقة هي «قبل أو يساوي» في ترتيب الحروف.</div><div class="m">\(a, b, c, d\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-912"><span class="qt">Let \(S = \{a, b, c\}\). Then \(R = \{(a, a), (a, b), (a, c)\}\) is a relation on \(S\). Which of the properties reflexive, symmetric and transitive does the relation \(R\) possess? Justify your answers.</span><span class="side"><span class="tl">9.12</span><a class="go" href="#s-912">الحل <span class="ref" data-to="s-912"></span></a></span></div>
+    <div class="tw" id="q-913"><span class="qt">Let \(S = \{a, b, c\}\). Then \(R = \{(a, b)\}\) is a relation on \(S\). Which of the properties reflexive, symmetric and transitive does the relation \(R\) possess?</span><span class="side"><span class="tl">9.13</span><a class="go" href="#s-913">الحل <span class="ref" data-to="s-913"></span></a></span></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s3" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.2 · الخصائص الثلاث</span><span class="pn"></span></div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>تكملة: دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-917"><span class="qt">Let \(R = \emptyset\) be the empty relation on a nonempty set \(A\). Which of the properties reflexive, symmetric and transitive does \(R\) possess?</span><span class="side"><span class="tl">9.17</span><a class="go" href="#s-917">الحل <span class="ref" data-to="s-917"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="c3">3. الخصائص لعلاقة بقاعدة<span class="tag past">★ متوقع</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>انعكاسية:</b> عوّض نفس العدد مكان الاثنين.</div><div class="m">\(|a - a| = 0 \le 2\)</div><div class="a"><b>تماثلية:</b> افرض إنها تمشي من الأول للثاني، وبيّن إنها تمشي بالعكس.</div><div class="m">\(|b - a| = |a - b|\)</div><div class="a"><b>متعدية:</b> لو تحس إنها غلط: ثلاث أعداد صغيرة، الوسط قريب من الاثنين، والطرفين بعيدين عن بعض.</div><div class="m">\(0 \rel 2,\ 2 \rel 4,\ 0 \nrel 4\)</div><div class="a full"><b>انتبه:</b> الصح يبي برهان بالحروف، والغلط يكفيه مثال واحد بأرقام.</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-915"><div class="l"><i>9.15</i></div><div class="v">A relation \(R\) is defined on \(\mathbb{Z}\) by \(a \rel b\) if \(|a - b| \le 2\). Which of the properties reflexive, symmetric and transitive does the relation \(R\) possess? If \(R\) does not possess one of these properties, explain why.<div class="ex2"><div class="a full">نفس مثال السلايدات، بس فيه المسافة واحد بدل اثنين.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v"><span class="k1">Let \(a \in \mathbb{Z}\).</span> Since \(|a - a| = 0 \le 2\), \(a \rel a\). <span class="k1">So \(R\) is reflexive.</span><div class="ex2"><div class="a full">نعوّض نفس العدد مكان الاثنين: الفرق صفر.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v"><span class="k1">Assume that \(a \rel b\).</span> Then \(|a - b| \le 2\). Since \(|b - a| = |a - b| \le 2\), \(b \rel a\). <span class="k1">So \(R\) is symmetric.</span><div class="ex2"><div class="a">المسافة من الأول للثاني نفس المسافة من الثاني للأول.</div><div class="m">\(|3 - 1| = |1 - 3| = 2\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v"><span class="k1">\(R\) is not transitive. For example,</span> \(0 \rel 2\) and \(2 \rel 4\) since \(|0 - 2| = 2 \le 2\) and \(|2 - 4| = 2 \le 2\). However, \(|0 - 4| = 4 \gt 2\). So \(0 \nrel 4\).<div class="ex2"><div class="a full">نختار وسط يبعد اثنين عن كل طرف، فالطرفين يبعدون أربعة.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-919"><span class="qt">A relation \(R\) is defined on \(\mathbb{Z}\) by \(x \rel y\) if \(x \cdot y \ge 0\). Prove or disprove the following: (a) \(R\) is reflexive, (b) \(R\) is symmetric, (c) \(R\) is transitive.</span><span class="side"><span class="tl">9.19</span><a class="go" href="#s-919">الحل <span class="ref" data-to="s-919"></span></a></span></div>
+    <div class="tw" id="q-923"><span class="qt">A relation \(R\) is defined on \(\mathbb{N}\) by \(a \rel b\) if either \(a \mid b\) or \(b \mid a\). Determine which of the properties reflexive, symmetric and transitive are possessed by \(R\).</span><span class="side"><span class="tl">9.23</span><a class="go" href="#s-923">الحل <span class="ref" data-to="s-923"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <div class="same"><span class="st">نفس الطريقة، ما تحتاج تحلها. جوابها المختصر:</span><a class="go" href="#s-922">9.22 <span class="ref" data-to="s-922"></span></a><a class="go" href="#s-928">9.28 <span class="ref" data-to="s-928"></span></a><a class="go" href="#s-938">9.38 <span class="ref" data-to="s-938"></span></a></div>
+</div>
+<div class="it">
+  <h2 class="t" id="c4">4. كوّن مثال<span class="tag sol">مهم</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>القطع:</b> الأزواج من العنصر لنفسه تعطي انعكاسية. والزوج مع مقلوبه يحافظ على التماثل.</div><div class="m">\(D = \{(1, 1), (2, 2), (3, 3), (4, 4)\}\)</div><div class="a"><b>تخرّب:</b> زوج بدون مقلوبه يخرب التماثل. وزوجين يتسلسلون بدون زوجهم يخربون التعدي.</div><div class="m">\((1, 2), (2, 3)\) but not \((1, 3)\)</div><div class="a full"><b>انتبه:</b> بعد ما تكتب المثال، اكتب سبب كل خاصية: موجودة أو لا.</div></div></div>
+</div>
+</section>
+
+<section class="page" id="p-s4" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.2 · الخصائص الثلاث</span><span class="pn"></span></div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-918"><div class="l"><i>9.18</i></div><div class="v">Let \(A = \{1, 2, 3, 4\}\). Give an example of a relation on \(A\) that is: (a) reflexive and symmetric but not transitive. (b) reflexive and transitive but not symmetric. (c) symmetric and transitive but not reflexive. (d) reflexive but neither symmetric nor transitive. (e) symmetric but neither reflexive nor transitive. (f) transitive but neither reflexive nor symmetric.</div></div>
+    <div class="r"><div class="l"><i>البداية</i></div><div class="v"><span class="k1">Let \(D = \{(1, 1), (2, 2), (3, 3), (4, 4)\}\).</span> Any relation on \(A\) containing \(D\) is reflexive.</div></div>
+    <div class="r"><div class="l">(a)</div><div class="v">\(R = D \cup \{(1, 2), (2, 1), (2, 3), (3, 2)\}\) is reflexive and symmetric, but not transitive since \((1, 2), (2, 3) \in R\) and \((1, 3) \notin R\).<div class="ex2"><div class="a full">زوجين مع مقلوبهم، والتسلسل اللي بينهم ناقص زوجه.</div></div></div></div>
+    <div class="r"><div class="l">(b)</div><div class="v">\(R = D \cup \{(1, 2)\}\) is reflexive and transitive, but not symmetric since \((1, 2) \in R\) and \((2, 1) \notin R\).<div class="ex2"><div class="a full">زوج واحد بدون مقلوبه. والتعدي سليم، لأن أي تسلسل فيه زوج من عنصر لنفسه.</div></div></div></div>
+    <div class="r"><div class="l">(c)</div><div class="v">\(R = \{(1, 1), (1, 2), (2, 1), (2, 2)\}\) is symmetric and transitive, but not reflexive since \((3, 3) \notin R\).</div></div>
+    <div class="r"><div class="l">(d)</div><div class="v">\(R = D \cup \{(1, 2), (2, 3)\}\) is reflexive, not symmetric since \((2, 1) \notin R\), and not transitive since \((1, 2), (2, 3) \in R\) and \((1, 3) \notin R\).</div></div>
+    <div class="r"><div class="l">(e)</div><div class="v">\(R = \{(1, 2), (2, 1)\}\) is symmetric, not reflexive since \((1, 1) \notin R\), and not transitive since \((1, 2), (2, 1) \in R\) but \((1, 1) \notin R\).<div class="ex2"><div class="a full">الزوج ومقلوبه يبون العنصر مع نفسه، وهو ناقص.</div></div></div></div>
+    <div class="r"><div class="l">(f)</div><div class="v">\(R = \{(1, 2)\}\) is transitive, since there are no pairs \((x, y), (y, z) \in R\); it is not reflexive since \((1, 1) \notin R\), and not symmetric since \((2, 1) \notin R\).</div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-914"><span class="qt">Let \(A = \{a, b, c, d\}\). Give an example (with justification) of a relation \(R\) on \(A\) that has none of the following properties: reflexive, symmetric, transitive.</span><span class="side"><span class="tl">9.14</span><a class="go" href="#s-914">الحل <span class="ref" data-to="s-914"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <div class="same"><span class="st">نفس الطريقة، ما تحتاج تحلها. جوابها المختصر:</span><a class="go" href="#s-916">9.16 <span class="ref" data-to="s-916"></span></a><a class="go" href="#s-920">9.20 <span class="ref" data-to="s-920"></span></a><a class="go" href="#s-921">9.21 <span class="ref" data-to="s-921"></span></a></div>
+</div>
+<div class="it">
+  <h2 class="t" id="c5">5. الفئات والتجزئة<span class="tag past">★ التجزئة</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>للفئات:</b> فئة العنصر: كل اللي مرتبطين فيه. ابدأ بأول عنصر، وبعده أول عنصر ما دخل فئة.</div><div class="m">\([1] = \{x : (x, 1) \in R\}\)</div><div class="a"><b>للعلاقة:</b> كل فئة تعطي كل الأزواج من عناصرها، والعنصر مع نفسه بعد.</div><div class="m">\(\{2, 6\} \to (2, 2), (2, 6), (6, 2), (6, 6)\)</div><div class="a"><b>العدد:</b> فئة فيها ثلاث عناصر تعطي تسعة أزواج، يعني مربع عددها.</div><div class="m">\(3^2 + 2^2 + 1^2 = 14\)</div><div class="a full"><b>انتبه:</b> الفئات المختلفة ما تتقاطع، ومع بعض تغطي المجموعة كلها. وهذي هي التجزئة.</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-924"><div class="l"><i>9.24</i></div><div class="v">Let \(R\) be an equivalence relation on \(A = \{a, b, c, d, e, f, g\}\) such that \(a \rel c\), \(c \rel d\), \(d \rel g\) and \(b \rel f\). If there are three distinct equivalence classes resulting from \(R\), then determine these equivalence classes and determine all elements of \(R\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نربط</i></div><div class="v">Since \(a \rel c\), \(c \rel d\), \(d \rel g\) and \(R\) is transitive, \(a, c, d, g\) belong to the same class. Since \(b \rel f\), \(b\) and \(f\) belong to the same class.<div class="ex2"><div class="a">التعدي يربط السلسلة كلها في فئة وحدة.</div><div class="m">\(a \to c \to d \to g\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s5" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.3 و9.4 · التكافؤ والفئات</span><span class="pn"></span></div>
+<div class="it">
+  <p class="cont">تكملة: 9.24</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>الفئات</i></div><div class="v">Since there are exactly three classes, these two classes are different and \(e\) is in neither. So the classes are <span class="k1">\([a] = \{a, c, d, g\}\), \([b] = \{b, f\}\) and \([e] = \{e\}\).</span><div class="ex2"><div class="a full">لو اجتمعوا، أو دخل العنصر الباقي في وحدة منهم، تصير الفئات أقل من ثلاث.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الأزواج</i></div><div class="v">\(R = \{(a, a), (a, c), (a, d), (a, g), (c, a), (c, c), (c, d),\) \((c, g), (d, a), (d, c), (d, d), (d, g), (g, a), (g, c),\) \((g, d), (g, g), (b, b), (b, f), (f, b), (f, f), (e, e)\}\).<div class="ex2"><div class="a">كل فئة تعطي مربع عددها أزواج.</div><div class="m">\(16 + 4 + 1 = 21\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-925"><span class="qt">Let \(A = \{1, 2, 3, 4, 5, 6\}\). The relation \(R = \{(1, 1), (1, 5), (2, 2), (2, 3), (2, 6), (3, 2), (3, 3),\) \((3, 6), (4, 4), (5, 1), (5, 5), (6, 2), (6, 3), (6, 6)\}\) is an equivalence relation on \(A\). Determine the distinct equivalence classes.</span><span class="side"><span class="tl">9.25</span><a class="go" href="#s-925">الحل <span class="ref" data-to="s-925"></span></a></span></div>
+    <div class="tw" id="q-926"><span class="qt">Let \(A = \{1, 2, 3, 4, 5, 6\}\). The distinct equivalence classes resulting from an equivalence relation \(R\) on \(A\) are \(\{1, 4, 5\}\), \(\{2, 6\}\) and \(\{3\}\). What is \(R\)?</span><span class="side"><span class="tl">9.26</span><a class="go" href="#s-926">الحل <span class="ref" data-to="s-926"></span></a></span></div>
+    <div class="tw" id="q-936"><span class="qt">Give an example of an equivalence relation \(R\) on the set \(A = \{v, w, x, y, z\}\) such that there are exactly three distinct equivalence classes. What are the equivalence classes for your example?</span><span class="side"><span class="tl">9.36</span><a class="go" href="#s-936">الحل <span class="ref" data-to="s-936"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="c6">6. أثبت إنها تكافؤ، وأوجد الفئات<span class="tag past">★ أهم بطاقة</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a full"><b>السلسلة:</b> ثلاث فقرات بالجمل الجاهزة: انعكاسية، وتماثلية، ومتعدية. وبعدها الفئات.</div><div class="a"><b>الحساب:</b> في التماثلية: المطلوب يساوي الأصل وزايد شي زوجي. وفي المتعدية: نجمع المعادلتين.</div><div class="m">\(3b - 7a = (3a - 7b) + (-10a + 10b)\)</div><div class="a"><b>الفئات:</b> فئة الصفر أول. وبعدها عدد ما دخلها، لين تغطي كل الأعداد.</div><div class="m">\([0] = \{x \in \mathbb{Z} : x \rel 0\}\)</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-940"><div class="l"><i>9.40</i></div><div class="v">A relation \(R\) is defined on \(\mathbb{Z}\) by \(x \rel y\) if \(3x - 7y\) is even. Prove that \(R\) is an equivalence relation. Determine the distinct equivalence classes.<div class="ex2"><div class="a full">نفس مثال 4 في السلايدات بالحرف، بس بأرقام ثانية.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v"><span class="k1">Let \(a \in \mathbb{Z}\).</span> Then \(3a - 7a = -4a = 2(-2a)\). Since \(-2a \in \mathbb{Z}\), \(3a - 7a\) is even. <span class="k1">Thus \(a \rel a\), and \(R\) is reflexive.</span><div class="ex2"><div class="a full">نعوّض نفس الحرف مكان الاثنين، ونطلّع اثنين برا القوس.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v"><span class="k1">Assume that \(a \rel b\).</span> Then \(3a - 7b = 2k\), where \(k \in \mathbb{Z}\). Observe that \(3b - 7a\) \(= (3a - 7b) + (-10a + 10b)\) \(= 2k - 10a + 10b\) \(= 2(k - 5a + 5b)\). Since \(k - 5a + 5b \in \mathbb{Z}\), \(3b - 7a\) is even. <span class="k1">Hence \(b \rel a\), and \(R\) is symmetric.</span><div class="ex2"><div class="a">المطلوب بالعكس. نطرح الأصل منه، والباقي كله زوجي، فنضيفه للأصل.</div><div class="m">\((3b - 7a) - (3a - 7b) = -10a + 10b\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s6" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.3 و9.4 · التكافؤ والفئات</span><span class="pn"></span></div>
+<div class="it">
+  <p class="cont">تكملة: 9.40</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v"><span class="k1">Assume that \(a \rel b\) and \(b \rel c\).</span> Then \(3a - 7b = 2k\) and \(3b - 7c = 2\ell\), where \(k, \ell \in \mathbb{Z}\). Adding, \(3a - 4b - 7c = 2k + 2\ell\). So \(3a - 7c\) \(= 2k + 2\ell + 4b\) \(= 2(k + \ell + 2b)\). Since \(k + \ell + 2b \in \mathbb{Z}\), \(3a - 7c\) is even. <span class="k1">Hence \(a \rel c\), and \(R\) is transitive. Therefore, \(R\) is an equivalence relation.</span><div class="ex2"><div class="a">نجمع المعادلتين، والحرف اللي في الوسط ننقله للطرف الثاني.</div><div class="m">\(-7b + 3b = -4b\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>الفئات</i></div><div class="v">\([0] = \{x \in \mathbb{Z} : x \rel 0\}\) \(= \{x \in \mathbb{Z} : 3x \text{ is even}\}\) \(= \{x \in \mathbb{Z} : x \text{ is even}\}\) \(= \{0, \pm 2, \pm 4, \ldots\}\).<div class="ex2"><div class="a full">نعوّض صفر مكان الحرف الثاني. وثلاثة في عدد تطلع زوجي بس إذا العدد زوجي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">5</b><i>الباقي</i></div><div class="v">Since \(1 \notin [0]\), \([1] = \{x \in \mathbb{Z} : 3x - 7 \text{ is even}\}\) \(= \{x \in \mathbb{Z} : x \text{ is odd}\}\) \(= \{\pm 1, \pm 3, \ldots\}\). <span class="k1">Since \([0]\) and \([1]\) produce a partition of \(\mathbb{Z}\), these are the only equivalence classes.</span><div class="ex2"><div class="a full">الواحد ما دخل فئة الصفر، فنحسب فئته. والفئتين غطّوا كل الأعداد، فخلصنا.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <h3>لو القاعدة شكلها غير: نفس الفقرات الثلاث، والحساب من هالجدول</h3>
+  <table class="var"><tr><th>التمرين</th><th>القاعدة</th><th>انعكاسية</th><th>تماثلية</th><th>متعدية</th></tr><tr><td class="n">9.28</td><td class="en">\(a + b\) even</td><td class="en">\(a + a = 2a\)</td><td class="en">\(b + a = a + b\)</td><td class="en">\(a + c = (a + b) + (b + c) - 2b\)</td></tr><tr><td class="n">9.37</td><td class="en">\(a^2 + b^2\) even</td><td class="en">\(a^2 + a^2 = 2a^2\)</td><td class="en">\(b^2 + a^2 = a^2 + b^2\)</td><td class="en">\(a^2 + c^2 = (a^2 + b^2) + (b^2 + c^2) - 2b^2\)</td></tr><tr><td class="n">9.39</td><td class="en">\(3 \mid (x + 2y)\)</td><td class="en">\(x + 2x = 3x\)</td><td class="en">\(y + 2x = 3(x + y) - (x + 2y)\)</td><td class="en">\(x + 2z = (x + 2y) + (y + 2z) - 3y\)</td></tr><tr><td class="n">9.33</td><td class="en">\(a - b \in H\)</td><td class="en">\(a - a = 0\)</td><td class="en">\(b - a = -(a - b)\)</td><td class="en">\(a - c = (a - b) + (b - c)\)</td></tr><tr><td class="n">9.30، 9.32</td><td class="en">\(a/b \in H\)</td><td class="en">\(a/a = 1\)</td><td class="en">\(b/a = 1/(a/b)\)</td><td class="en">\(a/c = (a/b)(b/c)\)</td></tr><tr><td class="n">9.27</td><td class="en">\(a^3 = b^3\)</td><td class="en">\(a^3 = a^3\)</td><td class="en">\(b^3 = a^3\)</td><td class="en">\(a^3 = b^3 = c^3\)</td></tr></table>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-928"><span class="qt">(a) Let \(R\) be the relation defined on \(\mathbb{Z}\) by \(a \rel b\) if \(a + b\) is even. Show that \(R\) is an equivalence relation and determine the distinct equivalence classes. (b) Suppose that “even” is replaced by “odd” in (a). Which of the properties reflexive, symmetric and transitive does \(R\) possess?</span><span class="side"><span class="tl">9.28</span><a class="go" href="#s-928">الحل <span class="ref" data-to="s-928"></span></a></span></div>
+    <div class="tw" id="q-933"><span class="qt">Let \(H = \{4k : k \in \mathbb{Z}\}\). A relation \(R\) is defined on \(\mathbb{Z}\) by \(a \rel b\) if \(a - b \in H\). (a) Show that \(R\) is an equivalence relation. (b) Determine the distinct equivalence classes.</span><span class="side"><span class="tl">9.33</span><a class="go" href="#s-933">الحل <span class="ref" data-to="s-933"></span></a></span></div>
+    <div class="tw" id="q-939"><span class="qt">Let \(S\) be a nonempty subset of \(\mathbb{Z}\) and let \(R\) be a relation defined on \(S\) by \(x \rel y\) if \(3 \mid (x + 2y)\). (a) Prove that \(R\) is an equivalence relation. (b) If \(S = \{-7, -6, -2, 0, 1, 4, 5, 7\}\), then what are the distinct equivalence classes in this case?</span><span class="side"><span class="tl">9.39</span><a class="go" href="#s-939">الحل <span class="ref" data-to="s-939"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <div class="same"><span class="st">نفس الطريقة، ما تحتاج تحلها. جوابها المختصر:</span><a class="go" href="#s-927">9.27 <span class="ref" data-to="s-927"></span></a><a class="go" href="#s-930">9.30 <span class="ref" data-to="s-930"></span></a><a class="go" href="#s-932">9.32 <span class="ref" data-to="s-932"></span></a><a class="go" href="#s-937">9.37 <span class="ref" data-to="s-937"></span></a></div>
+</div>
+<div class="it">
+  <h2 class="t" id="c7">7. براهين عامة<span class="tag sol">لو بقى وقت</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>السلسلة:</b> ابدأ من المعطى. التماثل يقلب الزوج، والتعدي يربط زوجين. واكتب اسم الخاصية كل مرة.</div><div class="m">\(a \rel b \Rightarrow b \rel a\)</div><div class="a full"><b>انتبه:</b> «برهن أو انفِ» عن الاتحاد: غلط، ومثال صغير على ثلاث أعداد يكفي.</div></div></div>
+</div>
+</section>
+
+<section class="page" id="p-s7" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.3 و9.4 · التكافؤ والفئات</span><span class="pn"></span></div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-929"><div class="l"><i>9.29</i></div><div class="v">Let \(R\) be an equivalence relation defined on a set \(A\) containing the elements \(a, b, c\) and \(d\). Prove that if \(a \rel b\), \(c \rel d\) and \(a \rel d\), then \(b \rel c\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v"><span class="k1">Assume that \(a \rel b\), \(c \rel d\) and \(a \rel d\).</span> Since \(R\) is symmetric, \(b \rel a\) and \(d \rel c\).<div class="ex2"><div class="a full">المطلوب يبدأ من الثاني، فنقلب الأزواج اللي نحتاجها.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نربط</i></div><div class="v">Since \(b \rel a\), \(a \rel d\) and \(R\) is transitive, \(b \rel d\). Since \(b \rel d\) and \(d \rel c\), again by transitivity, <span class="k1">\(b \rel c\).</span><div class="ex2"><div class="a">نمشي من الثاني للثالث، والتعدي يربط كل خطوتين.</div><div class="m">\(b \to a \to d \to c\)</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="qbox ex"><div class="lab"><span>دورك: حلها وشيّك</span></div>
+    <div class="tw" id="q-941"><span class="qt">(a) Prove that the intersection of two equivalence relations on a nonempty set is an equivalence relation. (b) Consider the equivalence relations \(R_2\) and \(R_3\) defined on \(\mathbb{Z}\) by \(a \mathrel{R_2} b\) if \(a \equiv b \pmod{2}\) and \(a \mathrel{R_3} b\) if \(a \equiv b \pmod{3}\). By (a), \(R_1 = R_2 \cap R_3\) is an equivalence relation on \(\mathbb{Z}\). Determine the distinct equivalence classes in \(R_1\).</span><span class="side"><span class="tl">9.41</span><a class="go" href="#s-941">الحل <span class="ref" data-to="s-941"></span></a></span></div>
+    <div class="tw" id="q-942"><span class="qt">Prove or disprove: The union of two equivalence relations on a nonempty set is an equivalence relation.</span><span class="side"><span class="tl">9.42</span><a class="go" href="#s-942">الحل <span class="ref" data-to="s-942"></span></a></span></div>
+  </div>
+</div>
+<div class="it">
+  <div class="same"><span class="st">نفس الطريقة، ما تحتاج تحلها. جوابها المختصر:</span><a class="go" href="#s-931">9.31 <span class="ref" data-to="s-931"></span></a><a class="go" href="#s-934">9.34 <span class="ref" data-to="s-934"></span></a><a class="go" href="#s-935">9.35 <span class="ref" data-to="s-935"></span></a><a class="go" href="#s-943">9.43 <span class="ref" data-to="s-943"></span></a></div>
+</div>
+<div class="it">
+  <h2 class="t" id="c8">8. نظريات 9.4: الفئات والتجزئة<span class="tag past">★ التجزئة</span></h2>
+  <div class="method keys"><div class="ex2"><div class="a"><b>الفكرة:</b> نثبت تساوي مجموعتين باحتواء من الجهتين، والأدوات: التعدي والتماثل.</div><div class="m">\([a] \subseteq [b],\ [b] \subseteq [a]\)</div><div class="a"><b>نتيجة:</b> أي فئتين: يا متساويتين، يا ما بينهم ولا عنصر.</div><div class="m">\([a] = [b]\) or \([a] \cap [b] = \emptyset\)</div></div></div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-t1"><div class="l"><i>نظرية</i></div><div class="v">Let \(R\) be an equivalence relation on a nonempty set \(A\) and let \(a\) and \(b\) be elements of \(A\). Then \([a] = [b]\) if and only if \(a \rel b\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نفرض</i></div><div class="v"><span class="k1">Assume that \(a \rel b\).</span> We show that \([a] \subseteq [b]\) and \([b] \subseteq [a]\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الأولى</i></div><div class="v">Let \(x \in [a]\). Then \(x \rel a\). Since \(a \rel b\) and \(R\) is transitive, \(x \rel b\). Therefore, \(x \in [b]\) and so \([a] \subseteq [b]\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الثانية</i></div><div class="v">Next, let \(y \in [b]\). Thus \(y \rel b\). Since \(a \rel b\) and \(R\) is symmetric, \(b \rel a\). By transitivity, \(y \rel a\). Therefore, \(y \in [a]\) and so \([b] \subseteq [a]\). Hence \([a] = [b]\).<div class="ex2"><div class="a full">هنا نقلب الزوج أول بالتماثل، وبعدها التعدي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">4</b><i>العكس</i></div><div class="v"><span class="k1">For the converse, assume that \([a] = [b]\).</span> Because \(R\) is reflexive, \(a \in [a]\). Since \([a] = [b]\), \(a \in [b]\). Consequently, \(a \rel b\).<div class="ex2"><div class="a full">العنصر دايم في فئته، لأنه مرتبط بنفسه.</div></div></div></div>
+  </div>
+</div>
+<div class="it">
+  <div class="tpl">
+    <div class="r st" id="w-t2"><div class="l"><i>التجزئة</i></div><div class="v">Let \(R\) be an equivalence relation defined on a nonempty set \(A\). Then the set of distinct equivalence classes resulting from \(R\) is a partition of \(A\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>غير خالية</i></div><div class="v">Each equivalence class \([a]\) is nonempty since \(a \in [a]\), and so each element of \(A\) belongs to at least one equivalence class.<div class="ex2"><div class="a full">كل عنصر داخل فئته، فما فيه فئة خالية، وكل عنصر له فئة.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s8" style="gap:1.2mm">
+  <div class="hdr"><span class="u">9.3 و9.4 · التكافؤ والفئات</span><span class="pn"></span></div>
+<div class="it">
+  <p class="cont">تكملة: التجزئة</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>وحدة بس</i></div><div class="v">We show that every element of \(A\) belongs to exactly one equivalence class. If some element \(x\) of \(A\) belongs to two equivalence classes, say \([a]\) and \([b]\), then \(x \rel a\) and \(x \rel b\). By symmetry \(a \rel x\), and by transitivity \(a \rel b\). So \([a] = [b]\) by the theorem.<div class="ex2"><div class="a full">لو عنصر في فئتين، فالفئتين هم نفس الفئة بالنظرية اللي فوق.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الختام</i></div><div class="v">Hence, every element of \(A\) belongs to a unique equivalence class, and the distinct equivalence classes form a partition of \(A\).</div></div>
+  </div>
+</div>
+<div class="it">
+  <h2 class="t" id="p-answers">الحلول<span class="tag sol">شيّك</span></h2>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-904"><span>9.4 · دورك</span><a class="back" href="#q-904">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الطريقة</i></div><div class="v">\(x \rel y\) if \(x \mathrel{R_1} z\) and \(z \mathrel{R_2} y\) for some \(z \in B\).<div class="ex2"><div class="a full">من كل حرف نمشي سهمين: سهم في الأولى لعدد، ومن العدد سهم في الثانية لحرف.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>نمشي</i></div><div class="v">\(a \to 2 \to a, b\);  \(a \to 3 \to c\);  \(b \to 1 \to b, c\);  \(b \to 3 \to c\);  \(c \to 4 \to a, c\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>الجواب</i></div><div class="v">\(R = \{(a, a), (a, b), (a, c), (b, b), (b, c), (c, a), (c, c)\}\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-910"><span>9.10 · دورك</span><a class="back" href="#q-910">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الفكرة</i></div><div class="v">If \((x, y) \in R\), then \((y, x) \in R^{-1}\), so \((y, x) \notin R\). In particular, \((x, x) \notin R\).<div class="ex2"><div class="a full">من كل زوج ومقلوبه ناخذ واحد بس، والزوج من العنصر لنفسه ممنوع.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العدد</i></div><div class="v">The 12 pairs \((x, y)\) with \(x \ne y\) form 6 sets \(\{(x, y), (y, x)\}\), and \(R\) contains at most one pair from each. So \(|R| \le 6\).<div class="ex2"><div class="a">نشيل الأزواج من العنصر لنفسه، والباقي نصه.</div><div class="m">\(16 - 4 = 12,\ \ 12 \div 2 = 6\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>مثال</i></div><div class="v">For \(A = \{1, 2, 3, 4\}\), \(R = \{(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)\}\) satisfies \(R \cap R^{-1} = \emptyset\). So the maximum is 6.</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-905"><span>9.5 · مثل 9.1</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(R = \{(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)\}\) on \(\{1, 2, 3\}\). What is \(R^{-1}\)?</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>نقلب</i></div><div class="v">\(R^{-1} = \{(1, 1), (2, 1), (3, 1), (2, 2), (3, 2), (3, 3)\}\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-906"><span>9.6 · مثل 9.7</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">On \(\mathbb{N}\), \(a \rel b\) if \(a/b \in \mathbb{N}\). For \(c, d \in \mathbb{N}\), when is \(c \mathrel{R^{-1}} d\)?</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">\(c \mathrel{R^{-1}} d\) if and only if \(d \rel c\), that is, \(d/c \in \mathbb{N}\) (\(c\) divides \(d\)).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-908"><span>9.8 · مثل 9.7</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(R = \{(x, y) : x \le y\}\) on \(\mathbb{N}\). What is \(R^{-1}\)?</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">\(R^{-1} = \{(x, y) : y \le x\}\) \(= \{(x, y) : x \ge y\}\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-902"><span>9.2 · بطاقة 1</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(B \subseteq \mathcal{P}(A)\) and \(x \rel Y\) if \(x \in Y\). Give an example of \(A\) and \(B\), and find \(R\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>مثال</i></div><div class="v">Let \(A = \{1, 2\}\) and \(B = \{\{1\}, \{1, 2\}\}\). Then \(R = \{(1, \{1\}), (1, \{1, 2\}), (2, \{1, 2\})\}\).<div class="ex2"><div class="a full">العنصر يرتبط بكل مجموعة هو داخلها.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s9" style="gap:1.2mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <h3 class="sh" id="s-903"><span>9.3 · بطاقة 1</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">Determine all the relations on \(A = \{0, 1\}\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الكل</i></div><div class="v">Since \(|A \times A| = 4\), there are \(2^4 = 16\) relations, the subsets of \(A \times A\): \(\emptyset\), \(\{(0, 0)\}\), \(\{(0, 1)\}\), \(\{(1, 0)\}\), \(\{(1, 1)\}\), \(\{(0, 0), (0, 1)\}\), \(\{(0, 0), (1, 0)\}\), \(\{(0, 0), (1, 1)\}\), \(\{(0, 1), (1, 0)\}\), \(\{(0, 1), (1, 1)\}\), \(\{(1, 0), (1, 1)\}\), \(\{(0, 0), (0, 1), (1, 0)\}\), \(\{(0, 0), (0, 1), (1, 1)\}\), \(\{(0, 0), (1, 0), (1, 1)\}\), \(\{(0, 1), (1, 0), (1, 1)\}\), \(A \times A\).<div class="ex2"><div class="a">نكتبها مرتبة حسب عدد الأزواج، والسلايدات سوّت نفسها بالواحد والاثنين.</div><div class="m">\(1 + 4 + 6 + 4 + 1 = 16\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-909"><span>9.9 · بطاقة 1</span><a class="back" href="#c1">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(|A| = |B| = 4\). (a) Prove or disprove: if \(R\) is a relation from \(A\) to \(B\) with \(|R| = 9\) and \(R = R^{-1}\), then \(A = B\). (b) Change (a) slightly to get a different answer.</div></div>
+    <div class="r"><div class="l">(a)<i>غلط</i></div><div class="v">False: let \(A = \{1, 2, 3, 4\}\), \(B = \{1, 2, 3, 5\}\), \(R = \{1, 2, 3\} \times \{1, 2, 3\}\). Then \(|R| = 9\) and \(R = R^{-1}\), but \(A \ne B\).</div></div>
+    <div class="r"><div class="l">(b)<i>صح</i></div><div class="v">With \(|R| = 10\) it is true: \(R = R^{-1}\) gives \(R \subseteq (A \cap B) \times (A \cap B)\), so \(|A \cap B|^2 \ge 10\). Then \(|A \cap B| = 4\), and \(A = B\).<div class="ex2"><div class="a">لو الزوج فيها فمقلوبه فيها، فكل عنصر في الأزواج موجود في المجموعتين.</div><div class="m">\(3^2 = 9 \lt 10\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-912"><span>9.12 · دورك</span><a class="back" href="#q-912">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v">\(R\) is not reflexive since \((b, b) \notin R\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v">\(R\) is not symmetric since \((a, b) \in R\) but \((b, a) \notin R\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v">\(R\) is transitive. If \((x, y), (y, z) \in R\), then \(y = a\) (every pair in \(R\) begins with \(a\)), and \((x, a) \in R\) gives \(x = a\). So \((x, z) = (a, z) = (y, z) \in R\).<div class="ex2"><div class="a full">كل الأزواج تبدأ بنفس الحرف، فأي تسلسل يمر بالزوج اللي من الحرف لنفسه، وهذا ما يخرب شي.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-913"><span>9.13 · دورك</span><a class="back" href="#q-913">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v">\(R\) is not reflexive since \((a, a) \notin R\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v">\(R\) is not symmetric since \((a, b) \in R\) but \((b, a) \notin R\).</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v">\(R\) is transitive, since there are no pairs \((x, y), (y, z) \in R\) (no pair begins with \(b\)). So the condition is never violated.<div class="ex2"><div class="a full">ما فيه زوجين يتسلسلون، فالشرط ما ينكسر أبد.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-917"><span>9.17 · دورك</span><a class="back" href="#q-917">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v">\(R\) is not reflexive: since \(A \ne \emptyset\), there is \(x \in A\), and \((x, x) \notin R\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الباقي</i></div><div class="v">\(R\) is symmetric and transitive, since \(R\) has no ordered pairs; so no pair can violate these conditions.</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-919"><span>9.19 · دورك</span><a class="back" href="#q-919">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>صح</i></div><div class="v">Let \(x \in \mathbb{Z}\). Since \(x \cdot x = x^2 \ge 0\), \(x \rel x\). So \(R\) is reflexive.</div></div>
+    <div class="r"><div class="l">(b)<i>صح</i></div><div class="v">Assume that \(x \rel y\). Then \(xy \ge 0\). Since \(yx = xy \ge 0\), \(y \rel x\). So \(R\) is symmetric.</div></div>
+    <div class="r"><div class="l">(c)<i>غلط</i></div><div class="v">\(R\) is not transitive. For example, \(1 \rel 0\) and \(0 \rel (-1)\) since \(1 \cdot 0 = 0 \ge 0\) and \(0 \cdot (-1) = 0 \ge 0\). However, \(1 \cdot (-1) = -1 \lt 0\). So \(1 \nrel (-1)\).<div class="ex2"><div class="a full">الصفر مرتبط بكل عدد، فنحطه في الوسط بين موجب وسالب.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-923"><span>9.23 · دورك</span><a class="back" href="#q-923">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>انعكاسية</i></div><div class="v">Let \(a \in \mathbb{N}\). Since \(a \mid a\), \(a \rel a\). So \(R\) is reflexive.</div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s10" style="gap:1.2mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <p class="cont">تكملة: 9.23 · دورك</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">2</b><i>تماثلية</i></div><div class="v">Assume that \(a \rel b\). Then \(a \mid b\) or \(b \mid a\); that is, \(b \mid a\) or \(a \mid b\). So \(b \rel a\), and \(R\) is symmetric.</div></div>
+    <div class="r"><div class="l"><b class="n">3</b><i>متعدية</i></div><div class="v">\(R\) is not transitive. For example, \(2 \rel 1\) and \(1 \rel 3\) since \(1 \mid 2\) and \(1 \mid 3\). However, \(2 \nmid 3\) and \(3 \nmid 2\). So \(2 \nrel 3\).<div class="ex2"><div class="a full">الواحد يقسم كل عدد، فنحطه في الوسط بين عددين ما يقسمون بعض.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-922"><span>9.22 · مثل 9.15</span><a class="back" href="#c3">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">Polynomials of degree at most 3; \(p \rel q\) if \(p\) and \(q\) have a root in common. Which of the three properties does \(R\) have?</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">Not reflexive: \(p = x^2 + 1\) has no real root, so \(p \nrel p\). Symmetric: a common root of \(p\) and \(q\) is a common root of \(q\) and \(p\). Not transitive: \(x - 1 \rel (x - 1)(x - 2)\) and \((x - 1)(x - 2) \rel x - 2\), but \(x - 1\) and \(x - 2\) have no common root.<div class="ex2"><div class="a full">الوسط يشترك مع الأول بجذر، ومع الثالث بجذر ثاني.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-938"><span>9.38 · مثل 9.23</span><a class="back" href="#c3">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">On \(\mathbb{N}\), \(a \rel b\) if \(a \mid 2b\) or \(b \mid 2a\). Prove or disprove: \(R\) is an equivalence relation.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>غلط</i></div><div class="v">False: \(R\) is not transitive. \(3 \rel 1\) since \(1 \mid 6\), and \(1 \rel 5\) since \(1 \mid 10\). However, \(3 \nmid 10\) and \(5 \nmid 6\). So \(3 \nrel 5\).<div class="ex2"><div class="a full">الواحد في الوسط زي 9.23. وتجنّب الاثنين، لأنه يقسم ضعف أي عدد.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-914"><span>9.14 · دورك</span><a class="back" href="#q-914">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>المثال</i></div><div class="v">Let \(R = \{(a, b), (b, c)\}\). \(R\) is not reflexive since \((a, a) \notin R\); not symmetric since \((a, b) \in R\) but \((b, a) \notin R\); and not transitive since \((a, b), (b, c) \in R\) but \((a, c) \notin R\).<div class="ex2"><div class="a full">زوجين يتسلسلون: بدون زوجهم، وبدون مقلوب، وبدون عنصر مع نفسه.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-916"><span>9.16 · بطاقة 4</span><a class="back" href="#c4">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(A = \{a, b, c, d\}\). How many relations on \(A\) are reflexive, symmetric and transitive and contain \((a, b), (b, c), (c, d)\)?</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>واحدة</i></div><div class="v">Exactly one, \(R = A \times A\): by transitivity, \(a, b, c, d\) are all in one equivalence class, so \([a] = A\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-920"><span>9.20 · بطاقة 4</span><a class="back" href="#c4">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">The maximum number of elements in a relation on a 3-element set that has none of the properties reflexive, symmetric, transitive.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>سبعة</i></div><div class="v">The maximum is 7. Some \((x, x)\) and some \((y, z)\) with \(y \ne z\) are not in \(R\), so \(|R| \le 9 - 2 = 7\). And \(R = (A \times A) - \{(a, a), (b, c)\}\) works: \((a, a) \notin R\); \((c, b) \in R\) but \((b, c) \notin R\); \((a, b), (b, a) \in R\) but \((a, a) \notin R\).<div class="ex2"><div class="a full">لازم ينقص زوج من عنصر لنفسه، وزوج بين عنصرين مختلفين.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-921"><span>9.21 · مثل 9.14</span><a class="back" href="#c4">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">Prove or disprove: if some relation on \(\{a_1, a_2\}\) has none of the three properties, then some relation on \(\{b_1, b_2, b_3\}\) has none of them.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>صح</i></div><div class="v">True, since the conclusion is true: \(R_2 = \{(b_1, b_2), (b_2, b_3)\}\) is not reflexive, not symmetric since \((b_2, b_1) \notin R_2\), and not transitive since \((b_1, b_3) \notin R_2\).<div class="ex2"><div class="a full">لو النتيجة صحيحة، الجملة كلها صحيحة.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s11" style="gap:1.2mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <h3 class="sh" id="s-925"><span>9.25 · دورك</span><a class="back" href="#q-925">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الواحد</i></div><div class="v">\([1] = \{x \in A : x \rel 1\}\) \(= \{1, 5\}\).<div class="ex2"><div class="a">نشوف الأزواج اللي ثانيها واحد.</div><div class="m">\((1, 1), (5, 1)\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الباقي</i></div><div class="v">Since \(2 \notin [1]\), \([2] = \{2, 3, 6\}\). Since \(4 \notin [1] \cup [2]\), \([4] = \{4\}\). So the distinct classes are \(\{1, 5\}\), \(\{2, 3, 6\}\) and \(\{4\}\).<div class="ex2"><div class="a full">أول عدد ما دخل فئة، نحسب فئته، لين كل الأعداد تدخل.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-926"><span>9.26 · دورك</span><a class="back" href="#q-926">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">\(R = \{(1, 1), (1, 4), (1, 5), (4, 1), (4, 4), (4, 5), (5, 1),\) \((5, 4), (5, 5), (2, 2), (2, 6), (6, 2), (6, 6), (3, 3)\}\).<div class="ex2"><div class="a">كل الأزواج داخل كل فئة، والعنصر مع نفسه بعد.</div><div class="m">\(9 + 4 + 1 = 14\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-936"><span>9.36 · دورك</span><a class="back" href="#q-936">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>نقسم</i></div><div class="v">Take the partition \(\{\{v, w\}, \{x, y\}, \{z\}\}\) of \(A\), and let \(R\) consist of all pairs inside each set: \(R = \{(v, v), (v, w), (w, v), (w, w), (x, x),\) \((x, y), (y, x), (y, y), (z, z)\}\).<div class="ex2"><div class="a full">نقسم العناصر لثلاث مجموعات غير خالية، وأي تقسيم يمشي.</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفئات</i></div><div class="v">The equivalence classes are \([v] = \{v, w\}\), \([x] = \{x, y\}\) and \([z] = \{z\}\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-928"><span>9.28 · دورك</span><a class="back" href="#q-928">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>انعكاسية</i></div><div class="v">Let \(a \in \mathbb{Z}\). Then \(a + a = 2a\) is even. Thus \(a \rel a\), and \(R\) is reflexive.</div></div>
+    <div class="r"><div class="l"><i>تماثلية</i></div><div class="v">Assume that \(a \rel b\). Then \(a + b\) is even. Since \(b + a = a + b\), \(b + a\) is even. Hence \(b \rel a\), and \(R\) is symmetric.</div></div>
+    <div class="r"><div class="l"><i>متعدية</i></div><div class="v">Assume that \(a \rel b\) and \(b \rel c\). Then \(a + b = 2k\) and \(b + c = 2\ell\), where \(k, \ell \in \mathbb{Z}\). Adding, \(a + 2b + c = 2k + 2\ell\). So \(a + c = 2(k + \ell - b)\), where \(k + \ell - b \in \mathbb{Z}\). Hence \(a \rel c\), and \(R\) is an equivalence relation.</div></div>
+    <div class="r"><div class="l"><i>الفئات</i></div><div class="v">\([0] = \{x \in \mathbb{Z} : x + 0 \text{ is even}\}\) \(= \{0, \pm 2, \pm 4, \ldots\}\) and \([1] = \{x \in \mathbb{Z} : x + 1 \text{ is even}\}\) \(= \{\pm 1, \pm 3, \ldots\}\).</div></div>
+    <div class="r"><div class="l">(b)<i>فردي</i></div><div class="v">\(R\) is not reflexive: \(1 + 1 = 2\) is not odd, so \(1 \nrel 1\). \(R\) is symmetric, since \(b + a = a + b\). \(R\) is not transitive: \(1 \rel 2\) and \(2 \rel 1\), but \(1 \nrel 1\).<div class="ex2"><div class="a full">الزوج ومقلوبه يبون العدد مع نفسه، وهو مو مرتبط بنفسه.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-933"><span>9.33 · دورك</span><a class="back" href="#q-933">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>انعكاسية</i></div><div class="v">Let \(a \in \mathbb{Z}\). Then \(a - a = 0 = 4 \cdot 0 \in H\). Thus \(a \rel a\).</div></div>
+    <div class="r"><div class="l"><i>تماثلية</i></div><div class="v">Assume that \(a \rel b\). Then \(a - b = 4k\), where \(k \in \mathbb{Z}\). So \(b - a = 4(-k) \in H\), since \(-k \in \mathbb{Z}\). Hence \(b \rel a\).</div></div>
+    <div class="r"><div class="l"><i>متعدية</i></div><div class="v">Assume that \(a \rel b\) and \(b \rel c\). Then \(a - b = 4k\) and \(b - c = 4\ell\), where \(k, \ell \in \mathbb{Z}\). Adding, \(a - c = 4(k + \ell) \in H\). Hence \(a \rel c\), and \(R\) is an equivalence relation.</div></div>
+    <div class="r"><div class="l">(b)<i>الفئات</i></div><div class="v">\([0] = \{4k : k \in \mathbb{Z}\}\), \([1] = \{4k + 1 : k \in \mathbb{Z}\}\), \([2] = \{4k + 2 : k \in \mathbb{Z}\}\) and \([3] = \{4k + 3 : k \in \mathbb{Z}\}\).<div class="ex2"><div class="a full">الفرق من مضاعفات الأربعة، يعني نفس الباقي لما نقسم على أربعة. والبواقي أربعة.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-939"><span>9.39 · دورك</span><a class="back" href="#q-939">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>انعكاسية</i></div><div class="v">Let \(x \in S\). Then \(x + 2x = 3x\), so \(3 \mid (x + 2x)\). Thus \(x \rel x\).</div></div>
+    <div class="r"><div class="l"><i>تماثلية</i></div><div class="v">Assume that \(x \rel y\). Then \(x + 2y = 3k\), where \(k \in \mathbb{Z}\). So \(y + 2x = 3(x + y) - (x + 2y)\) \(= 3(x + y - k)\). Thus \(3 \mid (y + 2x)\), and \(y \rel x\).<div class="ex2"><div class="a">نكتب المطلوب: ثلاثة في مجموعهم، ناقص الأصل.</div><div class="m">\(3x + 3y - x - 2y = y + 2x\)</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s12" style="gap:1.2mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <p class="cont">تكملة: 9.39 · دورك</p>
+  <div class="tpl">
+    <div class="r"><div class="l"><i>متعدية</i></div><div class="v">Assume that \(x \rel y\) and \(y \rel z\). Then \(x + 2y = 3k\) and \(y + 2z = 3\ell\). Adding, \(x + 3y + 2z = 3k + 3\ell\). So \(x + 2z = 3(k + \ell - y)\). Thus \(x \rel z\), and \(R\) is an equivalence relation.</div></div>
+    <div class="r"><div class="l">(b)<i>الفئات</i></div><div class="v">The distinct equivalence classes are \(\{-6, 0\}\), \(\{-2, 1, 4, 7\}\) and \(\{-7, 5\}\).<div class="ex2"><div class="a">العددين في نفس الفئة إذا الفرق بينهم يقبل القسمة على ثلاثة.</div><div class="m">\(x + 2y = (x - y) + 3y\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-927"><span>9.27 · مثل 9.40</span><a class="back" href="#c6">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">On \(\mathbb{Z}\), \(a \rel b\) if \(a^3 = b^3\). Show that \(R\) is an equivalence relation, and find the classes.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الجواب</i></div><div class="v">Reflexive: \(a^3 = a^3\). Symmetric: if \(a^3 = b^3\), then \(b^3 = a^3\). Transitive: if \(a^3 = b^3\) and \(b^3 = c^3\), then \(a^3 = c^3\). Since \(a^3 = b^3\) implies \(a = b\), the classes are \([a] = \{a\}\) for \(a \in \mathbb{Z}\).<div class="ex2"><div class="a full">هي «يساوي» بعد التكعيب، فكل عدد فئته لحاله.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-930"><span>9.30 · مثل 9.40</span><a class="back" href="#c6">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(H = \{2^m : m \in \mathbb{Z}\}\); on \(\mathbb{Q}^+\), \(a \rel b\) if \(a/b \in H\). Show that \(R\) is an equivalence relation, and describe \([3]\).</div></div>
+    <div class="r"><div class="l">(a)<i>الثلاث</i></div><div class="v">Reflexive: \(a/a = 1 = 2^0 \in H\). Symmetric: if \(a/b = 2^m\), then \(b/a = 2^{-m} \in H\). Transitive: if \(a/b = 2^m\) and \(b/c = 2^n\), then \(a/c = (a/b)(b/c) = 2^{m+n} \in H\).<div class="ex2"><div class="a full">مع القسمة: العدد على نفسه واحد، والمقلوب، والضرب.</div></div></div></div>
+    <div class="r"><div class="l">(b)<i>الفئة</i></div><div class="v">\([3] = \{x \in \mathbb{Q}^+ : x/3 \in H\}\) \(= \{3 \cdot 2^m : m \in \mathbb{Z}\}\) \(= \{\ldots, \frac{3}{4}, \frac{3}{2}, 3, 6, 12, \ldots\}\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-932"><span>9.32 · مثل 9.30</span><a class="back" href="#c6">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">On \(A = \{a + b\sqrt{2} : a, b \in \mathbb{Q},\ a + b\sqrt{2} \ne 0\}\), \(x \rel y\) if \(x/y \in \mathbb{Q}\). Show that \(R\) is an equivalence relation, and find the classes.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الثلاث</i></div><div class="v">Reflexive: \(x/x = 1 \in \mathbb{Q}\). Symmetric: if \(x/y = q \in \mathbb{Q}\), then \(q \ne 0\) and \(y/x = 1/q \in \mathbb{Q}\). Transitive: if \(x/y\) and \(y/z\) are rational, so is \(x/z = (x/y)(y/z)\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفئات</i></div><div class="v">\([1] = \{a : a \in \mathbb{Q},\ a \ne 0\}\), and \([r + \sqrt{2}]\) \(= \{q(r + \sqrt{2}) : q \in \mathbb{Q},\ q \ne 0\}\) for each \(r \in \mathbb{Q}\).<div class="ex2"><div class="a">أي عدد فيه جذر: نطلّع معامل الجذر برا.</div><div class="m">\(a + b\sqrt{2} = b\left(\frac{a}{b} + \sqrt{2}\right)\)</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-937"><span>9.37 · مثل 9.28</span><a class="back" href="#c6">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">On \(\mathbb{N}\), \(a \rel b\) if \(a^2 + b^2\) is even. Prove that \(R\) is an equivalence relation, and find the classes.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الثلاث</i></div><div class="v">Reflexive: \(a^2 + a^2 = 2a^2\) is even. Symmetric: \(b^2 + a^2 = a^2 + b^2\). Transitive: if \(a^2 + b^2 = 2k\) and \(b^2 + c^2 = 2\ell\), then \(a^2 + c^2 = 2(k + \ell - b^2)\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الفئات</i></div><div class="v">\([1] = \{x \in \mathbb{N} : x^2 + 1 \text{ is even}\}\) \(= \{1, 3, 5, \ldots\}\) and \([2] = \{x \in \mathbb{N} : x^2 + 4 \text{ is even}\}\) \(= \{2, 4, 6, \ldots\}\).<div class="ex2"><div class="a full">نفس 9.28 بالمربعات، والطبيعية تبدأ من الواحد.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-941"><span>9.41 · دورك</span><a class="back" href="#q-941">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l">(a)<i>نفرض</i></div><div class="v">Let \(R\) and \(S\) be equivalence relations on a nonempty set \(A\), and let \(T = R \cap S\).</div></div>
+    <div class="r"><div class="l"><i>انعكاسية</i></div><div class="v">Let \(a \in A\). Then \((a, a) \in R\) and \((a, a) \in S\), so \((a, a) \in T\).</div></div>
+    <div class="r"><div class="l"><i>تماثلية</i></div><div class="v">Assume that \((a, b) \in T\). Then \((a, b) \in R\) and \((a, b) \in S\). So \((b, a) \in R\) and \((b, a) \in S\). Thus \((b, a) \in T\).</div></div>
+    <div class="r"><div class="l"><i>متعدية</i></div><div class="v">Assume that \((a, b), (b, c) \in T\). Then \((a, b), (b, c) \in R\), so \((a, c) \in R\); similarly \((a, c) \in S\). Thus \((a, c) \in T\), and \(T\) is an equivalence relation.<div class="ex2"><div class="a full">كل خاصية: نطبقها في الأولى، ونطبقها في الثانية، فتطلع في التقاطع.</div></div></div></div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="p-s13" style="gap:1.2mm">
+  <div class="hdr"><span class="u">الحلول</span><span class="pn"></span></div>
+<div class="it ansb">
+  <p class="cont">تكملة: 9.41 · دورك</p>
+  <div class="tpl">
+    <div class="r"><div class="l">(b)<i>الفئات</i></div><div class="v">\(a \mathrel{R_1} b\) if and only if \(2 \mid (a - b)\) and \(3 \mid (a - b)\), that is, \(6 \mid (a - b)\). So the distinct classes are \([r] = \{6k + r : k \in \mathbb{Z}\}\) for \(r = 0, 1, 2, 3, 4, 5\).<div class="ex2"><div class="a full">يقسمه اثنين وثلاثة، يعني يقسمه ستة. فست فئات حسب الباقي.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-942"><span>9.42 · دورك</span><a class="back" href="#q-942">↩ السؤال</a></h3>
+  <div class="tpl">
+    <div class="r"><div class="l"><b class="n">1</b><i>غلط</i></div><div class="v">The statement is false. Let \(A = \{1, 2, 3\}\), \(R = \{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)\}\) and \(S = \{(1, 1), (2, 2), (3, 3), (2, 3), (3, 2)\}\). Then \(R\) and \(S\) are equivalence relations on \(A\).</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>المثال</i></div><div class="v">However, \((1, 2), (2, 3) \in R \cup S\) but \((1, 3) \notin R \cup S\). So \(R \cup S\) is not transitive, and it is not an equivalence relation.<div class="ex2"><div class="a full">الاتحاد ياخذ التسلسل من الاثنتين، بس الزوج من الأول للأخير مو في أي وحدة منهم.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-931"><span>9.31 · بطاقة 7</span><a class="back" href="#c7">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(R\) is circular if \(x \rel y\) and \(y \rel z\) imply \(z \rel x\). Prove: \(R\) is an equivalence relation if and only if \(R\) is circular and reflexive.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الأول</i></div><div class="v">Let \(R\) be an equivalence relation. Then \(R\) is reflexive. If \(x \rel y\) and \(y \rel z\), then \(x \rel z\) since \(R\) is transitive, so \(z \rel x\) since \(R\) is symmetric. Thus \(R\) is circular.</div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>العكس</i></div><div class="v">Let \(R\) be circular and reflexive. Symmetric: if \(x \rel y\), then \(x \rel y\) and \(y \rel y\) give \(y \rel x\). Transitive: if \(x \rel y\) and \(y \rel z\), then \(z \rel x\), so \(x \rel z\) by symmetry.<div class="ex2"><div class="a full">للتماثل: نستخدم الدائرية مع الثاني وهو مرتبط بنفسه.</div></div></div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-934"><span>9.34 · بطاقة 7</span><a class="back" href="#c7">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(a \rel b\) if \(a - b \in H\) is an equivalence relation on \(\mathbb{Z}\). Verify: (a) \(0 \in H\). (b) If \(a \in H\), then \(-a \in H\). (c) If \(a, b \in H\), then \(a + b \in H\).</div></div>
+    <div class="r"><div class="l">(a)</div><div class="v">Let \(a \in \mathbb{Z}\). Since \(R\) is reflexive, \(a \rel a\), so \(0 = a - a \in H\).</div></div>
+    <div class="r"><div class="l">(b)</div><div class="v">Let \(a \in H\). Then \(a - 0 \in H\), so \(a \rel 0\). By symmetry, \(0 \rel a\), so \(0 - a = -a \in H\).</div></div>
+    <div class="r"><div class="l">(c)</div><div class="v">Let \(a, b \in H\). Then \(a \rel 0\), and \(0 \rel (-b)\) since \(0 - (-b) = b \in H\). By transitivity, \(a \rel (-b)\), so \(a - (-b) = a + b \in H\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-935"><span>9.35 · بطاقة 7</span><a class="back" href="#c7">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">Prove or disprove: there are equivalence relations \(R_1, R_2\) on \(S = \{a, b, c\}\) with \(R_1 \nsubseteq R_2\), \(R_2 \nsubseteq R_1\) and \(R_1 \cup R_2 = S \times S\).</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>غلط</i></div><div class="v">False. Neither relation is \(S \times S\); otherwise it would contain the other. Any other equivalence relation on \(S\) contains at most 2 of the 6 pairs \((x, y)\) with \(x \ne y\). So \(R_1 \cup R_2\) contains at most 4 of them, and \(R_1 \cup R_2 \ne S \times S\).</div></div>
+  </div>
+</div>
+<div class="it ansb">
+  <h3 class="sh" id="s-943"><span>9.43 · بطاقة 7</span><a class="back" href="#c7">↩ البطاقة</a></h3>
+  <div class="tpl">
+    <div class="r st"><div class="l"><i>السؤال</i></div><div class="v">\(R\) is an equivalence relation on \(A = \{a_1, a_2, \ldots, a_n\}\). Prove that \(\sum_{i=1}^{n} |[a_i]|\) is even if and only if \(n\) is even.</div></div>
+    <div class="r"><div class="l"><b class="n">1</b><i>الفئات</i></div><div class="v">Let the distinct classes have sizes \(m_1, \ldots, m_k\). They form a partition of \(A\), so \(m_1 + \cdots + m_k = n\). Each class is counted once for each of its elements, so \(\sum_{i=1}^{n} |[a_i]|\) \(= m_1^2 + \cdots + m_k^2\).<div class="ex2"><div class="a">الفئات تجزئة، وكل فئة تنحسب مرة لكل عنصر فيها.</div><div class="m">\(3 + 3 + 3 = 3^2\)</div></div></div></div>
+    <div class="r"><div class="l"><b class="n">2</b><i>الزوجية</i></div><div class="v">Since \(m_j^2 - m_j = m_j(m_j - 1)\) is even, \(\sum_{i=1}^{n} |[a_i]| - n\) is even. So \(\sum_{i=1}^{n} |[a_i]|\) is even if and only if \(n\) is even.</div></div>
+  </div>
+</div>
+</section>
