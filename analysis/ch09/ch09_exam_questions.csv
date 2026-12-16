@@ -1,0 +1,51 @@
+﻿exam_no,exam,source_file,hijri_date,gregorian_date,syllabus,question,section,topic_type,marks,question_text,answer
+1,نهائي 1443,Final 443 (Arabic version)(1).pdf,1443,,old-ar,س3(a)-1,9.3,prove_equivalence,part of 9,xRy ⟺ x²=y² on ℤ: prove equivalence,reflexive/symmetric/transitive via equality (f(a)=f(b) trick)
+1,نهائي 1443,Final 443 (Arabic version)(1).pdf,1443,,old-ar,س3(a)-2,9.3,find_class,part of 9,find [0] and [4],"[0]={0}, [4]={-4,4}"
+1,نهائي 1443,Final 443 (Arabic version)(1).pdf,1443,,old-ar,س3(b),old:order,partial_order,part of 9,"⊆ is a partial order, not total, on P(A), |A|>1","reflexive+antisymmetric+transitive; {a},{b} incomparable"
+2,ميد2 1445 ف1,الاختبار الثاني+ الحل.pdf,1445-04-24,2023-11-08,old-ar,س1-1,old:order,partial_order,3,"⊆ on P({1,2}): partial order not total",{1}⊈{2} and {2}⊈{1}
+2,ميد2 1445 ف1,الاختبار الثاني+ الحل.pdf,1445-04-24,2023-11-08,old-ar,س1-2,9.3,prove_equivalence+class,3,"R=A×A on A={1,2}: equivalence, find [1]","[1]={1,2}=A"
+2,ميد2 1445 ف1,الاختبار الثاني+ الحل.pdf,1445-04-24,2023-11-08,old-ar,س2-1,1.5/9.4,partition_example,2,"example of a partition of {1,2} with reason","{{1},{2}}"
+2,ميد2 1445 ف1,الاختبار الثاني+ الحل.pdf,1445-04-24,2023-11-08,old-ar,س3(ب),9.4,class_theorem,3,aRb ⟺ [a]=[b],two inclusions using transitivity and symmetry; converse via a∈[a]
+3,نهائي 1445 ف1,الاختبار النهائي+ الحل.pdf,1445-05-26,2023-12-10,old-ar,س3-3,1.5/9.4,is_partition,2,"is {ℝ⁺,ℝ⁻} a partition of ℝ?",No: 0 is missing
+3,نهائي 1445 ف1,الاختبار النهائي+ الحل.pdf,1445-05-26,2023-12-10,old-ar,"س4-1,2",9.6,Zn_arithmetic,3,"ℤ9 with ⊕,⊙: 3⊕7, 3², 4⁻¹; 3⊙7, 3², 4⁻¹","⊕: 1, 6, 5 ; ⊙: 3, 0, 7"
+3,نهائي 1445 ف1,الاختبار النهائي+ الحل.pdf,1445-05-26,2023-12-10,old-ar,س5(أ),9.3,prove_equivalence+class,3,"aRb ⟺ a=kb for some k∈ℝ* on ℝ*: equivalence, find [1]",[1]=ℝ*
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س1-1,old:order,total_order_def,2,definition of total order,partial order + any two comparable
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س1-4,1.5/9.4,partition_def,2,when is a set a partition of another set?,"nonempty parts, pairwise disjoint, union = A"
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س2-1,1.5/9.4,partition_example,1,example of a partition of ℝ,{ℝ}
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س2-3,old:order,partial_order,1,"partial order that is not total, with reason","⊆ on P({1,2})"
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س2-4,9.3,example_equivalence,1,equivalence relation with [x]={x},"equality relation, e.g. A={x}, R=A×A"
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س3(ب),9.1/9.2,R_eq_Rinv,2,R=R⁻¹ ⟹ R symmetric,"(x,y)∈R ⟹ (y,x)∈R⁻¹=R"
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س3(هـ),9.3,prove_equivalence,2,≈ (equinumerous) is an equivalence relation on P(A),identity / inverse / composition of bijections
+4,ميد2 1445 ف2,Math131_Mid2+MA_452_68873.pdf,1445-10-22,2024-05-01,old-ar,س3(و),9.4,class_theorem,2,[a]≠[b] ⟹ [a]∩[b]=∅,contradiction: x in both ⟹ [a]=[x]=[b]
+5,نهائي 1445 ف2,Math131_Final+MA_452_68873.pdf,1445-11-11,2024-05-19,old-ar,س3-3,1.5/9.4,is_partition,2,"is {ℤ⁺,ℤ⁻} a partition of ℤ?",No: 0 is missing
+5,نهائي 1445 ف2,Math131_Final+MA_452_68873.pdf,1445-11-11,2024-05-19,old-ar,"س4-1,2",9.6,Zn_arithmetic,3,"ℤ9 with ⊕,⊙: 3⊕7, 3², 4⁻¹; 3⊙7, 3², 4⁻¹","⊕: 1, 6, 5 ; ⊙: 3, 0, 7"
+5,نهائي 1445 ف2,Math131_Final+MA_452_68873.pdf,1445-11-11,2024-05-19,old-ar,س5(أ),9.4,partition_to_relation,3,"partition {ℝ⁺,ℝ⁻} of ℝ*: induced equivalence relation and [1]",R=(ℝ⁺×ℝ⁺)∪(ℝ⁻×ℝ⁻) i.e. xy>0; [1]=ℝ⁺
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س1-1,old:antisym,antisymmetric_def,1,definition of antisymmetric,xRy ∧ yRx ⟹ x=y
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س1-4,1.5/9.4,partition_def,1,when is P={A1..An} a partition of A?,"nonempty, pairwise disjoint, union = A"
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س1-5,9.1,relation_def,1,when is R a binary relation from A to B?,R ⊆ A×B
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س2-1,1.5/9.4,partition_example,1,partition of the positive reals,{ℝ⁺}
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س2-3,9.2,example_properties,1,"relation on {1,2} that is only symmetric","{(1,2),(2,1)}"
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س2-4,9.3,example_equivalence,1,"equivalence on {1,2} with [x]={x}","{(1,1),(2,2)}"
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س3-1,9.1/9.2,R_eq_Rinv,1,if R=R⁻¹ then R is necessarily ...,symmetric
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س3-2,1.5/9.4,is_partition,1,"{{1,3},{2}} is a ... of {1,2,3}",partition
+7,ميد2 1446 ف1,Math131_Mid2+MA_461_3834.pdf,1446-04-27,2024-10-30,old-ar,س3-3,9.4,class_theorem,1,[a]⊆[b] ⟹ [a] ... [b],=
+8,نهائي 1446 ف1,Math131_Final+MA_461_3834.pdf,1446-06-07,2024-12-08,old-ar,س3-2,9.2,property_def,1,when is R symmetric on A?,"(x,y)∈R ⟹ (y,x)∈R"
+8,نهائي 1446 ف1,Math131_Final+MA_461_3834.pdf,1446-06-07,2024-12-08,old-ar,س3-3,1.5/9.4,is_partition,1,"is {(−∞,1),(1,∞)} a partition of ℝ?",No: 1 is missing
+8,نهائي 1446 ف1,Math131_Final+MA_461_3834.pdf,1446-06-07,2024-12-08,old-ar,س4(أ),9.6,Zn_arithmetic,4,"ring ℤ9: 3+7, 3+3, −4; (3)(7), 3², 4⁻¹; solve 2x−4=4","1, 6, 5; 3, 0, 7; x=4"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س1-1,9.3,equivalence_def,1,when is R an equivalence relation?,"reflexive, symmetric and transitive"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س1-4,1.5/9.4,partition_def,1,when is P NOT a partition of A?,"some part empty, or two parts intersect, or union ≠ A"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س1-5,9.1,relation_def,1,when is R a binary relation from A to B?,R ⊆ A×B
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س2-1,1.5/9.4,partition_example,1,two different partitions of ℤ,"{ℤ} and {ℤ⁺,{0},ℤ⁻}"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س2-3,9.2,example_properties,1,"relation on ℝ symmetric, not reflexive, not transitive, not antisymmetric","{(1,2),(2,1)}"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س2-4,old:order,partial_order,1,partial order that is not total,"⊆ on P({1,2})"
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س3(ب),9.4,class_theorem,2,aRb ∧ bRc ⟹ [a]=[c],[a]=[b] and [b]=[c]
+10,ميد2 1446 ف2,Math131_Mid2+MA_462_68873.pdf,1446-10-18,2025-04-16,old-ar,س3(ج),9.5,prove_equivalence,3,xRy ⟺ ∃q∈ℤ: x−y=qn is an equivalence on ℤ,0=0n; y−x=(−q)n; x−z=(q+q′)n
+11,نهائي 1446 ف2,Math131_Final+MA_462_68873.pdf,1446-11-20,2025-05-18,old-ar,س2-2,old:antisym,antisymmetric_def,1,when is R antisymmetric?,"(x,y),(y,x)∈R ⟹ x=y"
+11,نهائي 1446 ف2,Math131_Final+MA_462_68873.pdf,1446-11-20,2025-05-18,old-ar,س2-3,1.5/9.4,is_partition,1,"is {(−∞,1],[1,∞)} a partition of ℝ?",No: the two sets share 1
+11,نهائي 1446 ف2,Math131_Final+MA_462_68873.pdf,1446-11-20,2025-05-18,old-ar,س3(أ),9.6,Zn_arithmetic,2,"field ℤ7: 3+6, −4; (3)(6), 4⁻¹","2, 3; 4, 2"
+11,نهائي 1446 ف2,Math131_Final+MA_462_68873.pdf,1446-11-20,2025-05-18,old-ar,س4(أ),9.4,class_theorem,3,[a]⊆[b] ⟹ [a]=[b],a∈[a]⊆[b] ⟹ aRb ⟹ [a]=[b]
+12,ميد1 1447 ف1,Math131_Mid1+MA_471_5567.pdf,1447-04-09,2025-10-01,new-en,Q2-3,1.5,is_partition,3,"show {ℤ⁺,ℤ⁻,{0}} is a partition of ℤ","nonempty, disjoint, union ℤ"
+13,ميد1 بديل 1447 ف1,131-m1alternative-s1-1447.pdf,1447-06-10,2025-12-01,new-en,Q2-3,1.5,is_partition,3,show {ℤ} is a partition of ℤ,single nonempty part whose union is ℤ
+15,نهائي 1447 ف1,Math131_Final+MA_471_5567.pdf,1447-07-01,2025-12-21,new-en,Q1(iv),9.2,example_properties,1,"relation on {1,2,3} symmetric and transitive but NOT reflexive","{(1,1)}"
+15,نهائي 1447 ف1,Math131_Final+MA_471_5567.pdf,1447-07-01,2025-12-21,new-en,Q2-3,9.3,prove_equivalence+class,4,"xRy ⟺ x+y even on ℤ: equivalence, find [1]",[1] = odd integers
+15,نهائي 1447 ف1,Math131_Final+MA_471_5567.pdf,1447-07-01,2025-12-21,new-en,Q2-4,1.5/9.4,is_partition,2,"is {(−∞,−1),[−1,1],(1,∞)} a partition of ℝ?",Yes
