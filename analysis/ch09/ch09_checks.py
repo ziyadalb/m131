@@ -219,4 +219,60 @@ for n in range(2, 16):
 check("Bell(3)=5", len(eqs) == 5)
 check("Bell(4)=15", sum(1 for R in all_relations([1, 2, 3, 4]) if rel_props(R, [1, 2, 3, 4]) == (True, True, True)) == 15)
 
+# ---------------- px + qy ≡ 0 (mod n) rule (analysis 9.5) ----------------
+# The relation depends only on remainders mod n, so checking it on {0..n-1} decides it on Z.
+def rule_holds(n, p, q):
+    res = range(n)
+    R = {(x, y) for x in res for y in res if (p * x + q * y) % n == 0}
+    eq = rel_props(R, res) == (True, True, True)
+    return eq == ((p + q) % n == 0) and (not eq or len(classes(R, res)) == n // gcd(p, n))
+check("px+qy≡0 (mod n): equivalence iff n|(p+q), then n/gcd(p,n) classes (n=2..9, p,q=-9..9)",
+      all(rule_holds(n, p, q) for n in range(2, 10) for p in range(-9, 10) for q in range(-9, 10)))
+check("identity: (px+qy)+(py+qx)=(p+q)(x+y) and (px+qy)+(py+qz)-(p+q)y=px+qz",
+      all((p*x + q*y) + (p*y + q*x) == (p + q) * (x + y) and (p*x + q*y) + (p*y + q*z) - (p + q) * y == p*x + q*z
+          for p, q, x, y, z in product(range(-3, 4), repeat=5)))
+
+# ---------------- practice answers (analysis 3.4) and teaching plan items ----------------
+R = {(x, y) for x in Z for y in Z if (x + 3 * y) % 4 == 0}
+check("practice: 4|(a+3b) -> 4 classes = mod 4", rel_props(R, Z) == (True, True, True)
+      and set(classes(R, Z)) == {frozenset(z for z in Z if z % 4 == r) for r in range(4)})
+R = {(x, y) for x in Z for y in Z if (x * x - y * y) % 3 == 0}
+check("practice/test: a²≡b² (mod 3) -> {3k}, {3k±1}", rel_props(R, Z) == (True, True, True)
+      and set(classes(R, Z)) == {frozenset(z for z in Z if z % 3 == 0), frozenset(z for z in Z if z % 3)})
+A = [1, 2, 3]
+I3 = {(x, x) for x in A}
+check("practice: I∪{(1,2),(2,1),(2,3),(3,2)} on {1,2,3} refl+sym, not trans",
+      rel_props(I3 | {(1, 2), (2, 1), (2, 3), (3, 2)}, A) == (True, True, False))
+check("test: I∪{(1,2)} on {1,2,3} refl+trans, not sym", rel_props(I3 | {(1, 2)}, A) == (True, False, True))
+pts = [x / 4 for x in range(-40, 41)]
+def is_partition(pieces):
+    return all(sum(1 for f in pieces if f(t)) == 1 for t in pts)
+check("practice: (-inf,0),[0,1),[1,2],(2,inf) is a partition of R (sampled)",
+      is_partition([lambda t: t < 0, lambda t: 0 <= t < 1, lambda t: 1 <= t <= 2, lambda t: t > 2]))
+check("test: (-inf,0),[0,2),[2,5],(5,inf) is a partition of R (sampled)",
+      is_partition([lambda t: t < 0, lambda t: 0 <= t < 2, lambda t: 2 <= t <= 5, lambda t: t > 5]))
+check("exam traps: (-inf,1],[1,inf) and (-inf,1),(1,inf) are not partitions",
+      not is_partition([lambda t: t <= 1, lambda t: t >= 1]) and not is_partition([lambda t: t < 1, lambda t: t > 1]))
+inv = lambda a, n: [x for x in range(n) if a * x % n == 1]
+check("practice: Z8 [5]+[6]=[3], [5][6]=[6], -[3]=[5], [3]^-1=[3], [3]x=[7] -> x=[5]",
+      ((5 + 6) % 8, 5 * 6 % 8, -3 % 8, inv(3, 8), [x for x in range(8) if 3 * x % 8 == 7]) == (3, 6, 5, [3], [5]))
+check("test: Z10 [7]+[8]=[5], [7][8]=[6], -[3]=[7], [3]^-1=[7], [3]x+[4]=[1] -> x=[9]",
+      ((7 + 8) % 10, 7 * 8 % 10, -3 % 10, inv(3, 10), [x for x in range(10) if (3 * x + 4) % 10 == 1]) == (5, 6, 7, [7], [9]))
+check("plan: Z4 units {1,3}, only zero divisor pair 2·2=0",
+      [a for a in range(4) if inv(a, 4)] == [1, 3] and [(a, b) for a in range(1, 4) for b in range(1, 4) if a * b % 4 == 0] == [(2, 2)])
+R = {(x, y) for x in Z for y in Z if (x + 5 * y) % 2 == 0}
+check("test: x+5y even -> equivalence, [0]=evens, [1]=odds", rel_props(R, Z) == (True, True, True)
+      and set(classes(R, Z)) == {frozenset(z for z in Z if z % 2 == 0), frozenset(z for z in Z if z % 2)})
+A = [1, 2, 3, 4, 5, 6]
+P = [{1, 3}, {2}, {4, 5, 6}]
+R = {(x, y) for B in P for x in B for y in B}
+check("plan: classes {1,3},{2},{4,5,6} -> equivalence with |R|=14", len(R) == 14 and rel_props(R, A) == (True, True, True))
+A = list("vwxyz")
+R = {(x, y) for B in [set("vwx"), {"y"}, {"z"}] for x in B for y in B}
+check("9.36: classes {v,w,x},{y},{z} -> |R|=11, 3 classes", len(R) == 11 and rel_props(R, A) == (True, True, True)
+      and len(classes(R, A)) == 3)
+G = [x / 2 for x in range(-8, 9)]
+R = {(a, b) for a in G for b in G if abs(a - b) <= 1}
+check("slides: |a-b|<=1 refl, sym, not trans (sampled reals)", rel_props(R, G) == (True, True, False))
+
 print(f"{len(ok)} checks passed")

@@ -22,5 +22,6 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - Arabic file names don't glob reliably in bash; use Python `os.listdir`.
 
 ## Analyses
-- Chapter 9 (Equivalence Relations): `analysis/ch09/ch09_analysis.md` (three rounds: inventory, detailed study with all plan exercises solved, verification/frequency/predictions), `analysis/ch09/ch09_exam_questions.csv` (50 exam items), `analysis/ch09/ch09_checks.py` (90 brute-force checks; run `python3 ch09_checks.py`).
+- Chapter 9 (Equivalence Relations): `analysis/ch09/ch09_analysis.md` (three rounds: inventory, detailed study with all plan exercises solved, verification/frequency/predictions), `analysis/ch09/ch09_exam_questions.csv` (50 exam items), `analysis/ch09/ch09_checks.py` (106 brute-force checks; run `python3 ch09_checks.py`).
+  - Teaching plan: `analysis/ch09/ch09_teaching_plan.md` (three design rounds: diagnosis, lesson design with chosen worked examples and practice, beginner walk-through review). It plans 6 lessons, 20 worked examples, 21 practice items and a mock test, and maps all 56 plan exercises. The lessons themselves are not written yet; the user picks the format (interactive page, PDF, lesson by lesson in chat, or a revised plan).
   - Still missing: statements of exercises 9.37–9.39, 9.41, 9.42 (section 9.4) and 9.54–9.61 (section 9.6). Add them when the user uploads the pages.
