@@ -99,6 +99,85 @@ window.CH9.LESSONS[3] = { steps: [
     p: { w: 'fill', lines: ['Assume x R y. Then 2x + y = {0} for some k ∈ ℤ.', 'So 2y + x = 3x + 3y − (2x + y) = {1}.', 'Since x + y − k ∈ ℤ, 2y + x is a multiple of 3. Hence y R x.'],
       b: [{ o: ['2k', '3k', 'k'], ok: 1 }, { o: ['x + y − k', '3(x + y + k)', '3(x + y − k)'], ok: 2 }] } },
 
+  { k: 'book', h: 'تمارين الخطة لقسم `9.3`', b: [A('هذي تمارين الكتاب اللي في خطة المقرر لهذا القسم، بنفس أرقامها. ابدأ باللي مكتوب عليها «مهم للاختبار»، بعدها `9.25` و `9.26` و `9.29`.')], items: [
+    { id: 'k24', src: 'تمرين `9.24`', q: [E('Let R be an equivalence relation on A = {a, b, c, d, e, f, g} such that a R c, c R d, d R g and b R f. If there are three distinct equivalence classes resulting from R, then determine these equivalence classes and determine all elements of R.')],
+      parts: [
+        { w: 'groups', a: 'وزّع العناصر على الأصناف الثلاثة:', k: 3, els: ['a', 'b', 'c', 'd', 'e', 'f', 'g'], ans: [['a', 'c', 'd', 'g'], ['b', 'f'], ['e']] },
+        { w: 'num', a: 'كم زوج في `R`؟', f: [{ l: '|R| =', ans: 21 }] }
+      ],
+      hint: [A('بالتعدي، العناصر `a` و `c` و `d` و `g` في صنف واحد. وفكّر وين يروح `e` عشان يصير عدد الأصناف ثلاثة بالضبط.')],
+      sol: [E('The classes are {a, c, d, g}, {b, f} and {e}.\nR = ({a, c, d, g} × {a, c, d, g}) ∪ ({b, f} × {b, f}) ∪ {(e, e)}\n  = {(a, a), (a, c), (a, d), (a, g), (c, a), (c, c), (c, d), (c, g), (d, a), (d, c), (d, d), (d, g),\n     (g, a), (g, c), (g, d), (g, g), (b, b), (b, f), (f, b), (f, f), (e, e)},\nso |R| = 4² + 2² + 1² = 21.')] },
+    { id: 'k25', src: 'تمرين `9.25`', q: [E('Let A = {1, 2, 3, 4, 5, 6}. The relation\nR = {(1, 1), (1, 5), (2, 2), (2, 3), (2, 6), (3, 2), (3, 3), (3, 6), (4, 4), (5, 1), (5, 5), (6, 2), (6, 3), (6, 6)}\nis an equivalence relation on A. Determine the distinct equivalence classes.'), A('وزّع العناصر على الأصناف. ما يلزم تستخدم كل المجموعات.')],
+      p: { w: 'groups', k: 4, els: ['1', '2', '3', '4', '5', '6'], ans: [['1', '5'], ['2', '3', '6'], ['4']] },
+      hint: [A('الصنف `[1]` هو كل `x` فيه `(x, 1) ∈ R`. ابدأ بـ `1`، بعدين خذ أصغر عنصر ما دخل أي صنف.')],
+      sol: [E('[1] = [5] = {1, 5},   [2] = [3] = [6] = {2, 3, 6},   [4] = {4}')] },
+    { id: 'k26', src: 'تمرين `9.26`', q: [E('Let A = {1, 2, 3, 4, 5, 6}. The distinct equivalence classes resulting from an equivalence relation R on A are {1, 4, 5}, {2, 6} and {3}. What is R?'),
+      A('ابنِ `R` في الجدول: كل عنصرين في نفس الصنف بينهم زوج في الاتجاهين، ومعها كل الحلقات.')],
+      p: { w: 'builder', set: [1, 2, 3, 4, 5, 6], exact: [[1, 1], [1, 4], [1, 5], [4, 1], [4, 4], [4, 5], [5, 1], [5, 4], [5, 5], [2, 2], [2, 6], [6, 2], [6, 6], [3, 3]] },
+      sol: [E('R = ({1, 4, 5} × {1, 4, 5}) ∪ ({2, 6} × {2, 6}) ∪ {(3, 3)}\n  = {(1, 1), (1, 4), (1, 5), (4, 1), (4, 4), (4, 5), (5, 1), (5, 4), (5, 5), (2, 2), (2, 6), (6, 2), (6, 6), (3, 3)},\nso |R| = 3² + 2² + 1² = 14.')] },
+    { id: 'k27', src: 'تمرين `9.27`', q: [E('Let R be a relation defined on ℤ by a R b if a³ = b³. Show that R is an equivalence relation on ℤ and determine the distinct equivalence classes.')],
+      parts: [
+        { w: 'fill', a: 'كمّل البرهان:', lines: ['Reflexive: a³ = {0}, so a R a.', 'Symmetric: if a³ = b³,', '  then b³ = {1}, so b R a.', 'Transitive: if a³ = b³ and b³ = c³,', '  then a³ = {2}, so a R c.'],
+          b: [{ o: ['3a', 'a³', 'b³'], ok: 1 }, { o: ['c³', 'a', 'a³'], ok: 2 }, { o: ['c³', 'b', '3c'], ok: 0 }] },
+        { w: 'choice', a: '`[a] =`', opts: [{ e: '{a, −a}' }, { e: '{a}' }, { e: 'ℤ' }], ok: 1,
+          why: ['`(−2)³ = −8` و `2³ = 8`، فـ `−2` مو مرتبط بـ `2`. التكعيب يحافظ على الإشارة.', 'لو `a³ = b³` فـ `a = b`، فكل صنف فيه عنصر واحد بس.', '`1³ ≠ 2³`، فـ `2 ∉ [1]`.'] }
+      ],
+      sol: [E('R is reflexive, symmetric and transitive because equality is.\nFor integers, a³ = b³ implies a = b, so [a] = {a} for every a ∈ ℤ.\nThe distinct classes are the sets {a}, a ∈ ℤ: …, {−1}, {0}, {1}, {2}, ….')] },
+    { id: 'k28', src: 'تمرين `9.28` · مهم للاختبار', q: [E('(a) Let R be the relation defined on ℤ by a R b if a + b is even. Show that R is an equivalence relation and determine the distinct equivalence classes.\n(b) Suppose that "even" is replaced by "odd" in (a). Which of the properties reflexive, symmetric and transitive does R possess?'),
+      A('الفرع `(a)` هو نفس سؤال نهائي `1447` المحلول فوق. اكتب برهانه من ذاكرتك، بعدين جاوب هنا.')],
+      parts: [
+        { w: 'choice', a: '`(a)` الأصناف:', opts: [{ e: 'one class: ℤ' }, { e: '[0] = the even integers and [1] = the odd integers' }, { e: '[0], [1], [2], [3]' }], ok: 1,
+          why: ['`0 + 1 = 1` فردي، فـ `1 ∉ [0]`.', '`x + 0` زوجي بالضبط لما `x` زوجي، و `x + 1` زوجي بالضبط لما `x` فردي.', '`0 + 2 = 2` زوجي، فـ `2 ∈ [0]`، يعني `[0] = [2]`.'] },
+        { w: 'props', a: '`(b)` لما الشرط «فردي»:', ans: [0, 1, 0], why: ['`a + a = 2a` زوجي دايماً، فمثلاً `1` مو مرتبط بنفسه.', '`b + a = a + b`.', '`1 R 2` و `2 R 1` لأن `1 + 2 = 3` فردي، لكن `1 + 1 = 2` زوجي.'] }
+      ],
+      sol: [E('(a) The proof is the solved Final 1447 question above.\n    The classes are [0] = {2k : k ∈ ℤ} and [1] = {2k + 1 : k ∈ ℤ}.\n(b) With "odd", R is symmetric only.\n    Not reflexive: 1 + 1 = 2 is even.   Symmetric: b + a = a + b.\n    Not transitive: 1 R 2 and 2 R 1, but 1 + 1 = 2 is not odd.')] },
+    { id: 'k29', src: 'تمرين `9.29`', q: [E('Let R be an equivalence relation defined on a set A containing the elements a, b, c and d. Prove that if a R b, c R d and a R d, then b R c.')],
+      p: { w: 'order', steps: ['Assume a R b, c R d and a R d.', 'Since R is symmetric, a R b gives b R a.', 'Since R is transitive, b R a and a R d give b R d.', 'Since R is symmetric, c R d gives d R c.', 'Since R is transitive, b R d and d R c give b R c.'],
+        bad: ['Since a R b and a R d, we get b = d.'], acc: [[0, 1, 2, 3, 4], [0, 1, 3, 2, 4], [0, 3, 1, 2, 4]] },
+      hint: [A('ابدأ من `b` وامشِ لين توصل `c`: من `b` إلى `a`، بعدين إلى `d`، بعدين إلى `c`.')] },
+    { id: 'k30', src: 'تمرين `9.30`', q: [E('Let H = {2^m : m ∈ ℤ}. A relation R is defined on the set ℚ⁺ of positive rational numbers by a R b if a/b ∈ H.\n(a) Show that R is an equivalence relation.\n(b) Describe the elements in the equivalence class [3].')],
+      parts: [
+        { w: 'fill', a: '`(a)` كمّل البرهان:', lines: ['Reflexive: a/a = 1 = {0} ∈ H,', '  so a R a.', 'Symmetric: if a/b = 2^m,', '  then b/a = {1} ∈ H, so b R a.', 'Transitive: if a/b = 2^m', '  and b/c = 2^n, then', '  a/c = (a/b)(b/c) = {2} ∈ H, so a R c.'],
+          b: [{ o: ['2^1', '2^0', '0'], ok: 1 }, { o: ['2^(−m)', '−2^m', '2^m'], ok: 0 }, { o: ['2^(mn)', '2^(m−n)', '2^(m+n)'], ok: 2 }] },
+        { w: 'choice', a: '`(b)` `[3] =`', opts: [{ e: '{3, 6, 12, 24, …}' }, { e: '{3 · 2^m : m ∈ ℤ}' }, { e: '{2^m : m ∈ ℤ}' }], ok: 1,
+          why: ['ناقصها الكسور: `3/2 ∈ [3]` لأن `(3/2)/3 = 2^(−1)`.', '`x ∈ [3]` يعني `x/3 = 2^m`، يعني `x = 3 · 2^m`.', 'هذي المجموعة هي `[1]`، والعدد `3` مو فيها.'] }
+      ],
+      sol: [E('(a) a/a = 2^0,   b/a = 2^(−m),   a/c = 2^(m+n).\n(b) x ∈ [3] ⟺ x/3 ∈ H ⟺ x = 3 · 2^m for some m ∈ ℤ.\n    [3] = {3 · 2^m : m ∈ ℤ} = {…, 3/4, 3/2, 3, 6, 12, …}.')] },
+    { id: 'k32', src: 'تمرين `9.32`', q: [E('A relation R is defined on the set A = {a + b√2 : a, b ∈ ℚ, a + b√2 ≠ 0} by x R y if x/y ∈ ℚ. Show that R is an equivalence relation and determine the distinct equivalence classes.')],
+      parts: [
+        { w: 'multi', a: 'أي هذي في `[√2]`؟ اختر **كل** الصحيح.', opts: [{ e: '3√2' }, { e: '2' }, { e: '−√2/2' }, { e: '1 + √2' }], ok: [0, 2],
+          okWhy: '`3√2/√2 = 3` و `(−√2/2)/√2 = −1/2` أعداد نسبية. أما `2/√2 = √2` و `(1 + √2)/√2` فمو نسبية.' },
+        { w: 'choice', a: 'كم صنف؟', opts: [{ e: 'two: [1] and [√2]' }, { e: 'infinitely many' }, { e: 'one: A' }], ok: 1,
+          why: ['`[1]` و `[√2]` و `[1 + √2]` ثلاث أصناف مختلفة، وفيه غيرها.', 'لكل `r ∈ ℚ` فيه صنف `[1 + r√2]`، وفوقها `[√2]`.', '`1/√2` مو نسبي، فـ `1` و `√2` في صنفين مختلفين.'] }
+      ],
+      sol: [E('Reflexive: x/x = 1 ∈ ℚ.\nSymmetric: if x/y = q ∈ ℚ, then q ≠ 0 (since x ≠ 0), so y/x = 1/q ∈ ℚ.\nTransitive: if x/y = q₁ and y/z = q₂ are in ℚ, then x/z = (x/y)(y/z) = q₁q₂ ∈ ℚ.\nClasses: [x] = {qx : q ∈ ℚ, q ≠ 0}. They are [√2] and [1 + r√2] for each r ∈ ℚ\n(r = 0 gives [1] = ℚ − {0}). So there are infinitely many classes.')] },
+    { id: 'k33', src: 'تمرين `9.33`', q: [E('Let H = {4k : k ∈ ℤ}. A relation R is defined on ℤ by a R b if a − b ∈ H.\n(a) Show that R is an equivalence relation.\n(b) Determine the distinct equivalence classes.')],
+      parts: [
+        { w: 'fill', a: '`(a)` كمّل البرهان:', lines: ['Reflexive: a − a = 0', '         = 4 · {0} ∈ H.', 'Symmetric: if a − b = 4k,', '  then b − a = 4({1}) ∈ H.', 'Transitive: if a − b = 4k', '  and b − c = 4ℓ, then', '  a − c = (a − b) + (b − c) = 4({2}) ∈ H.'],
+          b: [{ o: ['1', '0', 'a'], ok: 1 }, { o: ['k', '−k', '1/k'], ok: 1 }, { o: ['kℓ', 'k − ℓ', 'k + ℓ'], ok: 2 }] },
+        { w: 'num', a: '`(b)` كم صنف؟', f: [{ l: 'number of classes =', ans: 4 }] }
+      ],
+      sol: [E('(a) a − a = 4 · 0,   b − a = 4(−k),   a − c = 4(k + ℓ).\n(b) a R b means a ≡ b (mod 4). The classes are [0], [1], [2], [3], where [r] = {4k + r : k ∈ ℤ}.')] },
+    { id: 'k34', src: 'تمرين `9.34`', q: [E('Let H be a nonempty subset of ℤ. Suppose that the relation R defined on ℤ by a R b if a − b ∈ H is an equivalence relation. Verify the following:\n(a) 0 ∈ H.\n(b) If a ∈ H, then −a ∈ H.\n(c) If a, b ∈ H, then a + b ∈ H.'), A('كل فرع يجي من خاصية وحدة. اختر الخاصية، بعدين شوف البرهان في الحل.')],
+      parts: [
+        { w: 'choice', a: '`(a)` تجي من:', opts: [{ e: 'reflexive' }, { e: 'symmetric' }, { e: 'transitive' }], ok: 0,
+          why: ['`0 R 0`، يعني `0 − 0 = 0 ∈ H`.', 'يكفي `0 R 0`، وهذا انعكاس.', 'يكفي `0 R 0`، وهذا انعكاس.'] },
+        { w: 'choice', a: '`(b)` تجي من:', opts: [{ e: 'reflexive' }, { e: 'symmetric' }, { e: 'transitive' }], ok: 1,
+          why: ['الانعكاس يعطيك `0 ∈ H` بس.', '`a − 0 = a ∈ H` يعني `a R 0`، فبالتناظر `0 R a`، يعني `0 − a = −a ∈ H`.', 'ما تحتاج سلسلة هنا: من `a R 0` تبي `0 R a`.'] },
+        { w: 'choice', a: '`(c)` تجي من:', opts: [{ e: 'reflexive' }, { e: 'symmetric' }, { e: 'transitive' }], ok: 2,
+          why: ['الانعكاس يعطيك `0 ∈ H` بس.', 'التناظر يعطيك `−a ∈ H`، والمطلوب `a + b`.', '`a R 0` لأن `a − 0 ∈ H`، و `0 R (−b)` لأن `0 − (−b) = b ∈ H`. فبالتعدي `a R (−b)`، يعني `a + b ∈ H`.'] }
+      ],
+      sol: [E('(a) R is reflexive, so 0 R 0, that is, 0 − 0 = 0 ∈ H.\n(b) Let a ∈ H. Then a − 0 = a ∈ H, so a R 0. By symmetry 0 R a, so 0 − a = −a ∈ H.\n(c) Let a, b ∈ H. Then a R 0 (since a − 0 = a ∈ H) and 0 R (−b) (since 0 − (−b) = b ∈ H).\n    By transitivity a R (−b), so a − (−b) = a + b ∈ H.')] },
+    { id: 'k35', src: 'تمرين `9.35`', q: [E('Prove or disprove: There exist equivalence relations R₁ and R₂ on the set S = {a, b, c} such that R₁ ⊈ R₂, R₂ ⊈ R₁ and R₁ ∪ R₂ = S × S.')],
+      parts: [
+        { w: 'num', a: 'كم علاقة تكافؤ على `S`؟', f: [{ l: 'equivalence relations =', ans: 5 }] },
+        { w: 'choice', a: 'العبارة:', opts: [{ e: 'True' }, { e: 'False' }], ok: 1,
+          why: ['لو وحدة منهم `S × S` فالثانية داخلها. وغير كذا كل وحدة فيها `5` أزواج أو أقل، فالاتحاد ما يوصل `9`.', 'الاتحاد ما يوصل `9` أزواج، والتفصيل في الحل.'] }
+      ],
+      hint: [A('علاقات التكافؤ على `S` تقابل تجزئات `S`. بكم طريقة تقدر تقطّع `{a, b, c}`؟')],
+      sol: [E('False. The equivalence relations on S come from the 5 partitions of S. With I = {(a, a), (b, b), (c, c)} they are\nI,  I ∪ {(a, b), (b, a)},  I ∪ {(a, c), (c, a)},  I ∪ {(b, c), (c, b)}  and  S × S.\nIf R₁ or R₂ is S × S, the other one is a subset of it.\nOtherwise |R₁|, |R₂| ≤ 5 and both contain the 3 pairs of I, so |R₁ ∪ R₂| ≤ 5 + 5 − 3 = 7 < 9 = |S × S|.')] }
+  ] },
+
   { k: 'exam', items: [
     { id: 'e1', src: 'ميد `2` · `1446` الفصل الثاني', mk: 1, q: [E('When is a relation R on a set A an equivalence relation?')],
       p: { w: 'choice', opts: [{ e: 'R is reflexive and symmetric' }, { e: 'R is reflexive, symmetric and transitive' }, { e: 'R is symmetric and transitive' }, { e: 'R is reflexive, antisymmetric and transitive' }], ok: 1,

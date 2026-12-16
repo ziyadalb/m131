@@ -275,4 +275,132 @@ G = [x / 2 for x in range(-8, 9)]
 R = {(a, b) for a in G for b in G if abs(a - b) <= 1}
 check("slides: |a-b|<=1 refl, sym, not trans (sampled reals)", rel_props(R, G) == (True, True, False))
 
+# ---------------- round 4: section 9.4 page (IMG_3812) and the book exercises in the site ----------------
+from fractions import Fraction as Fr
+import random
+rnd = random.Random(131)
+ints = lambda k=200: [rnd.randint(-60, 60) for _ in range(k)]
+
+# 9.2: A = {1,2}, B = {{1},{1,2}} ⊆ P(A), x R Y if x ∈ Y
+A, B = [1, 2], [frozenset({1}), frozenset({1, 2})]
+R = {(x, Y) for x in A for Y in B if x in Y}
+check("9.2 example R = {(1,{1}),(1,{1,2}),(2,{1,2})}",
+      R == {(1, frozenset({1})), (1, frozenset({1, 2})), (2, frozenset({1, 2}))})
+# 9.6: c R^-1 d  <=>  d R c  <=>  d/c ∈ N  <=>  c | d
+Np = range(1, 40)
+R = {(a, b) for a in Np for b in Np if a % b == 0}
+check("9.6 c R^-1 d iff c | d", {(y, x) for x, y in R} == {(c, d) for c in Np for d in Np if d % c == 0})
+# 9.10 example of size 6: x < y on {1,2,3,4}
+R = {(x, y) for x in A4 for y in A4 if x < y}
+check("9.10 example x<y has 6 pairs and R ∩ R^-1 = ∅", len(R) == 6 and not (R & {(y, x) for x, y in R}))
+# 9.14 on letters with the site's builder pattern (1->a, 2->b, 3->c)
+check("9.14 builder answer {(a,b),(b,c)} has none", rel_props({("a", "b"), ("b", "c")}, "abcd") == (False, False, False))
+# 9.29: every equivalence relation on a 4-set: aRb, cRd, aRd => bRc
+A = "abcd"
+eqs4 = [R for R in all_relations(list(A)) if rel_props(R, A) == (True, True, True)]
+check("9.29 holds for all 15 equivalence relations on {a,b,c,d}", len(eqs4) == 15 and all(
+    ("b", "c") in R for R in eqs4 if {("a", "b"), ("c", "d"), ("a", "d")} <= R))
+# 9.30: H = {2^m}, a R b if a/b ∈ H on Q+ ; [3] = {3·2^m}
+def pow2(q):
+    q = Fr(q)
+    return q > 0 and (q.numerator & (q.numerator - 1) == 0) and (q.denominator & (q.denominator - 1) == 0) \
+        and (q.numerator == 1 or q.denominator == 1)
+Q = sorted({Fr(n, d) for n in range(1, 25) for d in range(1, 25)})
+R = {(a, b) for a in Q for b in Q if pow2(a / b)}
+check("9.30 equivalence on a sample of Q+", rel_props(R, Q) == (True, True, True))
+check("9.30 [3] = {3·2^m}", {a for a in Q if (a, Fr(3)) in R} == {a for a in Q if pow2(a / 3)}
+      and {Fr(3, 4), Fr(3, 2), Fr(3), Fr(6), Fr(12)} <= {a for a in Q if (a, Fr(3)) in R}
+      and Fr(9) not in {a for a in Q if (a, Fr(3)) in R})
+# 9.32: x = a + b√2 as (a, b); x/y ∈ Q  <=>  x = q·y  <=>  a1·b2 = a2·b1
+rel32 = lambda x, y: x[0] * y[1] == y[0] * x[1]
+X = [(Fr(a), Fr(b)) for a in range(-3, 4) for b in range(-3, 4) if (a, b) != (0, 0)]
+R = {(x, y) for x in X for y in X if rel32(x, y)}
+check("9.32 equivalence on a sample", rel_props(R, X) == (True, True, True))
+r2 = (Fr(0), Fr(1))
+check("9.32 site options: 3√2, −√2/2 in [√2]; 2, 1+√2 not",
+      [rel32(x, r2) for x in [(Fr(0), Fr(3)), (Fr(0), Fr(-1, 2)), (Fr(2), Fr(0)), (Fr(1), Fr(1))]] == [True, True, False, False])
+n32 = len({(x[0] / x[1]) if x[1] else "inf" for x in X})
+check("9.32 one class per ratio a/b (infinitely many on all of A)", len(classes(R, X)) == n32 and n32 > 10)
+# 9.33: a − b ∈ 4Z  -> 4 classes
+p, c = eq_classes_mod(lambda a, b: (a - b) % 4 == 0)
+check("9.33 four classes", p == (True, True, True) and len(c) == 4)
+# 9.34: H = 4Z satisfies (a) (b) (c); and the three proofs' steps on samples
+H = lambda x: x % 4 == 0
+check("9.34 (a)(b)(c) for H = 4Z", H(0) and all(H(-a) for a in range(-40, 41, 4))
+      and all(H(a + b) for a in range(-40, 41, 4) for b in range(-40, 41, 4)))
+# 9.37: a² + b² even on N -> classes odd / even
+Np = range(1, 41)
+R = {(a, b) for a in Np for b in Np if (a * a + b * b) % 2 == 0}
+check("9.37 equivalence, [1] = odds, [2] = evens", rel_props(R, Np) == (True, True, True)
+      and set(classes(R, Np)) == {frozenset(range(1, 41, 2)), frozenset(range(2, 41, 2))})
+check("9.37 transitive identity a²+c² = 2k+2l−2b²", all(
+    a * a + c * c == (a * a + b * b) + (b * b + c * c) - 2 * b * b for a in ints(20) for b in ints(20) for c in ints(5)))
+# 9.38: a | 2b or b | 2a on N: refl, sym, not trans; counterexample 3 R 1, 1 R 5, not 3 R 5
+R = {(a, b) for a in Np for b in Np if (2 * b) % a == 0 or (2 * a) % b == 0}
+check("9.38 refl, sym, not trans", rel_props(R, Np) == (True, True, False))
+check("9.38 counterexample (3,1),(1,5) ∈ R, (3,5) ∉ R", (3, 1) in R and (1, 5) in R and (3, 5) not in R)
+# 9.39: 3 | x + 2y
+S = [-7, -6, -2, 0, 1, 4, 5, 7]
+R = {(x, y) for x in S for y in S if (x + 2 * y) % 3 == 0}
+check("9.39b classes {−6,0}, {−2,1,4,7}, {−7,5}", rel_props(R, S) == (True, True, True)
+      and set(classes(R, S)) == {frozenset({-6, 0}), frozenset({-2, 1, 4, 7}), frozenset({-7, 5})})
+p, c = eq_classes_mod(lambda x, y: (x + 2 * y) % 3 == 0)
+check("9.39a equivalence on Z (sample)", p == (True, True, True) and len(c) == 3)
+check("9.39 identities y+2x = 3x+3y−(x+2y), x+2z = (x+2y)+(y+2z)−3y", all(
+    y + 2 * x == 3 * x + 3 * y - (x + 2 * y) and x + 2 * z == (x + 2 * y) + (y + 2 * z) - 3 * y
+    for x in ints(15) for y in ints(15) for z in ints(5)))
+# 9.40 identities used in the fill
+check("9.40 identities", all(3 * x - 7 * x == 2 * (-2 * x)
+                             and 3 * y - 7 * x == (3 * x - 7 * y) - 10 * x + 10 * y
+                             and 3 * x - 7 * z == (3 * x - 7 * y) + (3 * y - 7 * z) + 4 * y
+                             for x in ints(15) for y in ints(15) for z in ints(5)))
+# 9.41: (a) intersection of equivalence relations is an equivalence relation (all pairs on a 4-set)
+check("9.41a intersections of the 15 equivalence relations on a 4-set", all(
+    rel_props(R1 & R2, A) == (True, True, True) for R1 in eqs4 for R2 in eqs4))
+# 9.41: (b) mod 2 ∩ mod 3 = mod 6
+p, c = eq_classes_mod(lambda a, b: (a - b) % 2 == 0 and (a - b) % 3 == 0)
+check("9.41b six classes = mod 6", p == (True, True, True) and len(c) == 6
+      and all(len({z % 6 for z in cl}) == 1 for cl in c))
+# 9.42: union of equivalence relations: always refl and sym, can fail trans
+A3 = [1, 2, 3]
+I3 = {(x, x) for x in A3}
+R1, R2 = I3 | {(1, 2), (2, 1)}, I3 | {(2, 3), (3, 2)}
+check("9.42 counterexample", rel_props(R1, A3) == rel_props(R2, A3) == (True, True, True)
+      and rel_props(R1 | R2, A3) == (True, True, False))
+eqs3 = [R for R in all_relations(A3) if rel_props(R, A3) == (True, True, True)]
+check("9.42 union always refl+sym; site's wrong options are equivalences",
+      all(rel_props(X1 | X2, A3)[:2] == (True, True) for X1 in eqs3 for X2 in eqs3)
+      and rel_props(I3 | I3, A3) == (True, True, True) and rel_props(I3 | set(product(A3, A3)), A3) == (True, True, True))
+# 9.45, 9.49, 9.50, 9.51, 9.52, 9.33, 9.27 fill identities
+check("9.45 identities", all(3 * b + 5 * a == 8 * a + 8 * b - (3 * a + 5 * b)
+                             and 3 * a + 5 * c == (3 * a + 5 * b) + (3 * b + 5 * c) - 8 * b
+                             for a in ints(15) for b in ints(15) for c in ints(5)))
+check("9.49 identities", all(5 * b - 2 * a == 3 * a + 3 * b - (5 * a - 2 * b)
+                             and 5 * a - 2 * c == (5 * a - 2 * b) + (5 * b - 2 * c) - 3 * b
+                             for a in ints(15) for b in ints(15) for c in ints(5)))
+check("9.49 5a − 2b = 3a + 2(a − b), so classes are mod 3", all(5 * a - 2 * b == 3 * a + 2 * (a - b) for a in ints(30) for b in ints(30)))
+check("9.50 identity and two classes", all(2 * a + 2 * c == (2 * a + 2 * b) + (2 * b + 2 * c) - 4 * b
+                                           for a in ints(15) for b in ints(15) for c in ints(5)))
+check("9.51 identities", all(2 * b + 3 * a == 5 * a + 5 * b - (2 * a + 3 * b)
+                             and 2 * a + 3 * c == (2 * a + 3 * b) + (2 * b + 3 * c) - 5 * b
+                             for a in ints(15) for b in ints(15) for c in ints(5)))
+check("9.52 groups 0..9: {0,5} {1,4,6,9} {2,3,7,8}", {frozenset(x for x in range(10) if x * x % 5 == r) for r in (0, 1, 4)}
+      == {frozenset({0, 5}), frozenset({1, 4, 6, 9}), frozenset({2, 3, 7, 8})})
+check("9.47 groups 0..7: evens / odds", {frozenset(x for x in range(8) if x * x % 4 == r) for r in (0, 1)}
+      == {frozenset({0, 2, 4, 6}), frozenset({1, 3, 5, 7})})
+check("9.48 groups 0..7: {0,2,4,6} {1,5} {3,7}", {frozenset(x for x in range(8) if x ** 3 % 4 == r) for r in (0, 1, 3)}
+      == {frozenset({0, 2, 4, 6}), frozenset({1, 5}), frozenset({3, 7})})
+# 9.53: a − b ∈ πZ on R: [0] = [π] ∌ √2 (test on a + kπ grid with exact k)
+import math
+G = [(base, k) for base in (0.0, math.sqrt(2), 1.0) for k in range(-3, 4)]
+val = lambda t: t[0] + t[1] * math.pi
+rel53 = lambda s, t: abs(((val(s) - val(t)) / math.pi) - round((val(s) - val(t)) / math.pi)) < 1e-9
+R = {(s, t) for s in G for t in G if rel53(s, t)}
+check("9.53 equivalence with 3 classes on the grid, [0] = [π], √2 ∉ [0]", rel_props(R, G) == (True, True, True)
+      and len(classes(R, G)) == 3 and ((0.0, 0), (0.0, 1)) in R and ((math.sqrt(2), 0), (0.0, 0)) not in R)
+# 9.36 site: any split of {v,w,x,y,z} into 3 nonempty classes is valid; sizes 3,1,1 -> 11 pairs, 2,2,1 -> 9
+types5 = sorted({tuple(sorted(P, reverse=True)) for P in product(range(1, 4), repeat=3) if sum(P) == 5})
+check("9.36 three classes on 5 elements: sizes 3,1,1 (|R| = 11) or 2,2,1 (|R| = 9)",
+      types5 == [(2, 2, 1), (3, 1, 1)] and [sum(n * n for n in P) for P in types5] == [9, 11])
+
 print(f"{len(ok)} checks passed")

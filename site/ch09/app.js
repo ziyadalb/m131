@@ -13,7 +13,7 @@ const PROPE = ['Reflexive', 'Symmetric', 'Transitive'];
 const PROPX = ['الانعكاسية', 'التناظر', 'التعدي'];
 const NEEDCHK = new Set(['props', 'builder', 'multi', 'num', 'fill', 'order', 'groups']);
 const CLEAR = new Set(['builder', 'order', 'groups']);
-const KIND = { idea: 'فكرة', check: 'جرّب', method: 'طريقة الحل', worked: 'مثال محلول', try: 'تمارين', exam: 'من الاختبارات السابقة', gen: 'تمرين بلا نهاية', sum: 'الخلاصة' };
+const KIND = { idea: 'فكرة', check: 'جرّب', method: 'طريقة الحل', worked: 'مثال محلول', try: 'تمارين', book: 'تمارين الكتاب', exam: 'من الاختبارات السابقة', gen: 'تمرين بلا نهاية', sum: 'الخلاصة' };
 
 const DEF = () => ({
   v: 2, done: {}, ws: {}, wk: {}, rev: {}, gen: {}, plan: { t0: 0 },
@@ -79,7 +79,8 @@ function restore(o) {
 const PARTS = {}, WK = {};
 const LES = n => D.LESSONS[n] || null;
 const LOADED = () => D.META.map(M => LES(M.n)).filter(Boolean);
-const stepItems = stp => (stp.k === 'check' ? [stp] : stp.k === 'try' || stp.k === 'exam' ? stp.items : []);
+const LISTK = new Set(['try', 'book', 'exam']);
+const stepItems = stp => (stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : []);
 function index() {
   D.LESSONS.forEach((L, n) => {
     if (!L) return;
@@ -369,7 +370,7 @@ W.builder = {
       const pr = x + ',' + y, on = R.has(pr);
       return `<td><button type="button" class="cell${on ? ' on' : ''}" data-act="cell" data-k="${c.k}" data-p="${esc(pr)}" data-fk="cell-${c.k}-${esc(pr)}" aria-pressed="${on}" aria-label="(${esc(x)}, ${esc(y)})"${dis(c)}>${esc(x)},${esc(y)}</button></td>`;
     }).join('')}</tr>`).join('');
-    h += `<div class="bwrap"><div class="tw" dir="ltr"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>${relSvg(set, sortPairs(set, [...R]))}</div>`;
+    h += `<div class="bwrap"><div class="tw" dir="ltr"><table class="grid${set.length > 4 ? ' big' : ''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>${relSvg(set, sortPairs(set, [...R]))}</div>`;
     h += `<div class="en rset" dir="ltr">R = ${esc(setTxt(set, [...R]))}</div>`;
     return h;
   },
@@ -892,7 +893,7 @@ function stepHTML(stp, i) {
   else if (check) h += itemBody(stp);
   else if (k === 'method') h += methodHTML(stp);
   else if (k === 'worked') h += workedHTML(stp);
-  else if (k === 'try' || k === 'exam') h += blocks(stp.b) + stp.items.map(itemHTML).join('');
+  else if (LISTK.has(k)) h += blocks(stp.b) + stp.items.map(itemHTML).join('');
   else if (k === 'gen') h += blocks(stp.b) + genHTML(stp.g);
   return h + '</section>';
 }

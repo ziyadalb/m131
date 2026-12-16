@@ -65,17 +65,19 @@ function noDoubleOk(v, where) {
 }
 walk(D, 'CH9', '');
 noDoubleOk(D, 'CH9');
-const KINDS = new Set(['idea', 'check', 'method', 'worked', 'try', 'exam', 'gen', 'sum']);
+const KINDS = new Set(['idea', 'check', 'method', 'worked', 'try', 'book', 'exam', 'gen', 'sum']);
+const LISTK = new Set(['try', 'book', 'exam']);
 const GENS_USED = new Set();
 D.LESSONS.forEach((L, n) => {
   if (!L) return;
   const ids = new Set();
   L.steps.forEach((stp, si) => {
     ok(KINDS.has(stp.k), `lesson ${n} step ${si}: unknown kind ${stp.k}`);
-    const own = stp.k === 'check' || stp.k === 'worked' ? [stp.id] : stp.k === 'try' || stp.k === 'exam' ? stp.items.map(x => x.id) : [];
+    const own = stp.k === 'check' || stp.k === 'worked' ? [stp.id] : LISTK.has(stp.k) ? stp.items.map(x => x.id) : [];
     for (const id of own) { ok(id && !ids.has(id), `lesson ${n}: missing or repeated id ${id}`); ids.add(id); }
     if (stp.k === 'gen') GENS_USED.add(stp.g);
     if (stp.k === 'exam') stp.items.forEach(x => ok(x.src, `lesson ${n} exam item ${x.id} needs src`));
+    if (stp.k === 'book') stp.items.forEach(x => ok(/^تمرين `9\.\d+`/.test(x.src || ''), `lesson ${n} book item ${x.id} needs its exercise number`));
   });
   ok(D.META[n] && D.META[n].goal.length >= 2, `lesson ${n} has META with goals`);
 });
@@ -117,7 +119,7 @@ const SOL = {
   '001': [[1, 2]],
   '000': [[1, 2], [2, 3]]
 };
-const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes(String(a)) && set.includes(String(b)));
+const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.length && b <= set.length).map(([a, b]) => [set[a - 1], set[b - 1]]);
 
 (async () => {
   const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8' };
@@ -350,7 +352,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
         ok((await page.$$(`[data-wk="${id}"] .wsteps li:not([hidden])`)).length === stp.steps.length, `worked ${id} fully shown`);
         ok(!!(await page.$(`[data-act="hide"][data-id="${id}"]`)), `worked ${id} offers hide`);
       }
-      const items = stp.k === 'check' ? [stp] : stp.k === 'try' || stp.k === 'exam' ? stp.items : [];
+      const items = stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : [];
       for (const x of items) {
         const uid = n + '.' + x.id, parts = x.parts || [x.p];
         for (let i = 0; i < parts.length; i++) await solve(uid + '.' + i, parts[i], 'p');
@@ -382,7 +384,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
     const pct = await page.$eval('[data-prog] [data-pct]', el => el.dataset.pct);
     ok(pct === '100', `lesson ${n} progress ${pct}%`);
     const meta = await page.textContent('[data-prog] .pmeta');
-    const tot = L.steps.flatMap(s => (s.k === 'check' ? [s] : s.k === 'try' || s.k === 'exam' ? s.items : [])).length;
+    const tot = L.steps.flatMap(s => (s.k === 'check' ? [s] : LISTK.has(s.k) ? s.items : [])).length;
     ok((meta.match(/\d+/g) || []).length >= 4, `lesson ${n} progress text: ${meta}`);
     await revealAll();
     await scan(`lesson ${n}`);

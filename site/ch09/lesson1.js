@@ -100,6 +100,39 @@ window.CH9.LESSONS[1] = { steps: [
   ] },
   { k: 'gen', h: 'اقلب العلاقة', g: 'inv' },
 
+  { k: 'book', h: 'باقي تمارين الخطة لقسم `9.1`', b: [A('التمارين `9.1` و `9.5` و `9.7` و `9.8` حليتها فوق. هذي الباقية، بنفس أرقامها في الكتاب. التمرينين `9.9` و `9.10` أصعب من مستوى الاختبار، فخلّهم آخر شي.')], items: [
+    { id: 'k2', src: 'تمرين `9.2`', q: [E('Let A be a nonempty set and let B be a subset of the power set P(A) of A. Define a relation R from A to B by x R Y if x ∈ Y. Give an example of two sets A and B that illustrate this. What is R for these two sets?'),
+      A('خذ هذا المثال: `A = {1, 2}` و `B = {{1}, {1, 2}}`. وش هي `R`؟')],
+      p: { w: 'choice', opts: [{ e: 'R = {(1, {1}), (2, {1, 2})}' }, { e: 'R = {(1, {1}), (1, {1, 2}), (2, {1, 2})}' }, { e: 'R = {(1, 1), (1, 2), (2, 2)}' }], ok: 1,
+        why: ['ناقصها `(1, {1, 2})`، لأن `1 ∈ {1, 2}`.', 'كل عنصر `x` مع كل مجموعة في `B` فيها `x`.', 'الإحداثي الثاني لازم يكون من `B`، يعني مجموعة، مو عدد.'] },
+      sol: [E('Example: A = {1, 2} and B = {{1}, {1, 2}} ⊆ P(A).\nx R Y means x ∈ Y, so R = {(1, {1}), (1, {1, 2}), (2, {1, 2})}.\n(Any nonempty A and any B ⊆ P(A) give a correct example.)')] },
+    { id: 'k3', src: 'تمرين `9.3`', q: [E('Let A = {0, 1}. Determine all the relations on A.')],
+      p: { w: 'num', f: [{ l: 'number of relations on A =', ans: 16 }] },
+      hint: [A('`A × A` فيها `4` أزواج، وكل علاقة على `A` مجموعة جزئية من `A × A`.')],
+      sol: [E('A × A = {(0, 0), (0, 1), (1, 0), (1, 1)}, so there are 2⁴ = 16 relations:\n∅;\n{(0, 0)}, {(0, 1)}, {(1, 0)}, {(1, 1)};\n{(0, 0), (0, 1)}, {(0, 0), (1, 0)}, {(0, 0), (1, 1)}, {(0, 1), (1, 0)}, {(0, 1), (1, 1)}, {(1, 0), (1, 1)};\n{(0, 0), (0, 1), (1, 0)}, {(0, 0), (0, 1), (1, 1)}, {(0, 0), (1, 0), (1, 1)}, {(0, 1), (1, 0), (1, 1)};\nA × A.')] },
+    { id: 'k4', src: 'تمرين `9.4`', q: [E('Let A = {a, b, c} and B = {1, 2, 3, 4}. Then R₁ = {(a, 2), (a, 3), (b, 1), (b, 3), (c, 4)} is a relation from A to B, while R₂ = {(1, b), (1, c), (2, a), (2, b), (3, c), (4, a), (4, c)} is a relation from B to A. A relation R is defined on A by x R y if there exists z ∈ B such that x R₁ z and z R₂ y. Express R by listing its elements.'),
+      A('ابنِ `R` في الجدول.')],
+      p: { w: 'builder', set: ['a', 'b', 'c'], exact: [['a', 'a'], ['a', 'b'], ['a', 'c'], ['b', 'b'], ['b', 'c'], ['c', 'a'], ['c', 'c']] },
+      hint: [A('لكل `x` في `A`: روح بـ `R₁` من `x` إلى `B`، بعدين ارجع بـ `R₂` إلى `A`. مثلاً `a` يروح لـ `2` و `3`.')],
+      sol: [E('a → 2, 3 and 2 → a, b, 3 → c, so a R a, a R b, a R c.\nb → 1, 3 and 1 → b, c, 3 → c, so b R b, b R c.\nc → 4 and 4 → a, c, so c R a, c R c.\nR = {(a, a), (a, b), (a, c), (b, b), (b, c), (c, a), (c, c)}.')] },
+    { id: 'k6', src: 'تمرين `9.6`', q: [E('A relation R is defined on ℕ by a R b if a/b ∈ ℕ. For c, d ∈ ℕ, under what conditions is c R⁻¹ d?')],
+      p: { w: 'choice', opts: [{ e: 'when c/d ∈ ℕ' }, { e: 'when d/c ∈ ℕ, that is, c | d' }, { e: 'only when c = d' }], ok: 1,
+        why: ['هذا شرط `c R d`، مو `c R⁻¹ d`.', '`c R⁻¹ d` يعني `d R c`، يعني `d/c ∈ ℕ`.', '`2 R⁻¹ 4` لأن `4/2 = 2 ∈ ℕ`، مع إن `2 ≠ 4`.'] },
+      sol: [E('c R⁻¹ d ⟺ d R c ⟺ d/c ∈ ℕ ⟺ c | d.')] },
+    { id: 'k9', src: 'تمرين `9.9`', q: [E('Let A and B be sets with |A| = |B| = 4.\n(a) Prove or disprove: If R is a relation from A to B where |R| = 9 and R = R⁻¹, then A = B.\n(b) Show that by making a small change in the statement in (a), a different response to the resulting statement can be obtained.')],
+      parts: [
+        { w: 'choice', a: '`(a)` العبارة:', opts: [{ e: 'True' }, { e: 'False' }], ok: 1,
+          why: ['فيه مثال مضاد: `A = {1, 2, 3, 4}` و `B = {1, 2, 3, 5}` و `R = {1, 2, 3} × {1, 2, 3}`.', 'المثال المضاد: `A = {1, 2, 3, 4}` و `B = {1, 2, 3, 5}` و `R = {1, 2, 3} × {1, 2, 3}`. هنا `|R| = 9` و `R = R⁻¹` لكن `A ≠ B`.'] },
+        { w: 'choice', a: '`(b)` أي تغيير يخلي العبارة صحيحة؟', opts: [{ e: '|R| = 10' }, { e: '|R| = 4' }, { e: '|A| = |B| = 5' }], ok: 0,
+          why: ['`R = R⁻¹` يجبر `R ⊆ (A ∩ B) × (A ∩ B)`. فلو `|R| = 10` لازم `|A ∩ B| = 4`، يعني `A = B`.', '`R = {1, 2} × {1, 2}` فيها `4` أزواج، و `A` و `B` ممكن يختلفون.', 'نفس فكرة المثال المضاد تمشي مع `5` عناصر.'] }
+      ],
+      sol: [E('(a) False. A = {1, 2, 3, 4}, B = {1, 2, 3, 5}, R = {1, 2, 3} × {1, 2, 3}: |R| = 9 and R = R⁻¹, but A ≠ B.\n(b) If (x, y) ∈ R = R⁻¹, then (y, x) ∈ R too, so x, y ∈ A ∩ B. Hence R ⊆ (A ∩ B) × (A ∩ B).\n    Change |R| = 9 to |R| = 10: then 10 ≤ |A ∩ B|², so |A ∩ B| = 4 and A = B. The new statement is true.')] },
+    { id: 'k10', src: 'تمرين `9.10`', q: [E('Let A be a set with |A| = 4. What is the maximum number of elements that a relation R on A can contain so that R ∩ R⁻¹ = ∅?')],
+      p: { w: 'num', f: [{ l: 'maximum |R| =', ans: 6 }] },
+      hint: [A('لو `(x, y)` و `(y, x)` في `R` مع بعض، وش يصير في `R ∩ R⁻¹`؟ ووش وضع الحلقة `(x, x)`؟')],
+      sol: [E('If (x, x) ∈ R, then (x, x) ∈ R ∩ R⁻¹. So R has no pair (x, x).\nFor x ≠ y, R cannot contain both (x, y) and (y, x).\nA has C(4, 2) = 6 pairs {x, y} with x ≠ y, so |R| ≤ 6.\nExample with 6 elements: R = {(x, y) : x < y} on A = {1, 2, 3, 4}.')] }
+  ] },
+
   { k: 'exam', items: [
     { id: 'e1', src: 'ميد `2` · `1446` الفصل الأول، وتكرر في الفصل الثاني', mk: 1, q: [E('When is R a binary relation from A to B?')],
       p: { w: 'choice', opts: [{ e: 'R ⊆ A × B' }, { e: 'R ∈ A × B' }, { e: 'A × B ⊆ R' }, { e: 'R ⊆ A ∪ B' }], ok: 0,

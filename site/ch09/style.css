@@ -139,6 +139,8 @@ table.say { border-collapse: collapse; width: 100%; }
 .st-method .kind { background: var(--warmsoft); color: var(--warm); }
 .st-try .kind { background: var(--soft); color: var(--ink); }
 .st-exam .kind { background: var(--examsoft); color: var(--exam); }
+.st-book .kind { background: var(--mathsoft); color: var(--math); }
+.st-book { border-color: color-mix(in srgb, var(--math) 30%, var(--line)); }
 .st-sum .kind { background: var(--mark); color: var(--ink); }
 .st-exam { border-color: color-mix(in srgb, var(--exam) 30%, var(--line)); }
 .st-sum { background: color-mix(in srgb, var(--mark) 25%, var(--card)); }
@@ -263,6 +265,11 @@ table.grid { border-collapse: separate; border-spacing: 3px; }
   background: var(--card); color: var(--mut); font-family: var(--fm); font-size: .8rem; cursor: pointer;
 }
 .cell.on { background: var(--math); border-color: var(--math); color: var(--on); font-weight: 600; }
+table.grid.big { border-spacing: 2px; }
+.grid.big th { min-width: 16px; }
+.grid.big th .x { font-size: .7rem; white-space: nowrap; }
+.grid.big .cell { width: 38px; height: 42px; font-size: .72rem; }
+@media (max-width: 480px) { .grid.big .cell { width: 34px; } }
 .cell[disabled] { cursor: default; }
 .rset { font-size: .97rem; }
 
