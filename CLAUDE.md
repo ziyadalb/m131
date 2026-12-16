@@ -24,8 +24,19 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 ## Analyses
 - Chapter 9 (Equivalence Relations): `analysis/ch09/ch09_analysis.md` (three rounds: inventory, detailed study with all plan exercises solved, verification/frequency/predictions), `analysis/ch09/ch09_exam_questions.csv` (50 exam items), `analysis/ch09/ch09_checks.py` (106 brute-force checks; run `python3 ch09_checks.py`).
   - Teaching plan: `analysis/ch09/ch09_teaching_plan.md` (three design rounds: diagnosis, lesson design with chosen worked examples and practice, beginner walk-through review). It plans 6 lessons, 20 worked examples, 21 practice items and a mock test, and maps all 56 plan exercises.
-  - Interactive site (the user chose this format): `site/ch09/`. `index.html` and `style.css` hold the shell, `app.js` the engine (views, widgets, answer checking, progress in localStorage), and `content.js` the lessons, mock test (16 marks) and summary sheet as data. Design: `analysis/ch09/ch09_site_design.md` (two design rounds).
-    - Published as the artifact «علاقات التكافؤ من الصفر»: https://claude.ai/artifact/UMavBQVvFm4qrx6kscmx9n (slug `dd868570-3682-4e2b-a53b-d1a248d7a049`). To republish, get the live version with `get_artifact`, then `publish_files` with the same four files.
+  - Teaching method v2: `analysis/ch09/ch09_teaching_v2.md`, written after the user found v1's explanations too thin, its design odd and its practice too short. Three rounds: diagnosis, the new method (start from zero, one idea per step), and a plan to finish the chapter in one evening plus the design system.
+  - Interactive site, version 2 (the user chose this format): `site/ch09/`.
+    - `index.html` and `style.css` hold the shell.
+    - `app.js` is the engine: plan view with clock times, lessons revealed one step at a time, widgets, random generators, answer checking, and progress in localStorage under key `m131-ch09-v2`.
+    - `content.js` holds the lesson list (`META`), tonight's plan (`PLAN`), the mock test (16 marks) and the summary sheet.
+    - `lesson0.js` … `lesson6.js` hold one lesson each. Step kinds: idea, check, method, worked, try, exam, gen, sum. Lesson 0 covers prerequisites; lessons 1–6 cover sections 9.1–9.6. Each lesson ends with its past exam questions.
+    - v1's design notes are in `analysis/ch09/ch09_site_design.md`.
+    - Published as the artifact «علاقات التكافؤ من الصفر»: https://claude.ai/artifact/UMavBQVvFm4qrx6kscmx9n (slug `dd868570-3682-4e2b-a53b-d1a248d7a049`). To republish: get the live version with `get_artifact`, call `list_files`, then `publish_files` with the changed files. `index.html` must load every lesson file, between `content.js` and `app.js`.
     - Bidi rule for content: Arabic strings wrap every number, Latin letter and math symbol in backticks (rendered as LTR `<bdi>`); English and proofs go in `E()` blocks. Short feedback must not start with «صح», since the engine already adds it.
-    - Tests: `node site/ch09/test_site.js [screenshot-dir]` (Playwright, 1625 checks): static bidi rules, every exercise answered wrong then right, 100% per lesson, mock test 0 empty and 16/16 full, DOM bidi scan, no sideways scroll at 360/390 px, top bar fit at 920/1280 px. Run it after every content change.
+    - Tests: `node site/ch09/test_site.js [screenshot-dir]`. It uses Playwright and runs about 37,700 checks; run it after every content change. It checks:
+      - static bidi rules on all content and on 200 seeds of each random generator, and unique ids;
+      - every lesson stepped through with «كمّل», every worked example opened, every exercise answered wrong then right, and random practice solved for 3 rounds;
+      - 100% progress per lesson, and the plan view;
+      - the mock test: 0 when empty, 16/16 when full;
+      - a DOM bidi scan, no sideways scroll at 360/390 px, and the top bar fitting at 360/1280 px.
   - Still missing: statements of exercises 9.37–9.39, 9.41, 9.42 (section 9.4) and 9.54–9.61 (section 9.6). Add them, to the analysis and to the site, when the user uploads the pages.

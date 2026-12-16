@@ -358,6 +358,25 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
       }
       if (stp.k === 'gen') await solveGen(stp.g, 3);
     }
+    if (await page.$('[data-hero]')) {
+      await tap('[data-act="hn"][data-v="5"]');
+      ok((await page.$$('[data-hero] .room')).length === 5, 'hero: 5 rooms for n = 5');
+      await tap('[data-act="hp"][data-v="7"]');
+      ok((await page.textContent('[data-hero] .en')).includes('7 ≡ 2 (mod 5)'), 'hero readout for 7');
+      await tap('[data-act="hp"][data-v="-3"]');
+      ok((await page.textContent('[data-hero] .en')).includes('−3 ≡ 2 (mod 5)'), 'hero readout for −3');
+    }
+    if (await page.$('[data-zn]')) {
+      await page.selectOption('[data-act="zn"]', { value: '7' });
+      ok((await page.$$('[data-zn] tbody tr')).length === 7, 'Zn explorer rows for n = 7');
+      await tap('[data-act="zop"][data-v="+"]');
+      await tap('[data-act="zc"][data-a="3"][data-b="4"]');
+      ok((await page.textContent('[data-zn] .en')).includes('[3] + [4] = [7] = [0]'), 'Zn readout 3 + 4 in Z7');
+      await tap('[data-act="zop"][data-v="·"]');
+      await page.selectOption('[data-act="zn"]', { value: '6' });
+      await tap('[data-act="zc"][data-a="2"][data-b="3"]');
+      ok((await page.textContent('[data-zn] .en')).includes('zero divisors'), 'Zn zero divisor readout');
+    }
     ok(!(await page.$('[data-act="more"]')), `lesson ${n}: no «كمّل» after the last step`);
     ok(!!(await page.$('.fin')), `lesson ${n}: finish card`);
     const pct = await page.$eval('[data-prog] [data-pct]', el => el.dataset.pct);
