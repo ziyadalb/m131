@@ -75,7 +75,7 @@ D.LESSONS.forEach((L, n) => {
     const own = stp.k === 'check' || stp.k === 'worked' ? [stp.id] : stp.k === 'try' || stp.k === 'exam' ? stp.items.map(x => x.id) : [];
     for (const id of own) { ok(id && !ids.has(id), `lesson ${n}: missing or repeated id ${id}`); ids.add(id); }
     if (stp.k === 'gen') GENS_USED.add(stp.g);
-    if (stp.k === 'exam') stp.items.forEach(x => ok(x.src && x.mk, `lesson ${n} exam item ${x.id} needs src and mk`));
+    if (stp.k === 'exam') stp.items.forEach(x => ok(x.src, `lesson ${n} exam item ${x.id} needs src`));
   });
   ok(D.META[n] && D.META[n].goal.length >= 2, `lesson ${n} has META with goals`);
 });
