@@ -1,7 +1,9 @@
-// End-to-end check of the chapter 9 site in Chromium (Playwright).
+// End-to-end check of the chapter 9 site, version 2, in Chromium (Playwright).
 // Run from anywhere: node site/ch09/test_site.js [screenshot-dir]
-// Checks: content bidi rules (static), no console errors, every exercise solved right (ok) and wrong (not ok),
-// every lesson reaches 100%, mock test scores 0 empty and 16 full, DOM bidi scan, no sideways scroll at 360/390 px.
+// Checks: content bidi rules (static, and on 200 seeds of every random generator), unique ids, no console errors,
+// plan view, every lesson stepped through with «كمّل», every worked example opened, every exercise answered wrong
+// (not ok) then right (ok), random practice solved several rounds, 100% per lesson, mock test 0 empty and 16 full,
+// DOM bidi scan, no sideways scroll at 360/390 px, top bar fit at 360/1280 px.
 'use strict';
 const { chromium } = require('playwright');
 const http = require('http');
@@ -14,17 +16,23 @@ const SHOTS = process.argv[2] || '';
 const fails = [], warns = [];
 let passes = 0;
 const ok = (cond, msg) => { if (cond) passes++; else { fails.push(msg); console.log('FAIL', msg); } };
+const flags = {};
 
 /* ---------- static content check ---------- */
+const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const SCRIPTS = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
+ok(SCRIPTS[0] === 'content.js' && SCRIPTS[SCRIPTS.length - 1] === 'app.js', 'index.html loads content.js first and app.js last');
 const ctx = { window: {} };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'content.js'), 'utf8'), ctx);
+for (const f of SCRIPTS.slice(0, -1)) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
 const D = ctx.window.CH9;
+const LOADED = D.META.map(M => D.LESSONS[M.n]).filter(Boolean);
+console.log('lessons loaded:', LOADED.map((L, i) => D.LESSONS.indexOf(L)).join(', '));
 const AR = /[؀-ۿ]/;
 const FORBID = /[A-Za-z0-9=<>+−×÷≤≥≠≡∈∉⊆⊂⊇∩∪∅⟹⟸⟺→←↔∣∤ℤℕℝℚ⁻¹²³ⁿ₀-₉∀∃\[\]{}|\/\\^_%#~@$&*π√∞–-]/;
-const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy']);
-const ARARR = new Set(['method', 'why', 'ul']);
-const ENKEYS = new Set(['e', 'l', 'r']);
+const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy', 'hl', 'note', 'th', 'sub', 'wl', 'star']);
+const ARARR = new Set(['why', 'ul', 'ol', 'goal', 'do', 'traps', 'b', 'q', 'sol', 'hint', 'model', 'th']);
+const ENKEYS = new Set(['e', 'l', 'r', 'wr', 'write']);
 const ENARR = new Set(['lines', 'steps', 'bad', 'o', 'head', 'els']);
 function checkAr(s, where) {
   if ((s.match(/`/g) || []).length % 2) { ok(false, `odd backticks at ${where}: ${s}`); return; }
@@ -39,25 +47,40 @@ function walk(v, where, key) {
     if (ARKEYS.has(key)) checkAr(v, where);
     else if (ENKEYS.has(key)) checkEn(v, where);
   } else if (Array.isArray(v)) {
-    if (v.length && v.every(x => typeof x === 'string')) {
+    if (key === 'say') v.forEach((r, i) => { checkEn(r[0], `${where}[${i}][0]`); checkEn(r[1], `${where}[${i}][1]`); checkAr(r[2], `${where}[${i}][2]`); });
+    else if (key === 'rows') v.forEach((r, i) => r.forEach(c => checkEn(String(c), `${where}[${i}]`)));
+    else if (v.length && v.every(x => typeof x === 'string')) {
       v.forEach((s, i) => { if (ARARR.has(key)) checkAr(s, `${where}[${i}]`); else if (ENARR.has(key)) checkEn(s, `${where}[${i}]`); });
-    } else if (key === 'rows') v.forEach((r, i) => r.forEach(c => checkEn(String(c), `${where}[${i}]`)));
-    else v.forEach((x, i) => walk(x, `${where}[${i}]`, key));
+    } else v.forEach((x, i) => walk(x, `${where}[${i}]`, key));
   } else if (v && typeof v === 'object') {
     for (const [k, x] of Object.entries(v)) walk(x, `${where}.${k}`, k);
   }
 }
-walk(D, 'CH9', '');
-(function noDoubleOk(v, where) {
+function noDoubleOk(v, where) {
   if (Array.isArray(v)) v.forEach((x, i) => noDoubleOk(x, `${where}[${i}]`));
   else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) {
     if ((k === 'why' && Array.isArray(x)) || k === 'okWhy') [].concat(x).forEach((t, i) => ok(typeof t !== 'string' || !/^صح(\s|[:،.]|$)/.test(t), `feedback repeats «صح» at ${where}.${k}[${i}]`));
     else noDoubleOk(x, `${where}.${k}`);
   }
-})(D, 'CH9');
-ok(D.LESSONS.every(L => L.nav && L.nav.length <= 12), 'every lesson has a short nav title');
+}
+walk(D, 'CH9', '');
+noDoubleOk(D, 'CH9');
+const KINDS = new Set(['idea', 'check', 'method', 'worked', 'try', 'exam', 'gen', 'sum']);
+const GENS_USED = new Set();
+D.LESSONS.forEach((L, n) => {
+  if (!L) return;
+  const ids = new Set();
+  L.steps.forEach((stp, si) => {
+    ok(KINDS.has(stp.k), `lesson ${n} step ${si}: unknown kind ${stp.k}`);
+    const own = stp.k === 'check' || stp.k === 'worked' ? [stp.id] : stp.k === 'try' || stp.k === 'exam' ? stp.items.map(x => x.id) : [];
+    for (const id of own) { ok(id && !ids.has(id), `lesson ${n}: missing or repeated id ${id}`); ids.add(id); }
+    if (stp.k === 'gen') GENS_USED.add(stp.g);
+    if (stp.k === 'exam') stp.items.forEach(x => ok(x.src && x.mk, `lesson ${n} exam item ${x.id} needs src and mk`));
+  });
+  ok(D.META[n] && D.META[n].goal.length >= 2, `lesson ${n} has META with goals`);
+});
 const engine = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
-ok(!/[‎‏‪-‮⁦-⁩]/.test(engine + fs.readFileSync(path.join(ROOT, 'content.js'), 'utf8')), 'bidi control characters in source');
+ok(!/[‎‏‪-‮⁦-⁩]/.test(engine + SCRIPTS.slice(0, -1).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('')), 'bidi control characters in source');
 console.log(`static content check: ${fails.length ? 'problems above' : 'clean'}`);
 
 /* ---------- DOM bidi scan (runs in the page) ---------- */
@@ -83,13 +106,16 @@ function domScan() {
   return bad;
 }
 
-/* ---------- known answers for relation builders ---------- */
+/* ---------- known answers for relation builders with targets ---------- */
 const SOL = {
+  '111': [[1, 1], [2, 2], [3, 3], [4, 4]],
+  '110': [[1, 1], [2, 2], [3, 3], [4, 4], [1, 2], [2, 1], [2, 3], [3, 2]],
   '101': [[1, 1], [2, 2], [3, 3], [4, 4], [1, 2]],
-  '011': [[1, 1]],
   '100': [[1, 1], [2, 2], [3, 3], [4, 4], [1, 2], [2, 3]],
+  '011': [[1, 1]],
   '010': [[1, 2], [2, 1]],
-  '001': [[1, 2]]
+  '001': [[1, 2]],
+  '000': [[1, 2], [2, 3]]
 };
 const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes(String(a)) && set.includes(String(b)));
 
@@ -129,9 +155,9 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
       const r = await page.evaluate(() => {
         const over = document.documentElement.scrollWidth - window.innerWidth;
         const culprits = [];
-        if (over > 0) document.querySelectorAll('main *').forEach(el => {
+        if (over > 0) document.querySelectorAll('body *').forEach(el => {
           const b = el.getBoundingClientRect();
-          if ((b.right > window.innerWidth + 1 || b.left < -1) && !el.closest('.tw,.pills')) culprits.push(el.tagName + '.' + el.className);
+          if ((b.right > window.innerWidth + 1 || b.left < -1) && !el.closest('.tw')) culprits.push(el.tagName + '.' + el.className);
         });
         return { over, culprits: culprits.slice(0, 5) };
       });
@@ -140,7 +166,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
     await page.setViewportSize({ width: 390, height: 844 });
   }
   async function revealAll() {
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       const b = await page.$('[data-act="all"]');
       if (!b) break;
       await b.click();
@@ -158,7 +184,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
     const expect = async (want, what) => { if (mode === 'p') ok((await fb(k)) === want, `${k} ${p.w} ${what}: expected ${want}, got ${await fb(k)}`); };
     switch (p.w) {
       case 'props':
-        if (mode === 'p') { for (let i = 0; i < 3; i++) await tap(`${P} [data-act="pv"][data-i="${i}"][data-v="1"]`); await chk(); await expect('no', 'wrong'); }
+        if (mode === 'p') { for (let i = 0; i < 3; i++) await tap(`${P} [data-act="pv"][data-i="${i}"][data-v="${i ? p.ans[i] : 1 - p.ans[i]}"]`); await chk(); await expect('no', 'wrong'); }
         for (let i = 0; i < 3; i++) await tap(`${P} [data-act="pv"][data-i="${i}"][data-v="${p.ans[i]}"]`);
         await chk(); await expect('ok', 'right');
         break;
@@ -176,7 +202,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
         } else {
           for (let ti = 0; ti < p.targets.length; ti++) {
             if (p.targets.length > 1) await tap(`${P} [data-act="tgt"][data-i="${ti}"]`);
-            if (mode === 'p' && ti === 0) { await chk(); await expect('no', 'empty relation'); }
+            if (mode === 'p' && ti === 0 && p.targets[ti].want.join('') !== '011') { await chk(); await expect('no', 'empty relation'); }
             for (const pr of solFor(p.targets[ti].want, set)) await tap(`${P} [data-act="cell"][data-p="${pr.join(',')}"]`);
             await chk(); await expect('ok', 'target ' + p.targets[ti].l);
           }
@@ -206,10 +232,10 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
         for (let i = 0; i < p.f.length; i++) {
           const f = p.f[i];
           let v = String(f.mod ? f.ans + f.mod : f.ans);
-          if (k === 'l6x1.0' && i === 0) v = '٢';
+          if (!flags.arabicDigits && !f.mod && /^\d$/.test(v)) { v = String.fromCharCode(0x660 + +v); flags.arabicDigits = 1; }
           await page.fill(`${P} input[data-i="${i}"]`, v);
         }
-        if (k === 'l3x4.1') { await page.press(`${P} input[data-i="0"]`, 'Enter'); await expect('ok', 'Enter key'); }
+        if (mode === 'p' && !flags.enter && flags.arabicDigits) { flags.enter = 1; await page.press(`${P} input[data-i="0"]`, 'Enter'); await expect('ok', 'Enter key'); }
         else { await chk(); await expect('ok', 'right'); }
         if (mode === 'p' && p.f.some(f => f.mod)) {
           ok((await page.textContent(`${P} .fb`)).includes('أصغر ممثل'), `${k} least residue tip missing`);
@@ -221,10 +247,10 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
       }
       case 'fill':
         if (mode === 'p') {
-          for (let i = 0; i < p.b.length; i++) await page.selectOption(`${P} select[data-i="${i}"]`, String(i === 0 ? (p.b[i].ok === 0 ? 1 : 0) : p.b[i].ok));
+          for (let i = 0; i < p.b.length; i++) await page.selectOption(`${P} select[data-i="${i}"]`, { value: String(i === 0 ? (p.b[i].ok === 0 ? 1 : 0) : p.b[i].ok) });
           await chk(); await expect('no', 'wrong');
         }
-        for (let i = 0; i < p.b.length; i++) await page.selectOption(`${P} select[data-i="${i}"]`, String(p.b[i].ok));
+        for (let i = 0; i < p.b.length; i++) await page.selectOption(`${P} select[data-i="${i}"]`, { value: String(p.b[i].ok) });
         await chk(); await expect('ok', 'right');
         break;
       case 'order': {
@@ -266,58 +292,95 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
   await page.waitForSelector('#main h1');
   await page.waitForTimeout(400);
 
-  /* home */
-  ok((await page.textContent('#main h1')).includes('علاقات التكافؤ'), 'home title');
-  await tap('[data-act="hn"][data-v="5"]');
-  ok((await page.$$('[data-hero] .room')).length === 5, 'hero: 5 rooms for n = 5');
-  await tap('[data-act="hp"][data-v="7"]');
-  ok((await page.textContent('[data-hero] .en')).includes('7 ≡ 2 (mod 5)'), 'hero readout for 7');
-  await tap('[data-act="hp"][data-v="-3"]');
-  ok((await page.textContent('[data-hero] .en')).includes('−3 ≡ 2 (mod 5)'), 'hero readout for −3');
-  await scan('home');
-  await overflow('home');
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'home-390.png'), fullPage: true });
+  /* generators: bidi rules and complete reasons on 200 seeds each */
+  const names = await page.evaluate(() => window.CH9.genNames());
+  for (const g of GENS_USED) ok(names.includes(g), `lesson uses unknown generator ${g}`);
+  const gens = await page.evaluate(() => { const D = window.CH9, o = {}; for (const n of D.genNames()) { o[n] = []; for (let s = 1; s <= 200; s++) o[n].push(D.gen(n, s)); } return o; });
+  for (const [n, list] of Object.entries(gens)) {
+    const before = fails.length;
+    list.forEach((it, i) => {
+      walk(it, `gen.${n}[${i}]`, '');
+      noDoubleOk(it, `gen.${n}[${i}]`);
+      if (it.p.w === 'props') ok(it.p.why.every(w => typeof w === 'string' && w.trim()), `gen ${n} seed ${i + 1}: empty reason ${JSON.stringify(it.q)}`);
+      if (it.p.w === 'builder' && it.p.exact) ok(it.p.exact.length > 0, `gen ${n} seed ${i + 1}: empty answer`);
+    });
+    if (fails.length > before + 3) fails.splice(before + 3);
+  }
+  console.log('generators checked:', Object.keys(gens).join(', '));
+
+  /* plan */
+  ok((await page.textContent('#main h1')).includes('الليلة'), 'plan title');
+  ok((await page.$$('.tl .tli')).length === D.PLAN.length, 'plan rows');
+  ok((await page.$$('.tli.soon')).length === D.PLAN.filter(b => b.L != null && !D.LESSONS[b.L]).length, 'plan marks lessons still coming');
+  await tap('[data-act="plan"]');
+  ok(!!(await page.$('.hero .started')), 'plan start time shown');
+  await scan('plan');
+  await overflow('plan');
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'plan-390.png'), fullPage: true });
 
   /* lessons */
-  for (const L of D.LESSONS) {
-    await go('lesson-' + L.n);
-    ok((await page.textContent('#main h1')).length > 0, `lesson ${L.n} renders`);
-    for (const x of L.practice) {
-      for (let i = 0; i < x.parts.length; i++) await solve(x.id + '.' + i, x.parts[i], 'p');
-      ok(await page.$eval(`[data-ex="${x.id}"]`, el => el.classList.contains('done')), `${x.id} card marked done`);
+  async function solveGen(name, rounds) {
+    for (let r = 0; r < rounds; r++) {
+      const seed = await page.evaluate(n => window.CH9.genSeed(n), name);
+      const it = await page.evaluate(([n, s]) => window.CH9.gen(n, s), [name, seed]);
+      const k = `g.${name}.${seed}.0`;
+      ok(!!(await page.$(`[data-part="${k}"]`)), `gen ${name}: part ${k} on page`);
+      await solve(k, it.p, 'p');
+      const right = await page.textContent(`[data-gen="${name}"] .gmeta`);
+      ok(right.includes(String(r + 1)), `gen ${name}: counter after ${r + 1} rounds reads ${right}`);
+      await tap(`[data-act="gnew"][data-g="${name}"]`);
     }
+  }
+  for (const L of LOADED) {
+    const n = D.LESSONS.indexOf(L);
+    await go('lesson-' + n);
+    ok((await page.textContent('#main h1')).length > 0, `lesson ${n} renders`);
+    ok((await page.$$(`[data-steps="${n}"] > .st`)).length === 1, `lesson ${n} starts with one step`);
+    for (let si = 0; si < L.steps.length; si++) {
+      if (si) {
+        await tap('[data-act="more"]');
+        ok((await page.$$(`[data-steps="${n}"] > .st`)).length === si + 1, `lesson ${n}: «كمّل» shows step ${si + 1}`);
+        ok(await page.evaluate(i => document.activeElement && document.activeElement.dataset.step === String(i), si), `lesson ${n}: focus moves to step ${si + 1}`);
+      }
+      const stp = L.steps[si];
+      if (stp.k === 'worked') {
+        const id = n + '.' + stp.id;
+        ok((await page.$$(`[data-wk="${id}"] .wsteps li:not([hidden])`)).length === 0, `worked ${id} starts hidden`);
+        for (let j = 0; j < stp.steps.length; j++) await tap(`[data-act="step"][data-id="${id}"]`);
+        ok((await page.$$(`[data-wk="${id}"] .wsteps li:not([hidden])`)).length === stp.steps.length, `worked ${id} fully shown`);
+        ok(!!(await page.$(`[data-act="hide"][data-id="${id}"]`)), `worked ${id} offers hide`);
+      }
+      const items = stp.k === 'check' ? [stp] : stp.k === 'try' || stp.k === 'exam' ? stp.items : [];
+      for (const x of items) {
+        const uid = n + '.' + x.id, parts = x.parts || [x.p];
+        for (let i = 0; i < parts.length; i++) await solve(uid + '.' + i, parts[i], 'p');
+        ok(await page.$eval(`[data-ex="${uid}"]`, el => el.classList.contains('done')), `${uid} marked done`);
+      }
+      if (stp.k === 'gen') await solveGen(stp.g, 3);
+    }
+    ok(!(await page.$('[data-act="more"]')), `lesson ${n}: no «كمّل» after the last step`);
+    ok(!!(await page.$('.fin')), `lesson ${n}: finish card`);
     const pct = await page.$eval('[data-prog] [data-pct]', el => el.dataset.pct);
-    ok(pct === '100', `lesson ${L.n} progress ${pct}%`);
-    ok(!!(await page.$(`.pill[href="#lesson-${L.n}"] .dn`)), `lesson ${L.n} pill check mark`);
-    if (L.n === 6) {
-      await page.selectOption('[data-act="zn"]', '7');
-      ok((await page.$$('[data-zn] tbody tr')).length === 7, 'Zn explorer rows for n = 7');
-      await tap('[data-act="zop"][data-v="+"]');
-      await tap('[data-act="zc"][data-a="3"][data-b="4"]');
-      ok((await page.textContent('[data-zn] .en')).includes('[3] + [4] = [7] = [0]'), 'Zn readout 3 + 4 in Z7');
-      await tap('[data-act="zop"][data-v="·"]');
-      await page.selectOption('[data-act="zn"]', '6');
-      await tap('[data-act="zc"][data-a="2"][data-b="3"]');
-      ok((await page.textContent('[data-zn] .en')).includes('zero divisors'), 'Zn zero divisor readout');
-    }
+    ok(pct === '100', `lesson ${n} progress ${pct}%`);
+    const meta = await page.textContent('[data-prog] .pmeta');
+    const tot = L.steps.flatMap(s => (s.k === 'check' ? [s] : s.k === 'try' || s.k === 'exam' ? s.items : [])).length;
+    ok((meta.match(/\d+/g) || []).length >= 4, `lesson ${n} progress text: ${meta}`);
     await revealAll();
-    await scan(`lesson ${L.n}`);
-    await overflow(`lesson ${L.n}`);
-    if (SHOTS && (L.n === 2 || L.n === 4)) await page.screenshot({ path: path.join(SHOTS, `lesson${L.n}-390.png`), fullPage: true });
+    await scan(`lesson ${n}`);
+    await overflow(`lesson ${n}`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `lesson${n}-390.png`), fullPage: true });
   }
 
-  /* fast track */
-  await go('lesson-2');
-  await tap('[data-act="fast"]');
-  const nStar = D.LESSONS[1].practice.filter(x => x.star).length;
-  ok((await page.$$('.card.ex')).length === nStar, 'fast track shows only starred exercises');
-  await tap('[data-act="fast"]');
-  ok((await page.$$('.card.ex')).length === D.LESSONS[1].practice.length, 'fast track off shows all');
-
-  /* persistence */
+  /* persistence and plan after the lessons */
   await page.reload();
   await page.waitForSelector('#main h1');
+  await go('plan');
+  ok((await page.$$('.tli.done')).length === LOADED.length, 'plan marks finished lessons');
+  await go('lesson-' + D.LESSONS.indexOf(LOADED[0]));
   ok((await page.$eval('[data-prog] [data-pct]', el => el.dataset.pct)) === '100', 'progress kept after reload');
+  ok((await page.$$('.st')).length === LOADED[0].steps.length, 'revealed steps kept after reload');
+  const missing = D.META.find(M => !D.LESSONS[M.n]);
+  if (missing) { await go('lesson-' + missing.n); ok((await page.textContent('#main')).includes('قيد التجهيز'), 'missing lesson shows coming soon'); await scan('coming soon'); }
 
   /* mock test */
   await go('test');
@@ -335,40 +398,37 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => set.includes
   await revealAll();
   await scan('test');
   await overflow('test');
-  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'test-390.png'), fullPage: true });
+  if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'test-390.png'), fullPage: false });
 
   /* sheet */
   await go('sheet');
   await scan('sheet');
   await overflow('sheet');
 
-  /* top bar: fits on desktop, current pill in view on phones */
-  for (const w of [1280, 920]) {
+  /* top bar fits and marks the current page */
+  for (const w of [360, 1280]) {
     await page.setViewportSize({ width: w, height: 900 });
-    for (const v of ['start', 'lesson-6', 'sheet']) {
+    for (const v of ['plan', 'test', 'sheet']) {
       await go(v);
-      const over = await page.$eval('#pills', el => el.scrollWidth - el.clientWidth);
-      ok(over <= 1, `top bar overflows by ${over}px at ${w}px on ${v}`);
+      const r = await page.$eval('.top', el => ({ over: el.scrollWidth - el.clientWidth, h: el.getBoundingClientRect().height }));
+      ok(r.over <= 1 && r.h <= 60, `top bar at ${w}px on ${v}: overflow ${r.over}, height ${r.h}`);
+      ok((await page.$eval('.tabs [aria-current="page"]', a => a.getAttribute('href'))) === '#' + v, `current tab on ${v}`);
     }
-  }
-  await page.setViewportSize({ width: 360, height: 800 });
-  for (const v of ['lesson-1', 'lesson-6', 'test', 'sheet', 'lesson-2']) {
-    await go(v);
-    const seen = await page.$eval('#pills', el => { const a = el.querySelector('[aria-current="page"]').getBoundingClientRect(), b = el.getBoundingClientRect(); return a.left >= b.left - 1 && a.right <= b.right + 1; });
-    ok(seen, `current pill out of view at 360px on ${v}`);
   }
   await page.setViewportSize({ width: 390, height: 844 });
 
   /* desktop and dark screenshots */
   if (SHOTS) {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await go('lesson-3');
-    await page.screenshot({ path: path.join(SHOTS, 'lesson3-1280.png'), fullPage: false });
+    await go('plan');
+    await page.screenshot({ path: path.join(SHOTS, 'plan-1280.png'), fullPage: false });
+    await go('lesson-1');
+    await page.screenshot({ path: path.join(SHOTS, 'lesson1-1280.png'), fullPage: false });
     await page.emulateMedia({ colorScheme: 'dark' });
-    await go('start');
-    await page.screenshot({ path: path.join(SHOTS, 'home-dark-1280.png'), fullPage: false });
-    await go('lesson-6');
-    await page.screenshot({ path: path.join(SHOTS, 'lesson6-dark-1280.png'), fullPage: true });
+    await go('plan');
+    await page.screenshot({ path: path.join(SHOTS, 'plan-dark-1280.png'), fullPage: false });
+    await go('lesson-0');
+    await page.screenshot({ path: path.join(SHOTS, 'lesson0-dark-1280.png'), fullPage: false });
   }
 
   ok(errors.length === 0, 'console errors:\n  ' + errors.join('\n  '));

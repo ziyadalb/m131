@@ -1,19 +1,22 @@
 'use strict';
 {
-/* Engine for the chapter 9 site. Content lives in content.js (window.CH9).
+/* Engine for the chapter 9 study site, version 2.
+   Content: content.js (window.CH9: META, PLAN, TEST, SHEET) and one file per lesson (lesson0.js ... lesson6.js)
+   that sets CH9.LESSONS[n] = { steps: [...] }.
    Bidi rule: Arabic strings mark every number, English word or symbol with backticks;
    ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes. */
 const D = window.CH9;
-const KEY = 'm131-ch09-v1';
-const VIEWS = ['start', 'lesson-1', 'lesson-2', 'lesson-3', 'lesson-4', 'lesson-5', 'lesson-6', 'test', 'sheet'];
+const KEY = 'm131-ch09-v2';
+const VIEWS = ['plan', 'lesson-0', 'lesson-1', 'lesson-2', 'lesson-3', 'lesson-4', 'lesson-5', 'lesson-6', 'test', 'sheet'];
 const PROPN = ['انعكاسية', 'تناظرية', 'متعدية'];
 const PROPE = ['Reflexive', 'Symmetric', 'Transitive'];
 const PROPX = ['الانعكاسية', 'التناظر', 'التعدي'];
 const NEEDCHK = new Set(['props', 'builder', 'multi', 'num', 'fill', 'order', 'groups']);
 const CLEAR = new Set(['builder', 'order', 'groups']);
+const KIND = { idea: 'فكرة', check: 'جرّب', method: 'طريقة الحل', worked: 'مثال محلول', try: 'تمارين', exam: 'من الاختبارات السابقة', gen: 'تمرين بلا نهاية', sum: 'الخلاصة' };
 
 const DEF = () => ({
-  v: 1, done: {}, ws: {}, wk: {}, fast: false, last: '',
+  v: 2, done: {}, ws: {}, wk: {}, rev: {}, gen: {}, plan: { t0: 0 },
   test: { a: {}, sub: false, t0: 0 },
   hero: { n: 3, pick: null },
   zn: { n: 6, op: '·', cell: null }
@@ -45,25 +48,26 @@ const subN = n => String(n).split('').map(d => SUBD[+d]).join('');
 const fmtS = x => String(Math.round(x * 10) / 10);
 const f1 = v => Math.round(v * 10) / 10;
 
+
 /* ---------- storage ---------- */
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: keep going */ } }
 function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 function restore(o) {
   const s = DEF();
-  if (!o || typeof o !== 'object' || o.v !== 1) return s;
-  for (const k of ['done', 'ws', 'wk']) if (o[k] && typeof o[k] === 'object') s[k] = o[k];
-  s.fast = !!o.fast;
-  s.last = typeof o.last === 'string' ? o.last : '';
-  if (o.test && typeof o.test === 'object') {
-    if (o.test.a && typeof o.test.a === 'object') s.test.a = o.test.a;
+  if (!isObj(o) || o.v !== 2) return s;
+  for (const k of ['done', 'ws', 'wk', 'rev', 'gen']) if (isObj(o[k])) s[k] = o[k];
+  if (isObj(o.plan)) s.plan.t0 = +o.plan.t0 || 0;
+  if (isObj(o.test)) {
+    if (isObj(o.test.a)) s.test.a = o.test.a;
     s.test.sub = !!o.test.sub;
     s.test.t0 = +o.test.t0 || 0;
   }
-  if (o.hero) {
+  if (isObj(o.hero)) {
     if ([2, 3, 4, 5, 6].includes(o.hero.n)) s.hero.n = o.hero.n;
     s.hero.pick = Number.isInteger(o.hero.pick) ? o.hero.pick : null;
   }
-  if (o.zn) {
+  if (isObj(o.zn)) {
     if (o.zn.n >= 2 && o.zn.n <= 12) s.zn.n = o.zn.n;
     if (o.zn.op === '+' || o.zn.op === '·') s.zn.op = o.zn.op;
     s.zn.cell = Array.isArray(o.zn.cell) ? o.zn.cell : null;
@@ -71,14 +75,27 @@ function restore(o) {
   return s;
 }
 
-/* ---------- index of parts ---------- */
+/* ---------- index ---------- */
 const PARTS = {}, WK = {};
+const LES = n => D.LESSONS[n] || null;
+const LOADED = () => D.META.map(M => LES(M.n)).filter(Boolean);
+const stepItems = stp => (stp.k === 'check' ? [stp] : stp.k === 'try' || stp.k === 'exam' ? stp.items : []);
 function index() {
-  D.LESSONS.forEach(L => {
-    L.worked.forEach(w => { WK[w.id] = w; });
-    L.practice.forEach(x => x.parts.forEach((p, i) => { PARTS[x.id + '.' + i] = { x, p, i, mode: 'p', L }; }));
+  D.LESSONS.forEach((L, n) => {
+    if (!L) return;
+    Object.assign(L, D.META[n]);
+    L.steps.forEach((stp, si) => {
+      stp.si = si;
+      if (stp.k === 'worked') { stp.uid = n + '.' + stp.id; WK[stp.uid] = stp; }
+      stepItems(stp).forEach(x => {
+        x.uid = n + '.' + x.id;
+        x.ex = stp.k === 'exam';
+        if (!x.parts) x.parts = [x.p];
+        x.parts.forEach((p, i) => { PARTS[x.uid + '.' + i] = { x, p, i, mode: 'p', k: x.uid + '.' + i }; });
+      });
+    });
   });
-  D.TEST.forEach(x => x.parts.forEach((p, i) => { PARTS[x.id + '.' + i] = { x, p, i, mode: 'x' }; }));
+  D.TEST.forEach(x => { x.uid = x.id; x.parts.forEach((p, i) => { PARTS[x.id + '.' + i] = { x, p, i, mode: 'x', k: x.id + '.' + i }; }); });
 }
 function st(k) {
   const P = PARTS[k];
@@ -87,12 +104,21 @@ function st(k) {
   if (!s || s.w !== P.p.w) { s = W[P.p.w].init(P.p); s.w = P.p.w; box[k] = s; }
   return s;
 }
-const markDone = k => { if (PARTS[k].mode === 'p') S.done[k] = 1; };
-const itemDone = x => x.parts.every((_, i) => S.done[x.id + '.' + i]);
+function markDone(k) {
+  const P = PARTS[k];
+  if (P.mode === 'p') S.done[k] = 1;
+  else if (P.mode === 'g') { const g = gst(P.x.gen); if (!g.solved) { g.solved = 1; g.right++; } }
+}
+const itemDone = x => x.parts.every((_, i) => S.done[x.uid + '.' + i]);
+const revOf = L => Math.min(Math.max(S.rev[L.n] || 1, 1), L.steps.length);
 function lessonStats(L) {
-  let tot = 0, got = 0;
-  L.practice.filter(x => !S.fast || x.star).forEach(x => x.parts.forEach((_, i) => { tot++; if (S.done[x.id + '.' + i]) got++; }));
-  return { tot, got, pct: tot ? Math.round(100 * got / tot) : 0 };
+  let q = 0, qd = 0, e = 0, ed = 0;
+  L.steps.forEach(stp => stepItems(stp).forEach(x => {
+    const d = itemDone(x);
+    if (x.ex) { e++; if (d) ed++; } else { q++; if (d) qd++; }
+  }));
+  const tot = L.steps.length, rev = revOf(L);
+  return { tot, rev, q, qd, e, ed, pct: Math.round(100 * rev / tot), fin: rev >= tot };
 }
 
 /* ---------- blocks ---------- */
@@ -101,8 +127,12 @@ function block(b) {
   if (typeof b === 'string') return `<p>${ar(b)}</p>`;
   if (b.a != null) return `<p>${ar(b.a)}</p>`;
   if (b.e != null) return `<div class="en" dir="ltr" lang="en">${en(b.e)}</div>`;
+  if (b.hl != null) return `<p class="hl">${ar(b.hl)}</p>`;
+  if (b.note != null) return `<p class="note">${ar(b.note)}</p>`;
   if (b.t) return mtable(b.t);
   if (b.ul) return `<ul class="ul">${b.ul.map(x => `<li>${ar(x)}</li>`).join('')}</ul>`;
+  if (b.ol) return `<ol class="ol">${b.ol.map(x => `<li>${ar(x)}</li>`).join('')}</ol>`;
+  if (b.say) return sayTable(b.say);
   if (b.pic) return figure(b.pic);
   return '';
 }
@@ -110,6 +140,10 @@ function mtable(t) {
   const head = `<tr>${t.head.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr>`;
   const body = t.rows.map(r => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('');
   return `<div class="tw" dir="ltr"><table class="mt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+function sayTable(rows) {
+  const body = rows.map(([s, r, a]) => `<tr><td class="sym">${m(s)}<span class="rd" dir="ltr" lang="en">${esc(r)}</span></td><td>${ar(a)}</td></tr>`).join('');
+  return `<div class="tw"><table class="say"><thead><tr><th scope="col">الرمز وكيف ينقرا</th><th scope="col">معناه</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 /* ---------- pictures ---------- */
@@ -224,6 +258,7 @@ function clockSvg() {
 }
 function figure(p) {
   if (p.k === 'zn') return `<figure class="fig" data-zn>${znInner()}</figure>`;
+  if (p.k === 'hero') return `<figure class="fig" data-hero>${heroInner()}</figure>`;
   let inner = '';
   if (p.k === 'rel') inner = relSvg(p.set, p.R.map(([x, y]) => x + ',' + y), p);
   else if (p.k === 'bip') inner = bipSvg(p);
@@ -416,7 +451,7 @@ W.num = {
   html(p, s, c) {
     return p.f.map((f, i) => {
       const cls = c.marks ? (c.marks[i] ? ' good' : ' bad') : '';
-      return `<div class="nrow" dir="ltr"><label class="nl" for="n-${c.k}-${i}">${esc(f.l)}</label><input id="n-${c.k}-${i}" class="ni${cls}" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" data-act="num" data-k="${c.k}" data-i="${i}" data-fk="num-${c.k}-${i}" value="${esc(s.v[i] == null ? '' : s.v[i])}"${cls === ' bad' ? ' aria-invalid="true"' : ''}${dis(c)}>${f.r ? `<span class="nl">${esc(f.r)}</span>` : ''}</div>`;
+      return `<div class="nrow" dir="ltr"><label class="nl" for="n-${c.k}-${i}">${esc(f.l)}</label><input id="n-${c.k}-${i}" class="ni${cls}" type="text" inputmode="${p.neg ? 'text' : 'numeric'}" autocomplete="off" spellcheck="false" data-act="num" data-k="${c.k}" data-i="${i}" data-fk="num-${c.k}-${i}" value="${esc(s.v[i] == null ? '' : s.v[i])}"${cls === ' bad' ? ' aria-invalid="true"' : ''}${dis(c)}>${f.r ? `<span class="nl">${esc(f.r)}</span>` : ''}</div>`;
     }).join('');
   },
   check(p, s) {
@@ -542,10 +577,263 @@ W.self = {
   }
 };
 
-/* ---------- parts and cards ---------- */
-function partHTML(x, p, i, mode) {
-  const k = x.id + '.' + i, s = st(k);
-  const exam = mode === 'x', sub = exam && S.test.sub;
+
+/* ---------- random questions (unlimited practice) ---------- */
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const ri = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const pk = (r, arr) => arr[Math.floor(r() * arr.length)];
+const par = x => (x < 0 ? '(' + fmtN(x) + ')' : String(x));
+const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+const QA = a => ({ a }), QE = e => ({ e });
+const pairsOn = (set, f) => { const o = []; set.forEach(x => set.forEach(y => { if (f(x, y)) o.push([x, y]); })); return o; };
+const keysOf = arr => arr.map(([a, b]) => a + ',' + b);
+const relTxt = (set, arr) => setTxt(set.map(String), keysOf(arr)).replace(/-/g, '−');
+const setStr = arr => '{' + arr.map(fmtN).join(', ') + '}';
+const lin = terms => terms.filter(([c]) => c).map(([c, v], i) => {
+  const ac = Math.abs(c), body = (ac === 1 && v ? '' : ac) + v;
+  return i ? (c < 0 ? ' − ' : ' + ') + body : (c < 0 ? '−' : '') + body;
+}).join('') || '0';
+function whyRel(pr, pf) {
+  const f = x => fmtN(+x), P = (a, b) => '(' + f(a) + ', ' + f(b) + ')';
+  return [
+    pr.refl === null ? pf[0] : '`' + P(pr.refl, pr.refl) + ' ∉ R`.',
+    pr.sym === null ? pf[1] : '`' + P(pr.sym[0], pr.sym[1]) + ' ∈ R` لكن `' + P(pr.sym[1], pr.sym[0]) + ' ∉ R`.',
+    pr.tr === null ? pf[2] : '`' + P(pr.tr[0], pr.tr[1]) + '` و `' + P(pr.tr[1], pr.tr[2]) + '` في `R`، لكن `' + P(pr.tr[0], pr.tr[2]) + ' ∉ R`.'
+  ];
+}
+const G = {};
+
+/* lesson 0 */
+G.parity = { make(r) {
+  const n = pk(r, [ri(r, -25, -2), ri(r, 2, 31), ri(r, -9, 12)]);
+  const k = Math.floor(n / 2), rem = n - 2 * k;
+  return {
+    q: [QA('اكتب العدد `' + fmtN(n) + '` على الصورة `2k + r`، حيث `k` عدد صحيح، و `r` يا `0` يا `1`.')],
+    p: { w: 'num', neg: true, f: [{ l: 'k =', ans: k }, { l: 'r =', ans: rem }] },
+    sol: [QE(fmtN(n) + ' = 2 · ' + par(k) + ' + ' + rem), QA(rem ? 'الباقي `1`، فالعدد **فردي**.' : 'الباقي `0`، فالعدد **زوجي**.'), QA('مع السالب: انزل لأقرب عدد زوجي **أصغر** منه. مثلاً `−7 = −8 + 1 = 2 · (−4) + 1`.')]
+  };
+} };
+G.divides = { make(r) {
+  const a = ri(r, 2, 9), q = ri(r, -6, 9), yes = r() < 0.5, rem = yes ? 0 : ri(r, 1, a - 1), b = a * q + rem;
+  const why = rem
+    ? '`' + fmtN(b) + ' = ' + a + ' · ' + par(q) + ' + ' + rem + '`: يبقى باقي `' + rem + '`، فـ `' + a + ' ∤ ' + fmtN(b) + '`.'
+    : '`' + fmtN(b) + ' = ' + a + ' · ' + par(q) + '`، و `' + par(q) + '` عدد صحيح، فـ `' + a + ' | ' + fmtN(b) + '`.';
+  return { q: [QA('هل `' + a + ' | ' + fmtN(b) + '`؟')], p: { w: 'choice', opts: [{ a: 'نعم، يقسمه' }, { a: 'لا، ما يقسمه' }], ok: yes ? 0 : 1, why: [why, why] }, sol: [QA(why)] };
+} };
+G.factor = { make(r) {
+  const n = pk(r, [2, 3, 4, 5, 6]), a = ri(r, 1, 6) * pk(r, [1, -1]), b = ri(r, 1, 6) * pk(r, [1, -1]);
+  const left = lin([[n * a, 'x'], [n * b, 'y']]);
+  return {
+    q: [QA('طلّع العامل المشترك `' + n + '`، واكتب وش يبقى داخل القوس.'), QE(left + ' = ' + n + '( ? x + ? y )')],
+    p: { w: 'num', neg: true, f: [{ l: 'x:', ans: a }, { l: 'y:', ans: b }] },
+    sol: [QE(left + ' = ' + n + '(' + lin([[a, 'x'], [b, 'y']]) + ')'), QA('اقسم كل حد على `' + n + '`، والإشارة تبقى مع الحد.')]
+  };
+} };
+
+/* lesson 1 */
+const RULE1 = [
+  ['x < y', (x, y) => x < y], ['x ≤ y', (x, y) => x <= y], ['x > y', (x, y) => x > y], ['x + y = 5', (x, y) => x + y === 5],
+  ['x | y', (x, y) => y % x === 0], ['x + y is even', (x, y) => (x + y) % 2 === 0], ['|x − y| = 1', (x, y) => Math.abs(x - y) === 1],
+  ['y = x + 1', (x, y) => y === x + 1], ['x − y is odd', (x, y) => Math.abs(x - y) % 2 === 1], ['x · y is even', (x, y) => (x * y) % 2 === 0],
+  ['x = y', (x, y) => x === y], ['x + y ≤ 4', (x, y) => x + y <= 4], ['y = 2x', (x, y) => y === 2 * x]
+];
+G.pairs = { make(r) {
+  const set = pk(r, [[1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4]]);
+  let rule, ex;
+  do { rule = pk(r, RULE1); ex = pairsOn(set, rule[1]); } while (!ex.length);
+  return {
+    q: [QE('Let A = ' + setStr(set) + '. List the relation R = {(x, y) ∈ A × A : ' + rule[0] + '}.'), QA('امشِ صف صف: ثبّت `x`، وجرّب كل `y`. اضغط كل زوج يحقق الشرط.')],
+    p: { w: 'builder', set, exact: ex },
+    sol: [QE('R = ' + relTxt(set, ex))]
+  };
+} };
+G.inv = { make(r) {
+  const set = [1, 2, 3], all = pairsOn(set, () => true), R = [];
+  const n = ri(r, 2, 4);
+  while (R.length < n) { const p = pk(r, all); if (!R.includes(p)) R.push(p); }
+  const inv = R.map(([a, b]) => [b, a]);
+  return {
+    q: [QE('Let A = {1, 2, 3} and R = ' + relTxt(set, R) + '. Find the inverse relation R⁻¹.'), QA('اقلب كل زوج: `(a, b)` يصير `(b, a)`. اضغط الأزواج المقلوبة.')],
+    p: { w: 'builder', set, exact: inv },
+    sol: [QE('R⁻¹ = ' + relTxt(set, inv))]
+  };
+} };
+
+/* lesson 2 */
+const PF3 = ['كل عنصر له حلقة.', 'كل سهم له سهم راجع.', 'كل طريق من خطوتين له طريق مختصر.'];
+G.props = { make(r) {
+  const set = [1, 2, 3], all = pairsOn(set, () => true);
+  let R;
+  do { R = all.filter(() => r() < 0.4); } while (R.length < 2);
+  if (r() < 0.4) set.forEach(x => { if (!R.some(([a, b]) => a === x && b === x)) R.push([x, x]); });
+  if (r() < 0.3) R.slice().forEach(([a, b]) => { if (!R.some(([c, d]) => c === b && d === a)) R.push([b, a]); });
+  const pr = relProps(set.map(String), keysOf(R));
+  return {
+    q: [QA('حدد الخواص الثلاث لهذي العلاقة. ارسمها بالأسهم في ورقة لو احتجت.'), QE('A = {1, 2, 3},  R = ' + relTxt(set, R))],
+    p: { w: 'props', ans: holds(pr).map(v => (v ? 1 : 0)), why: whyRel(pr, PF3) },
+    sol: [{ pic: { k: 'rel', set, R } }]
+  };
+} };
+const SAMPLE = {
+  '111': 'I', '110': 'I ∪ {(1, 2), (2, 1), (2, 3), (3, 2)}', '101': 'I ∪ {(1, 2)}', '100': 'I ∪ {(1, 2), (2, 3)}',
+  '011': '{(1, 1)}', '010': '{(1, 2), (2, 1)}', '001': '{(1, 2)}', '000': '{(1, 2), (2, 3)}'
+};
+G.build = { make(r) {
+  const want = [ri(r, 0, 1), ri(r, 0, 1), ri(r, 0, 1)], set = pk(r, [[1, 2, 3], [1, 2, 3, 4]]);
+  return {
+    q: [QA('ابنِ علاقة على `A = ' + setStr(set) + '` بالخواص المطلوبة تحت.')],
+    p: { w: 'builder', set, targets: [{ l: 'R', want }] },
+    sol: [QA('مثال واحد من حلول كثيرة، و `I` هي كل الحلقات:'), QE('R = ' + SAMPLE[want.join('')])]
+  };
+} };
+/* rules on the integers: answers come from a brute-force check on −6..6 */
+const ZSET = [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6], NSET = range(1, 12);
+const RULEZ = [
+  ['x + y is even', (x, y) => mod(x + y, 2) === 0, ['`x + x = 2x` زوجي.', 'لو `x + y` زوجي، فـ `y + x` نفس العدد.', 'اجمع: `(x + y) + (y + z) = 2k + 2ℓ`، فـ `x + z = 2(k + ℓ − y)`.']],
+  ['x − y is even', (x, y) => mod(x - y, 2) === 0, ['`x − x = 0 = 2 · 0`.', '`y − x = −(x − y) = 2(−k)`.', '`x − z = (x − y) + (y − z) = 2(k + ℓ)`.']],
+  ['x − y is odd', (x, y) => mod(x - y, 2) === 1, ['', '`y − x = −(x − y)`، وسالب الفردي فردي.', '']],
+  ['x ≤ y', (x, y) => x <= y, ['`x ≤ x` دايماً.', '', 'لو `x ≤ y` و `y ≤ z` فـ `x ≤ z`.']],
+  ['x < y', (x, y) => x < y, ['', '', 'لو `x < y` و `y < z` فـ `x < z`.']],
+  ['x² = y²', (x, y) => x * x === y * y, ['`x² = x²`.', 'المساواة تنقلب: `y² = x²`.', '`x² = y² = z²`.']],
+  ['|x − y| ≤ 2', (x, y) => Math.abs(x - y) <= 2, ['`|x − x| = 0 ≤ 2`.', '`|y − x| = |x − y|`.', '']],
+  ['x + 3y is a multiple of 4', (x, y) => mod(x + 3 * y, 4) === 0, ['`x + 3x = 4x`.', '`y + 3x = 4x + 4y − (x + 3y)`، والثلاثة مضاعفات لـ `4`.', 'اجمع: `x + 4y + 3z`، اطرح `4y`، يبقى `x + 3z` مضاعف لـ `4`.']],
+  ['x + y is a multiple of 3', (x, y) => mod(x + y, 3) === 0, ['', '`y + x = x + y`.', '']],
+  ['2x + y is a multiple of 3', (x, y) => mod(2 * x + y, 3) === 0, ['`2x + x = 3x`.', '`2y + x = 3x + 3y − (2x + y)`.', 'اجمع: `2x + 3y + z`، اطرح `3y`، يبقى `2x + z` مضاعف لـ `3`.']],
+  ['x · y > 0', (x, y) => x * y > 0, ['', '`yx = xy`.', '`x` و `y` نفس الإشارة، و `y` و `z` نفس الإشارة، فـ `x` و `z` نفس الإشارة.']],
+  ['x · y ≥ 0', (x, y) => x * y >= 0, ['`x · x = x² ≥ 0`.', '`yx = xy`.', '']],
+  ['x ≠ y', (x, y) => x !== y, ['', 'لو `x ≠ y` فـ `y ≠ x`.', '']],
+  ['|x| = |y|', (x, y) => Math.abs(x) === Math.abs(y), ['`|x| = |x|`.', '`|y| = |x|`.', '`|x| = |y| = |z|`.']],
+  ['x + y > 0', (x, y) => x + y > 0, ['', '`y + x = x + y`.', '']],
+  ['y = x + 1', (x, y) => y === x + 1, ['', '', '']],
+  ['x | y', (x, y) => y % x === 0, ['`x = x · 1`.', '', 'لو `y = xa` و `z = yb` فـ `z = x(ab)`.'], 'ℕ']
+];
+G.rule = { make(r) {
+  const [cond, f, pf, dom] = pk(r, RULEZ), set = dom === 'ℕ' ? NSET : ZSET;
+  const pr = relProps(set.map(String), keysOf(pairsOn(set, f)));
+  return {
+    q: [QE('A relation R is defined on ' + (dom || 'ℤ') + ' by x R y if ' + cond + '. Is R reflexive? Symmetric? Transitive?')],
+    p: { w: 'props', ans: holds(pr).map(v => (v ? 1 : 0)), why: whyRel(pr, pf) },
+    sol: [QA('اللي تتحقق تحتاج برهان عام، واللي ما تتحقق يكفيها مثال مضاد واحد بأرقام.')]
+  };
+} };
+
+/* lesson 3 */
+function randGroups(r, els, k) {
+  let lab;
+  do { lab = els.map(() => ri(r, 1, k)); } while (new Set(lab).size < k);
+  return range(1, k).map(g => els.filter((_, i) => lab[i] === g));
+}
+G.classes = { make(r) {
+  const els = [1, 2, 3, 4, 5, 6], k = ri(r, 2, 4), gs = randGroups(r, els, k);
+  const R = [];
+  els.forEach(x => els.forEach(y => { if (gs.some(g => g.includes(x) && g.includes(y))) R.push([x, y]); }));
+  return {
+    q: [QA('هذي علاقة تكافؤ على `A = {1, 2, 3, 4, 5, 6}`. لكل عنصر، شوف مين مرتبط فيه، وحطهم في نفس الصنف.'), QE('R = ' + relTxt(els, R))],
+    p: { w: 'groups', k: 4, els: els.map(String), ans: gs.map(g => g.map(String)) },
+    sol: [QE(gs.map(g => '[' + g[0] + '] = ' + setStr(g)).join('\n'))]
+  };
+} };
+
+/* lesson 4 */
+const PARTOPTS = [{ a: 'نعم، تجزئة' }, { a: 'لا، فيه عنصر ناقص' }, { a: 'لا، فيه عنصر في مجموعتين' }, { a: 'لا، فيه مجموعة فاضية' }];
+G.part = { make(r) {
+  const els = [1, 2, 3, 4, 5, 6], kind = ri(r, 0, 3), gs = randGroups(r, els, ri(r, 2, 4)).map(g => g.slice());
+  let why = 'كل مجموعة غير فاضية، وما فيه عنصر في مجموعتين، وكل عنصر من `1` إلى `6` موجود.';
+  if (kind === 1) {
+    const g = gs.find(x => x.length > 1) || gs[0];
+    const out = g.splice(ri(r, 0, g.length - 1), 1)[0];
+    if (!g.length) gs.splice(gs.indexOf(g), 1);
+    why = 'العنصر `' + out + '` ما هو في أي مجموعة.';
+  } else if (kind === 2) {
+    const a = gs[0], b = gs[1], x = pk(r, b);
+    a.push(x); a.sort((p, q) => p - q);
+    why = 'العنصر `' + x + '` في مجموعتين: `' + setStr(a) + '` و `' + setStr(b) + '`.';
+  } else if (kind === 3) {
+    gs.splice(ri(r, 0, gs.length), 0, []);
+    why = 'فيها `∅`، والتجزئة ما تقبل مجموعة فاضية.';
+  }
+  return {
+    q: [QE('Let A = {1, 2, 3, 4, 5, 6}. Is P = {' + gs.map(g => (g.length ? setStr(g) : '∅')).join(', ') + '} a partition of A?')],
+    p: { w: 'choice', opts: PARTOPTS, ok: kind, why: [why, why, why, why] },
+    sol: [QA(why)]
+  };
+} };
+G.count = { make(r) {
+  const k = ri(r, 2, 4), sizes = range(1, k).map(() => ri(r, 1, 5));
+  const n = sizes.reduce((a, b) => a + b, 0), ans = sizes.reduce((a, b) => a + b * b, 0);
+  return {
+    q: [QA('علاقة تكافؤ على مجموعة فيها `' + n + '` عناصر، وأحجام أصنافها ' + sizes.map(s => '`' + s + '`').join(' و ') + '. كم زوج في `R`؟')],
+    p: { w: 'num', f: [{ l: '|R| =', ans }] },
+    sol: [QE('|R| = ' + sizes.map(s => s + '²').join(' + ') + ' = ' + ans), QA('كل صنف فيه `m` عنصر يعطي `m²` زوج، لأن كل عنصرين داخل الصنف مرتبطين، حتى العنصر مع نفسه.')]
+  };
+} };
+
+/* lesson 5 */
+G.cong = { make(r) {
+  const n = ri(r, 2, 9), a = ri(r, -20, 30), yes = r() < 0.5;
+  let b = a - n * ri(r, -4, 4);
+  if (!yes) b += ri(r, 1, n - 1);
+  const d = a - b;
+  const why = 'الفرق `' + fmtN(a) + ' − ' + par(b) + ' = ' + fmtN(d) + '`' + (yes ? '، وهو مضاعف لـ `' + n + '`: `' + fmtN(d) + ' = ' + n + ' · ' + par(d / n) + '`.' : '، وهو مو مضاعف لـ `' + n + '`.');
+  return { q: [QA('صح أو غلط؟'), QE(fmtN(a) + ' ≡ ' + fmtN(b) + ' (mod ' + n + ')')], p: { w: 'choice', opts: [{ e: 'True' }, { e: 'False' }], ok: yes ? 0 : 1, why: [why, why] }, sol: [QA(why)] };
+} };
+G.res = { make(r) {
+  const n = ri(r, 2, 9), a = ri(r, -30, 40), rr = mod(a, n);
+  return {
+    q: [QA('في أي صنف من أصناف `mod ' + n + '` يقع العدد `' + fmtN(a) + '`؟ اكتب الباقي من `0` إلى `' + (n - 1) + '`.')],
+    p: { w: 'num', f: [{ l: fmtN(a) + ' ∈ [', r: ']', ans: rr }] },
+    sol: [QE(fmtN(a) + ' = ' + n + ' · ' + par((a - rr) / n) + ' + ' + rr), QA('مع السالب: انزل لأقرب مضاعف لـ `' + n + '` **أصغر** من العدد. الباقي دايماً من `0` إلى `' + (n - 1) + '`.')]
+  };
+} };
+
+/* lesson 6 */
+G.zn = { make(r) {
+  const n = pk(r, [5, 6, 7, 8, 9, 10, 11, 12]), a = ri(r, 1, n - 1), b = ri(r, 1, n - 1);
+  const units = range(1, n - 1).filter(x => gcd(x, n) === 1), u = pk(r, units);
+  const inv = units.find(y => (u * y) % n === 1);
+  const f = [
+    { l: '[' + a + '] + [' + b + '] = [', r: ']', ans: (a + b) % n, mod: n },
+    { l: '[' + a + '] · [' + b + '] = [', r: ']', ans: (a * b) % n, mod: n },
+    { l: '−[' + a + '] = [', r: ']', ans: mod(-a, n), mod: n },
+    { l: '[' + u + ']⁻¹ = [', r: ']', ans: inv, mod: n }
+  ];
+  return {
+    q: [QE('In ℤ' + subN(n) + ', compute:')],
+    p: { w: 'num', f },
+    sol: [QE('[' + a + '] + [' + b + '] = [' + (a + b) + '] = [' + (a + b) % n + ']\n[' + a + '] · [' + b + '] = [' + a * b + '] = [' + (a * b) % n + ']\n−[' + a + '] = [' + n + ' − ' + a + '] = [' + mod(-a, n) + ']\n[' + u + ']⁻¹ = [' + inv + '], since [' + u + '] · [' + inv + '] = [' + u * inv + '] = [1]')]
+  };
+} };
+function gst(name) {
+  let g = S.gen[name];
+  if (!isObj(g) || !(g.seed > 0)) g = S.gen[name] = { seed: 1 + Math.floor(Math.random() * 999983), right: 0, solved: 0 };
+  return g;
+}
+function genPart(name) {
+  const g = gst(name), uid = 'g.' + name + '.' + g.seed, k = uid + '.0';
+  if (!PARTS[k]) {
+    const it = G[name].make(rng(g.seed));
+    PARTS[k] = { x: { uid, gen: name, q: it.q, sol: it.sol, parts: [it.p] }, p: it.p, i: 0, mode: 'g', k };
+  }
+  return PARTS[k];
+}
+D.gen = (name, seed) => G[name].make(rng(seed));
+D.genSeed = name => gst(name).seed;
+D.genNames = () => Object.keys(G);
+
+
+/* ---------- parts, items, steps ---------- */
+function partHTML(k) {
+  const P = PARTS[k], p = P.p, s = st(k);
+  const exam = P.mode === 'x', sub = exam && S.test.sub;
   const c = { k, exam, sub, lock: sub && p.w !== 'self' };
   let fb = null;
   if (!exam && s.fb) fb = s.fb;
@@ -566,86 +854,121 @@ function partHTML(x, p, i, mode) {
   return h;
 }
 const OKMARK = '<span class="okmark">تم</span>';
-function exHTML(x) {
-  const done = itemDone(x);
-  return `<article class="card ex${done ? ' done' : ''}" data-ex="${x.id}">
-<header class="ch"><h3>${x.star ? '<span class="star" aria-label="مهم">★</span> ' : ''}${ar(x.t)}</h3>${x.src ? `<span class="src">${ar(x.src)}</span>` : ''}${done ? OKMARK : ''}</header>
-${blocks(x.q)}${x.parts.map((p, i) => partHTML(x, p, i, 'p')).join('')}
-${x.hint ? `<details class="hint"><summary>تلميح</summary>${blocks(x.hint)}</details>` : ''}
-${x.sol ? `<details class="sol"><summary>الحل</summary>${blocks(x.sol)}</details>` : ''}
-</article>`;
+const markTxt = n => (n === 1 ? 'درجة واحدة' : n === 2 ? 'درجتين' : '`' + n + '` درجات');
+function itemBody(x) {
+  return `${blocks(x.q)}${x.parts.map((p, i) => partHTML(x.uid + '.' + i)).join('')}${x.hint ? `<details class="hint"><summary>تلميح</summary>${blocks(x.hint)}</details>` : ''}${x.sol ? `<details class="sol"><summary>${x.ex ? 'الحل النموذجي' : 'الحل'}</summary>${blocks(x.sol)}</details>` : ''}`;
 }
+function itemHTML(x) {
+  const done = itemDone(x);
+  const head = `${x.t ? `<h3>${ar(x.t)}</h3>` : ''}${x.src ? `<span class="src">${ar(x.src)}</span>` : ''}${x.mk ? `<span class="mk">${ar(markTxt(x.mk))}</span>` : ''}${done ? OKMARK : ''}`;
+  return `<article class="card ex${x.ex ? ' exq' : ''}${done ? ' done' : ''}" data-ex="${x.uid}"><header class="ch">${head}</header>${itemBody(x)}</article>`;
+}
+function methodHTML(x) {
+  let h = `<ol class="do">${x.do.map(d => `<li>${ar(d)}</li>`).join('')}</ol>`;
+  if (x.write) h += `<div class="wrt"><p class="lbl">${ar(x.wl || 'اكتب في الورقة كذا:')}</p><div class="en paper" dir="ltr" lang="en">${en(x.write)}</div></div>`;
+  if (x.traps) h += `<div class="traps"><p class="lbl">انتبه</p><ul>${x.traps.map(d => `<li>${ar(d)}</li>`).join('')}</ul></div>`;
+  return h;
+}
+const thHTML = th => (Array.isArray(th) ? blocks(th) : `<p>${ar(th)}</p>`);
 function workedHTML(w) {
-  const shown = Math.min(S.wk[w.id] || 0, w.steps.length), tot = w.steps.length;
-  const steps = w.steps.map((stp, i) => `<li${i >= shown ? ' hidden' : ''}><span class="sn">${m(i + 1)}</span><div>${blocks(stp)}</div></li>`).join('');
+  const id = w.uid, tot = w.steps.length, shown = Math.min(S.wk[id] || 0, tot);
+  const li = w.steps.map((s, i) => `<li${i >= shown ? ' hidden' : ''}><span class="sn">${m(i + 1)}</span><div class="sb">${s.th ? `<div class="th"><p class="lbl">فكّر</p>${thHTML(s.th)}</div>` : ''}${s.wr ? `<div class="wr"><p class="lbl">اكتب</p><div class="en paper" dir="ltr" lang="en">${en(s.wr)}</div></div>` : ''}</div></li>`).join('');
   let btns = '';
   if (shown < tot) {
-    btns += `<button type="button" class="btn pri" data-act="step" data-id="${w.id}" data-fk="step-${w.id}">الخطوة ${m(shown + 1)} من ${m(tot)}</button>`;
-    btns += `<button type="button" class="btn" data-act="all" data-id="${w.id}" data-fk="all-${w.id}">اعرض الحل كامل</button>`;
-  }
-  if (shown > 0) btns += `<button type="button" class="btn ghost" data-act="hide" data-id="${w.id}" data-fk="hide-${w.id}">إخفاء الحل</button>`;
-  return `<article class="card wk" data-wk="${w.id}" tabindex="-1">
-<header class="ch"><h3>${ar(w.t)}</h3>${w.src ? `<span class="src">${ar(w.src)}</span>` : ''}</header>
-${blocks(w.q)}<ol class="steps">${steps}</ol>
-${shown === 0 ? `<p class="tip">${ar('فكّر في أول خطوة قبل ما تضغط.')}</p>` : ''}<div class="row">${btns}</div>
-</article>`;
+    btns += `<button type="button" class="btn pri" data-act="step" data-id="${id}" data-fk="step-${id}">${shown ? 'الخطوة الجاية' : 'ابدأ الحل'}: ${m(shown + 1)} من ${m(tot)}</button>`;
+    btns += `<button type="button" class="btn" data-act="all" data-id="${id}" data-fk="all-${id}">اعرض الحل كامل</button>`;
+  } else btns += `<button type="button" class="btn ghost" data-act="hide" data-id="${id}" data-fk="hide-${id}">خبّ الحل وجرّب لحالك</button>`;
+  return `<div class="wk" data-wk="${id}">${blocks(w.q)}<ol class="wsteps">${li}</ol>${shown === 0 ? `<p class="tip">${ar('فكّر في أول خطوة قبل ما تضغط.')}</p>` : ''}<div class="row">${btns}</div></div>`;
+}
+function genHTML(name) {
+  const g = gst(name), P = genPart(name);
+  return `<div class="gen" data-gen="${name}"><p class="gmeta">${ar('حليت صح: `' + g.right + '`')}</p>${blocks(P.x.q)}${partHTML(P.k)}${P.x.sol ? `<details class="sol"><summary>الحل</summary>${blocks(P.x.sol)}</details>` : ''}<div class="row"><button type="button" class="btn" data-act="gnew" data-g="${name}" data-fk="gnew-${name}">سؤال جديد</button></div></div>`;
+}
+function stepHTML(stp, i) {
+  const k = stp.k, check = k === 'check', done = check && itemDone(stp);
+  let h = `<section class="st st-${k}${done ? ' done' : ''}" data-step="${i}"${check ? ` data-ex="${stp.uid}"` : ''} tabindex="-1"><p class="kind">${KIND[k]}${done ? OKMARK : ''}</p>`;
+  if (stp.h) h += `<h2>${ar(stp.h)}</h2>`;
+  if (k === 'idea' || k === 'sum') h += blocks(stp.b);
+  else if (check) h += itemBody(stp);
+  else if (k === 'method') h += methodHTML(stp);
+  else if (k === 'worked') h += workedHTML(stp);
+  else if (k === 'try' || k === 'exam') h += blocks(stp.b) + stp.items.map(itemHTML).join('');
+  else if (k === 'gen') h += blocks(stp.b) + genHTML(stp.g);
+  return h + '</section>';
 }
 
 /* ---------- views ---------- */
 function progHTML(L) {
   const s = lessonStats(L);
-  const tail = s.tot && s.got === s.tot ? '. ممتاز، خلصت تمارين الدرس.' : '.';
-  return `<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('حليت `' + s.got + '` من `' + s.tot + '` أجزاء' + (S.fast ? ' في المسار السريع' : '') + tail)}</p>`;
-}
-function fastToggle() {
-  return `<div class="fastrow"><button type="button" class="tog" data-act="fast" data-fk="fast" aria-pressed="${S.fast}"><span class="star">★</span> المسار السريع</button><span class="sub">${ar(S.fast ? 'شغال: تشوف التمارين المهمة بس.' : 'يعرض التمارين المهمة بس، لو وقتك ضيق.')}</span></div>`;
+  let t = 'قريت `' + s.rev + '` من `' + s.tot + '` خطوة';
+  if (s.q) t += '، وحليت `' + s.qd + '` من `' + s.q + '` تمرين';
+  if (s.e) t += '، و `' + s.ed + '` من `' + s.e + '` سؤال اختبار';
+  return `<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar(t + '.')}</p>`;
 }
 function countdown() {
-  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const d = Math.round((new Date(2026, 11, 20) - t0) / 86400000);
-  if (d < 0) return '';
-  let t;
-  if (d === 0) t = 'النهائي اليوم، الله يوفقك.';
-  else if (d === 1) t = 'باقي يوم واحد على النهائي: الأحد `20` ديسمبر.';
-  else if (d === 2) t = 'باقي يومين على النهائي: الأحد `20` ديسمبر.';
-  else if (d <= 10) t = 'باقي `' + d + '` أيام على النهائي: الأحد `20` ديسمبر.';
-  else t = 'باقي `' + d + '` يوم على النهائي: الأحد `20` ديسمبر.';
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((new Date(2026, 11, 20) - d0) / 86400000);
+  if (days < 0) return '';
+  const t = days === 0 ? 'النهائي اليوم. بالتوفيق!' : days === 1 ? 'باقي يوم واحد على النهائي: الأحد `20` ديسمبر.' : days === 2 ? 'باقي يومين على النهائي: الأحد `20` ديسمبر.' : 'باقي `' + days + '` أيام على النهائي: الأحد `20` ديسمبر.';
   return `<p class="count">${ar(t)}</p>`;
 }
-function viewStart() {
-  const nextV = /^lesson-[1-6]$/.test(S.last) ? S.last : 'lesson-1';
-  const Ln = D.LESSONS[+nextV.slice(7) - 1];
-  const started = Object.keys(S.done).length > 0 || !!S.last;
-  let h = `<section class="hero"><h1>علاقات التكافؤ من الصفر</h1>
-<p class="lead">${ar('شرح الفصل `9` في ست دروس قصيرة: فكرة بسيطة، وأمثلة محلولة تنكشف خطوة خطوة، وتمارين تحلها وتتصحح لك فوراً. وبالأخير اختبار تجريبي بأسلوب النهائي.')}</p>
-<div class="row"><a class="btn pri" href="#${nextV}">${started ? 'كمّل: ' + ar(Ln.t) : 'ابدأ الدرس الأول'}</a><a class="btn" href="#test">الاختبار التجريبي</a><a class="btn" href="#sheet">ملخص ليلة الاختبار</a></div>
-${countdown()}</section>`;
-  h += `<figure class="fig" data-hero>${heroInner()}</figure>`;
-  h += `<section><h2>الدروس</h2>${fastToggle()}<ol class="path">${D.LESSONS.map(L => {
-    const s = lessonStats(L);
-    return `<li><a href="#lesson-${L.n}"><div class="ptop"><span class="pnum">${m(L.n)}</span><span class="ptitle">${ar(L.t)}</span>${s.tot && s.got === s.tot ? OKMARK : ''}</div><p class="pmeta">${ar(L.ask)}</p><div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('القسم `' + L.sec + '`، تقريباً `' + L.mins + '` دقيقة. حليت `' + s.got + '` من `' + s.tot + '`.')}</p></a></li>`;
-  }).join('')}</ol></section>`;
-  h += `<section class="two"><div class="card"><h2>${ar('وش يجيك في النهائي')}</h2>${blocks(D.HOME.exam)}</div><div class="card"><h2>كيف تذاكر هنا</h2>${blocks(D.HOME.how)}</div></section>`;
-  h += `<div class="row"><button type="button" class="btn ghost" data-act="reset" data-fk="reset">امسح تقدمي</button></div>`;
+function clock(t) {
+  const d = new Date(t), mi = d.getMinutes();
+  let h = d.getHours();
+  const pm = h >= 12;
+  h = h % 12 || 12;
+  return `${m(h + ':' + String(mi).padStart(2, '0'))} ${pm ? 'م' : 'ص'}`;
+}
+function planTimes() {
+  let t = S.plan.t0 || Date.now();
+  return D.PLAN.map(b => {
+    const mins = b.L != null ? D.META[b.L].mins : b.mins, o = { b, mins, start: t };
+    t += mins * 60000;
+    return o;
+  });
+}
+function planRow(o) {
+  const b = o.b, time = `<p class="tt">${clock(o.start)}</p>`;
+  if (b.brk) return `<li class="tli brk">${time}<div class="tb"><h3>${ar('استراحة `' + b.mins + '` دقايق')}</h3><p>${ar(b.a)}</p></div></li>`;
+  if (b.rev) return `<li class="tli">${time}<div class="tb"><p class="tn">${ar('`' + b.mins + '` دقيقة')}</p><h3>${ar(b.t)}</h3><p>${ar(b.a)}</p><a class="btn" href="#sheet">افتح الملخص</a></div></li>`;
+  const M = D.META[b.L], L = LES(b.L), tn = `<p class="tn">${ar('الدرس `' + M.n + '` · `' + M.mins + '` دقيقة')}`;
+  if (!L) return `<li class="tli soon">${time}<div class="tb">${tn}</p><h3>${ar(M.t)}</h3><p>${ar(M.sub)}</p><p class="soonl">قيد التجهيز، ينزل هنا بعد شوي.</p></div></li>`;
+  const s = lessonStats(L);
+  return `<li class="tli${s.fin ? ' done' : ''}">${time}<div class="tb">${tn}${s.fin ? OKMARK : ''}</p><h3><a href="#lesson-${M.n}">${ar(M.t)}</a></h3><p>${ar(M.sub)}</p>${b.star ? `<p class="flag">${ar(b.star)}</p>` : ''}<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('قريت `' + s.rev + '` من `' + s.tot + '` خطوة.')}</p></div></li>`;
+}
+function viewPlan() {
+  const T = planTimes(), t0 = S.plan.t0, last = T[T.length - 1], end = last.start + last.mins * 60000;
+  const nx = LOADED().find(L => !lessonStats(L).fin);
+  let h = `<section class="hero"><div class="in"><p class="eyebrow">${ar('رياضيات `131` · الفصل `9`: علاقات التكافؤ')}</p><h1>${ar('تخلص الفصل `9` الليلة')}</h1>`;
+  h += `<p class="lead">${ar('سبع دروس تبدأ من الصفر. كل درس يمشي معك خطوة خطوة: فكرة، بعدها سؤال صغير، بعدها طريقة الحل ومثال محلول، وتمارين تتصحح فوراً، وآخر شي أسئلة الاختبارات السابقة على نفس الدرس.')}</p>`;
+  if (t0) h += `<p class="started">${ar('بديت الساعة')} ${clock(t0)}${ar('، والخطة تخلص تقريباً')} ${clock(end)}.</p>`;
+  h += '<div class="row">';
+  if (!t0) h += `<button type="button" class="btn big on" data-act="plan" data-fk="plan">ابدأ الخطة الحين</button>`;
+  if (nx) h += `<a class="btn big ${t0 ? 'on' : 'line'}" href="#lesson-${nx.n}">${ar((revOf(nx) > 1 ? 'كمّل' : 'افتح') + ' الدرس `' + nx.n + '`')}</a>`;
+  h += `</div>${countdown()}</div></section>`;
+  h += `<section class="wrap"><h2>${t0 ? 'خطتك الليلة' : 'الخطة لو بديت الحين'}</h2><ol class="tl">${T.map(planRow).join('')}</ol>`;
+  if (t0) h += `<p class="sub">${ar('تأخرت أو تقدمت؟')} <button type="button" class="link" data-act="plan" data-fk="plan">احسب الأوقات من الحين</button></p>`;
+  h += `</section><section class="wrap more2"><div class="card"><h3>اختبار تجريبي</h3><p>${ar('`8` أسئلة، `16` درجة، `40` دقيقة، بأسلوب نهائي `1447`. خلّه لبكرة الصبح بعد ما تخلص الدروس.')}</p><a class="btn" href="#test">افتح الاختبار</a></div>`;
+  h += `<div class="card"><h3>ملخص ليلة الاختبار</h3><p>${ar('الفصل كله في صفحة: التعاريف، قوالب البرهان، والفخاخ.')}</p><a class="btn" href="#sheet">افتح الملخص</a></div></section>`;
+  h += `<section class="wrap"><p class="sub">${ar('تقدمك ينحفظ في هذا الجهاز بس.')} <button type="button" class="link" data-act="reset" data-fk="reset">امسح تقدمي</button></p></section>`;
   return h;
+}
+function moreHTML(L) {
+  const s = lessonStats(L);
+  if (!s.fin) return `<button type="button" class="btn pri big" data-act="more" data-l="${L.n}" data-fk="more">كمّل</button><p class="sub">${ar('الخطوة `' + s.rev + '` من `' + s.tot + '`')} · <button type="button" class="link" data-act="showall" data-l="${L.n}" data-fk="showall">اعرض الدرس كامل</button></p>`;
+  const nx = LES(L.n + 1);
+  return `<div class="fin"><h2>${ar('خلصت الدرس `' + L.n + '`')}</h2><p>${ar('ارجع لأي تمرين ما حليته، وبعدها كمّل.')}</p><div class="row">${nx ? `<a class="btn pri big" href="#lesson-${nx.n}">${ar('الدرس الجاي: ' + nx.t)}</a>` : `<a class="btn pri big" href="#plan">ارجع للخطة</a>`}</div></div>`;
 }
 function viewLesson(L) {
-  let h = `<header class="lhead"><p class="kick">${ar('الدرس `' + L.n + '` من `6`، القسم `' + L.sec + '`، تقريباً `' + L.mins + '` دقيقة')}</p><h1>${ar(L.t)}</h1><p class="lq">${ar(L.ask)}</p><div class="prog" data-prog="${L.n}">${progHTML(L)}</div></header>`;
-  if (L.remind) h += `<section class="card remind"><h2>تذكير قبل نبدأ</h2>${blocks(L.remind)}</section>`;
-  h += `<section><h2>الفكرة</h2>${blocks(L.idea)}${L.pic ? figure(L.pic) : ''}</section>`;
-  h += `<section><h2>التعريف</h2>${blocks(L.defs)}</section>`;
-  h += `<section><h2>الطريقة</h2><ol class="method">${L.method.map(s => `<li><span>${ar(s)}</span></li>`).join('')}</ol></section>`;
-  h += `<section><h2>أمثلة محلولة</h2>${L.worked.map(workedHTML).join('')}</section>`;
-  const vis = L.practice.filter(x => !S.fast || x.star), hid = L.practice.length - vis.length;
-  h += `<section><h2>حل بنفسك</h2>${fastToggle()}${vis.map(exHTML).join('')}${hid ? `<p class="sub">${ar(hid === 1 ? 'فيه تمرين واحد مخفي لأن المسار السريع شغال.' : 'فيه `' + hid + '` تمارين مخفية لأن المسار السريع شغال.')}</p>` : ''}</section>`;
-  h += `<aside class="trap"><h2>فخ الاختبار</h2><p>${ar(L.trap)}</p></aside>`;
-  if (L.extra) h += `<p class="extra">${ar(L.extra)}</p>`;
-  const prev = L.n > 1 ? `<a class="btn" href="#lesson-${L.n - 1}">الدرس السابق</a>` : '<a class="btn" href="#start">الرئيسية</a>';
-  const next = L.n < 6 ? `<a class="btn pri" href="#lesson-${L.n + 1}">${ar('الدرس التالي: ' + D.LESSONS[L.n].t)}</a>` : '<a class="btn pri" href="#test">الاختبار التجريبي</a>';
-  h += `<nav class="lnav" aria-label="التنقل بين الدروس">${prev}${next}</nav>`;
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><p class="lno">${ar('الدرس `' + L.n + '`' + (L.sec ? ' · القسم `' + L.sec + '`' : '') + ' · `' + L.mins + '` دقيقة')}</p><h1>${ar(L.t)}</h1>`;
+  h += `<div class="goal"><p class="lbl">بنهاية الدرس تقدر:</p><ul>${L.goal.map(g => `<li>${ar(g)}</li>`).join('')}</ul></div><div data-prog="${L.n}">${progHTML(L)}</div></div></header>`;
+  h += `<div class="wrap"><div class="steps" data-steps="${L.n}">${L.steps.slice(0, revOf(L)).map(stepHTML).join('')}</div><div class="more" data-more="${L.n}">${moreHTML(L)}</div></div>`;
   return h;
 }
-const markTxt = n => (n === 1 ? 'درجة واحدة' : n === 2 ? 'درجتين' : '`' + n + '` درجات');
+function viewSoon(n) {
+  const M = D.META[n];
+  return `<section class="wrap"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>${ar(M ? M.t : 'الدرس')}</h1><p>${ar('هذا الدرس قيد التجهيز، وبينزل هنا بعد شوي. ابدأ باللي قبله.')}</p><a class="btn pri" href="#plan">ارجع للخطة</a></section>`;
+}
 function scoreTest() {
   let tot = 0;
   const per = D.TEST.map(x => {
@@ -675,65 +998,53 @@ function timerHTML() {
 }
 function viewTest() {
   const sub = S.test.sub;
-  let h = `<header class="lhead"><h1>اختبار تجريبي</h1><p class="lq">${ar('`8` أسئلة، `16` درجة، `40` دقيقة. بأسلوب نهائي `1447`، وكل أسئلته جديدة.')}</p>`;
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>اختبار تجريبي</h1><p class="lead">${ar('`8` أسئلة، `16` درجة، `40` دقيقة. بأسلوب نهائي `1447`، وكل أسئلته جديدة.')}</p>`;
   if (!sub) h += `<p class="sub">${ar('ما فيه تصحيح فوري هنا. جاوب كل الأسئلة، وبعدين اضغط «سلّم الاختبار» تحت. أسئلة البرهان تكتبها على ورقة.')}</p>`;
-  h += timerHTML() + '</header>';
+  h += timerHTML() + '</div></header><div class="wrap">';
   if (sub) h += `<section class="card result" data-res>${resultHTML()}</section>`;
   h += D.TEST.map((x, qi) => {
     const mk = x.parts.reduce((a, p) => a + p.mk, 0);
-    return `<article class="card ex" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="src">${ar(markTxt(mk))}</span></header>${blocks(x.q)}${x.parts.map((p, i) => partHTML(x, p, i, 'x')).join('')}${sub && x.sol ? `<details class="sol"><summary>الحل النموذجي</summary>${blocks(x.sol)}</details>` : ''}</article>`;
+    return `<article class="card ex exq" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="mk">${ar(markTxt(mk))}</span></header>${blocks(x.q)}${x.parts.map((p, i) => partHTML(x.id + '.' + i)).join('')}${sub && x.sol ? `<details class="sol"><summary>الحل النموذجي</summary>${blocks(x.sol)}</details>` : ''}</article>`;
   }).join('');
-  h += `<div class="row">${sub ? '<button type="button" class="btn pri" data-act="retest" data-fk="retest">أعد الاختبار من جديد</button>' : '<button type="button" class="btn pri" data-act="sub" data-fk="sub">سلّم الاختبار</button>'}</div>`;
+  h += `<div class="row">${sub ? '<button type="button" class="btn pri big" data-act="retest" data-fk="retest">أعد الاختبار من جديد</button>' : '<button type="button" class="btn pri big" data-act="sub" data-fk="sub">سلّم الاختبار</button>'}</div></div>`;
   return h;
 }
 function viewSheet() {
-  return `<header class="lhead"><h1>ملخص ليلة الاختبار</h1><p class="lq">${ar('الفصل كله في صفحة وحدة. التعاريف بالإنجليزي مثل ما تجي في الاختبار.')}</p></header>${D.SHEET.map(s => `<section class="card"><h2>${ar(s.h)}</h2>${blocks(s.b)}</section>`).join('')}<div class="row"><a class="btn pri" href="#test">الاختبار التجريبي</a><a class="btn" href="#start">الرئيسية</a></div>`;
+  return `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>ملخص ليلة الاختبار</h1><p class="lead">${ar('الفصل كله في صفحة وحدة. التعاريف بالإنجليزي مثل ما تجي في الاختبار.')}</p></div></header><div class="wrap">${D.SHEET.map(s => `<section class="card"><h2>${ar(s.h)}</h2>${blocks(s.b)}</section>`).join('')}<div class="row"><a class="btn pri" href="#test">الاختبار التجريبي</a><a class="btn" href="#plan">خطة الليلة</a></div></div>`;
 }
 
 /* ---------- render ---------- */
 function bars(root) { (root || document).querySelectorAll('[data-pct]').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }
-function renderPills() {
-  const el = document.getElementById('pills');
-  if (!el) return;
-  el.innerHTML = D.LESSONS.map(L => {
-    const s = lessonStats(L), done = s.tot && s.got === s.tot;
-    return `<a class="pill" href="#lesson-${L.n}"${view === 'lesson-' + L.n ? ' aria-current="page"' : ''} aria-label="${esc('الدرس ' + L.n + ': ' + plain(L.t))}">${m(L.n)}<span class="pt">${ar(L.nav || L.t)}</span>${done ? '<span class="dn" aria-hidden="true">✓</span>' : ''}</a>`;
-  }).join('') + `<a class="pill" href="#test"${view === 'test' ? ' aria-current="page"' : ''}>اختبار</a><a class="pill" href="#sheet"${view === 'sheet' ? ' aria-current="page"' : ''}>ملخص</a>`;
-  const brand = document.querySelector('.brand');
-  if (brand) { if (view === 'start') brand.setAttribute('aria-current', 'page'); else brand.removeAttribute('aria-current'); }
-  const cur = el.querySelector('[aria-current="page"]');
-  if (cur && el.scrollWidth > el.clientWidth) {
-    const a = cur.getBoundingClientRect(), b = el.getBoundingClientRect();
-    if (a.left < b.left || a.right > b.right) el.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
-  }
+function renderTop() {
+  const cur = view.startsWith('lesson-') ? 'plan' : view;
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 }
 function render() {
   const main = document.getElementById('main');
-  if (view === 'start') main.innerHTML = viewStart();
-  else if (view.startsWith('lesson-')) main.innerHTML = viewLesson(D.LESSONS[+view.slice(7) - 1]);
+  if (view === 'plan') main.innerHTML = viewPlan();
+  else if (view.startsWith('lesson-')) { const n = +view.slice(7), L = LES(n); main.innerHTML = L ? viewLesson(L) : viewSoon(n); }
   else if (view === 'test') main.innerHTML = viewTest();
   else main.innerHTML = viewSheet();
-  renderPills();
+  renderTop();
   bars(main);
 }
 function route() {
   const h = location.hash.slice(1);
-  const v = VIEWS.includes(h) ? h : 'start';
+  const v = VIEWS.includes(h) ? h : 'plan';
   const changed = v !== view;
   view = v;
-  if (v.startsWith('lesson-')) { S.last = v; save(); }
   render();
-  if (changed) { window.scrollTo(0, 0); document.getElementById('main').focus({ preventScroll: true }); }
   setupTimer();
+  if (changed) { window.scrollTo(0, 0); const mn = document.getElementById('main'); if (mn) mn.focus({ preventScroll: true }); }
 }
 function setupTimer() {
-  clearInterval(timerId); timerId = 0;
-  if (view === 'test' && S.test.t0 && !S.test.sub) {
-    timerId = setInterval(() => {
-      const el = document.querySelector('[data-timer]');
-      if (el) el.innerHTML = timerTxt(); else { clearInterval(timerId); timerId = 0; }
-    }, 1000);
-  }
+  clearInterval(timerId);
+  if (view !== 'test' || !S.test.t0 || S.test.sub) return;
+  timerId = setInterval(() => {
+    const el = document.querySelector('[data-timer]');
+    if (!el) { clearInterval(timerId); return; }
+    el.innerHTML = timerTxt();
+  }, 1000);
 }
 function focusFk(fk, k) {
   let el = fk ? document.querySelector(`[data-fk="${fk}"]`) : null;
@@ -744,22 +1055,24 @@ function focusFk(fk, k) {
   if (el) el.focus({ preventScroll: true });
 }
 function refreshProg() {
-  document.querySelectorAll('[data-prog]').forEach(el => { el.innerHTML = progHTML(D.LESSONS[+el.dataset.prog - 1]); bars(el); });
-  renderPills();
+  document.querySelectorAll('[data-prog]').forEach(el => { const L = LES(+el.dataset.prog); if (L) { el.innerHTML = progHTML(L); bars(el); } });
 }
 function rerenderPart(k, fk) {
   const el = document.querySelector(`[data-part="${k}"]`);
   if (!el) return;
   const P = PARTS[k];
-  el.outerHTML = partHTML(P.x, P.p, P.i, P.mode);
+  el.outerHTML = partHTML(k);
   if (P.mode === 'p') {
-    const card = document.querySelector(`[data-ex="${P.x.id}"]`);
+    const card = document.querySelector(`[data-ex="${P.x.uid}"]`);
     if (card) {
-      const d = itemDone(P.x);
+      const d = itemDone(P.x), hd = card.querySelector('.ch, .kind');
       card.classList.toggle('done', d);
-      if (d && !card.querySelector('.ch .okmark')) card.querySelector('.ch').insertAdjacentHTML('beforeend', OKMARK);
+      if (d && hd && !hd.querySelector('.okmark')) hd.insertAdjacentHTML('beforeend', OKMARK);
     }
     refreshProg();
+  } else if (P.mode === 'g') {
+    const gm = document.querySelector(`[data-gen="${P.x.gen}"] .gmeta`);
+    if (gm) gm.innerHTML = ar('حليت صح: `' + gst(P.x.gen).right + '`');
   } else if (S.test.sub) {
     const res = document.querySelector('[data-res]');
     if (res) res.innerHTML = resultHTML();
@@ -772,7 +1085,6 @@ function rerenderWk(id, fk) {
   el.outerHTML = workedHTML(WK[id]);
   const nf = document.querySelector(`[data-fk="${fk}"]`);
   if (nf) nf.focus({ preventScroll: true });
-  else { const card = document.querySelector(`[data-wk="${id}"]`); if (card) card.focus({ preventScroll: true }); }
 }
 function rerenderFig(sel, fn, fk) {
   const el = document.querySelector(sel);
@@ -788,6 +1100,7 @@ function runCheck(k, fk) {
   save();
   rerenderPart(k, fk);
 }
+const smooth = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /* ---------- events ---------- */
 function onClick(e) {
@@ -799,6 +1112,34 @@ function onClick(e) {
   if (locked) return;
   const s = k ? st(k) : null;
   switch (a) {
+    case 'more': {
+      const L = LES(+t.dataset.l);
+      if (!L) break;
+      const r = revOf(L);
+      if (r >= L.steps.length) break;
+      S.rev[L.n] = r + 1;
+      save();
+      const box = document.querySelector(`[data-steps="${L.n}"]`);
+      box.insertAdjacentHTML('beforeend', stepHTML(L.steps[r], r));
+      bars(box);
+      document.querySelector(`[data-more="${L.n}"]`).innerHTML = moreHTML(L);
+      refreshProg();
+      const sec = box.querySelector(`[data-step="${r}"]`);
+      if (sec) { sec.scrollIntoView({ block: 'start', behavior: smooth() }); sec.focus({ preventScroll: true }); }
+      break;
+    }
+    case 'showall': { const L = LES(+t.dataset.l); if (L) { S.rev[L.n] = L.steps.length; save(); render(); focusFk('more'); } break; }
+    case 'plan': S.plan.t0 = Date.now(); save(); render(); focusFk('plan'); break;
+    case 'gnew': {
+      const name = t.dataset.g, g = gst(name);
+      delete S.ws['g.' + name + '.' + g.seed + '.0'];
+      g.seed = (g.seed * 48271 + 11) % 2147483647 || 1;
+      g.solved = 0;
+      save();
+      const box = document.querySelector(`[data-gen="${name}"]`);
+      if (box) { box.outerHTML = genHTML(name); focusFk('gnew-' + name); }
+      break;
+    }
     case 'step': case 'all': case 'hide': {
       const id = t.dataset.id, w = WK[id];
       const cur = S.wk[id] || 0;
@@ -828,7 +1169,7 @@ function onClick(e) {
     case 'opt': {
       const P = PARTS[k];
       s.v = +t.dataset.i;
-      if (P.mode === 'p') { const r = W.choice.check(P.p, s); s.fb = { ok: r.ok, msg: r.msg }; if (r.ok) markDone(k); }
+      if (P.mode !== 'x') { const r = W.choice.check(P.p, s); s.fb = { ok: r.ok, msg: r.msg }; if (r.ok) markDone(k); }
       save(); rerenderPart(k, fk);
       break;
     }
@@ -847,7 +1188,6 @@ function onClick(e) {
     case 'hp': S.hero.pick = +t.dataset.v; save(); rerenderFig('[data-hero]', heroInner, fk); break;
     case 'zop': S.zn.op = t.dataset.v; S.zn.cell = null; save(); rerenderFig('[data-zn]', znInner, fk); break;
     case 'zc': S.zn.cell = [+t.dataset.a, +t.dataset.b]; save(); rerenderFig('[data-zn]', znInner, fk); break;
-    case 'fast': S.fast = !S.fast; save(); render(); focusFk('fast'); break;
     case 'timer': S.test.t0 = S.test.t0 ? 0 : Date.now(); save(); render(); setupTimer(); focusFk('timer'); break;
     case 'sub': {
       S.test.sub = true; S.test.t0 = 0; save(); render(); setupTimer();
@@ -879,7 +1219,7 @@ function onChange(e) {
     s.fb = null; save(); rerenderPart(k, t.dataset.fk);
   } else if (a === 'rub') {
     s.c[+t.dataset.i] = t.checked;
-    if (P.mode === 'p') {
+    if (P.mode !== 'x') {
       const r = W.self.check(P.p, s);
       s.fb = r.ok ? { ok: true, msg: r.msg } : null;
       if (r.ok) markDone(k);
@@ -898,7 +1238,7 @@ function onInput(e) {
 }
 function onKey(e) {
   const t = e.target;
-  if (e.key === 'Enter' && t.dataset && t.dataset.act === 'num' && PARTS[t.dataset.k] && PARTS[t.dataset.k].mode === 'p') {
+  if (e.key === 'Enter' && t.dataset && t.dataset.act === 'num' && PARTS[t.dataset.k] && PARTS[t.dataset.k].mode !== 'x') {
     e.preventDefault();
     runCheck(t.dataset.k, t.dataset.fk);
   }
@@ -922,6 +1262,7 @@ function start(data) {
     window.removeEventListener('hashchange', route);
     clearInterval(timerId);
   };
+  view = '';
   route();
 }
 window.claude?.hot?.snapshot?.(() => ({ S }));
