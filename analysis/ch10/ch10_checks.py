@@ -357,4 +357,76 @@ for f in funcs([1, 2], ['p', 'q', 'r']):
         check(len(img(f, [1, 2])) == 2, '|f(A)| = |A|')
     check(pre(f, {'p', 'q', 'r'}) == {1, 2}, 'f^-1(B) = A')
 
+# ---------- site: lesson 6 items that are not textbook exercises ----------
+R = {(1, 2), (2, 2), (3, 1)}
+Rinv = {(b, a) for (a, b) in R}
+check(Rinv == {(2, 1), (2, 2), (1, 3)} and not is_fn(Rinv, [1, 2, 3]), 'lesson 6 c1: inverse relation is not a function')
+for k in range(-30, 31):
+    x = Fr(k, 4)
+    check((2 * ((3 * x + 1) / 2) - 1) / 3 == x and (3 * ((2 * x - 1) / 3) + 1) / 2 == x, 'lesson 6 c3: (2x - 1)/3 has inverse (3x + 1)/2')
+    check(x / 3 - 2 == (x - 6) / 3 and 3 * ((x / 3 - 2) + 2) == x, 'lesson 6 c4: (g ∘ f)^-1 = x/3 - 2')
+    check(k == 0 or (x - 2) / 3 != x / 3 - 2, 'lesson 6 c4: (x - 2)/3 is the wrong order')
+    if x != -2:
+        fx = (x - 3) / (x + 2)
+        check(fx != 1 and (2 * fx + 3) / (1 - fx) == x, 'lesson 6 t2: (x - 3)/(x + 2) has inverse (2x + 3)/(1 - x)')
+    check((5 * x + 2 - 2) / 5 == x, 'lesson 6 t3: 5x + 2 has inverse (x - 2)/5')
+check(Fr(12 - 2, 5) == 2 and Fr(-3 - 2, 5) == -1, 'lesson 6 t3: f^-1(12) = 2, f^-1(-3) = -1')
+check(pc((2, 4, 1, 3), (2, 1, 4, 3)) == (4, 2, 3, 1) and pc((2, 1, 4, 3), (2, 4, 1, 3)) == (1, 3, 2, 4), 'lesson 6 c5: α ∘ β and β ∘ α')
+check(pinv((4, 1, 3, 2)) == (2, 4, 3, 1), 'lesson 6 t4: inverse permutation')
+check(pc((2, 3, 1), (3, 2, 1)) == (1, 3, 2) and pc((3, 2, 1), (2, 3, 1)) == (2, 1, 3), 'Final 1446 s2: S3 is not abelian')
+for k in range(-20, 21):
+    x = Fr(k, 3)
+    check(2 * (-3 * x + 5) + 3 == -6 * x + 13, '10.54 distractor -6x + 13 is f ∘ g')
+f56, g56, h56 = {1: 1}, {1: 1, 2: 2}, {1: 1, 2: 1}
+check(inj(f56) and comp(g56, f56) == comp(h56, f56) and g56 != h56, '10.56 counterexample with f one-to-one')
+# the ≈ item: identity, inverse and composition of bijections are bijections (small sets)
+for n in range(1, 4):
+    A = list(range(n))
+    bij = [f for f in funcs(A, A) if inj(f) and surj(f, A)]
+    for f in bij:
+        fi = {v: k for k, v in f.items()}
+        check(inj(fi) and surj(fi, A) and comp(fi, f) == {a: a for a in A}, 'f^-1 of a bijection is a bijection, f^-1 ∘ f = i')
+        for g in bij:
+            gfi = {v: k for k, v in comp(g, f).items()}
+            check(gfi == comp({v: k for k, v in f.items()}, {v: k for k, v in g.items()}), '(g ∘ f)^-1 = f^-1 ∘ g^-1')
+# Mid2 1446 s2 (d): f and f ∘ g bijective ⟹ g bijective
+for A in ([0], [0, 1], [0, 1, 2]):
+    for B in ([0], [0, 1], [0, 1, 2]):
+        for C in ([0], [0, 1], [0, 1, 2]):
+            for g in funcs(A, B):
+                for f in funcs(B, C):
+                    if inj(f) and surj(f, C) and inj(comp(f, g)) and surj(comp(f, g), C):
+                        check(inj(g) and surj(g, B), 'Mid2 1446 s2 (d)')
+
+# ---------- site: Chapter 10 mock test (16 marks) ----------
+f5 = lambda x: 5 * x - 3
+for k in range(-30, 31):
+    y = Fr(k, 3)
+    check(f5((y + 3) / 5) == y, 'test t2: 5x - 3 onto with x = (y + 3)/5')
+check({f5(0), f5(1)} == {-3, 2} and f5(2) == 7, 'test t3: f({0, 1}) = {-3, 2}, f^-1(7) = 2')
+check({Fr(3, 5), Fr(4, 5)} == {x for x in (Fr(3, 5), Fr(4, 5)) if f5(x) in (0, 1)}, 'test t3 distractor: f^-1({0, 1}) = {3/5, 4/5}')
+rational_bij(lambda x: 2 * x / (x - 1), lambda r: r / (r - 2), 1, 2, 'test t4')
+check(Fr(4, 4 - 2) == 2 and Fr(3, 3 - 2) == 3 and 2 * 2 / (2 - 1) == 4 and Fr(2 * 3, 3 - 1) == 3, 'test t4: f^-1(4) = 2, f^-1(3) = 3')
+vals = {3 * n + 1 for n in range(-50, 51)}
+check(len(vals) == 101 and 0 not in vals and all(v % 3 == 1 for v in vals), 'test t5: 3n + 1 one-to-one, 0 has no preimage')
+ft6, gt6 = {1: 'b', 2: 'a', 3: 'b'}, {'a': 'y', 'b': 'x', 'c': 'x'}
+gf6 = comp(gt6, ft6)
+check(gf6 == {1: 'x', 2: 'y', 3: 'x'} and surj(gf6, 'xy') and not inj(gf6), 'test t6: g ∘ f onto, not one-to-one')
+found7 = False
+for A in ([0], [0, 1], [0, 1, 2]):
+    for B in ([0], [0, 1], [0, 1, 2]):
+        for C in ([0], [0, 1], [0, 1, 2]):
+            for f in funcs(A, B):
+                for g in funcs(B, C):
+                    if inj(comp(g, f)):
+                        if surj(f, B):
+                            check(inj(g), 'test t7: g ∘ f one-to-one and f onto ⟹ g one-to-one')
+                        elif not inj(g):
+                            found7 = True
+check(found7, 'test t7: without f onto the claim fails')
+for f in funcs([0, 1, 2], ['p', 'q', 'r']):
+    for E in subsets('pqr'):
+        for F in subsets('pqr'):
+            check(pre(f, E & F) == pre(f, E) & pre(f, F), 'test t8: f^-1(E ∩ F) = f^-1(E) ∩ f^-1(F)')
+
 print(f'{N} checks passed')

@@ -8,10 +8,10 @@
    ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes. */
 const CHS = [
   { n: 9, D: window.CH9, key: 'm131-ch09-v2', pre: '' },
-  { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-' }
+  { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-', shuf: 1 }
 ].filter(c => c.D);
 const LASTKEY = 'm131-last-ch';
-let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre;
+let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre, SHUF = !!CH.shuf;
 let PARTS = {}, WK = {};
 const H = v => '#' + PRE + v;
 const PROPN = ['انعكاسية', 'تناظرية', 'متعدية'];
@@ -33,7 +33,7 @@ const DEF = () => ({
 let S = DEF();
 CH.S = S;
 let view = '';
-function useCh(c) { CH = c; D = c.D; KEY = c.key; PRE = c.pre; S = c.S; PARTS = c.PARTS; WK = c.WK; }
+function useCh(c) { CH = c; D = c.D; KEY = c.key; PRE = c.pre; SHUF = !!c.shuf; S = c.S; PARTS = c.PARTS; WK = c.WK; }
 const withCh = (c, f) => { const keep = CH; useCh(c); try { return f(); } finally { useCh(keep); } };
 const INFO = () => D.INFO || {};
 let timerId = 0;
@@ -420,7 +420,7 @@ W.fmap = {
     let h = '';
     if (p.want) h += `<p class="pa">${ar('المطلوب: دالة ' + wantFn(p.want) + '.')}</p>`;
     h += `<p class="tip">${ar('كل صف عنصر من `' + (p.an || 'A') + '`. اضغط صورته في `' + (p.bn || 'B') + '`. الصف ياخذ صورة وحدة بس، والضغطة الثانية على نفس الخانة تشيلها.')}</p>`;
-    const head = `<tr><th scope="col"><span class="x">x \\ ${esc(f)}(x)</span></th>${B.map(b => `<th scope="col">${esc(b)}</th>`).join('')}</tr>`;
+    const head = `<tr><th scope="col"><span class="x">x \\ ${esc(/\s/.test(f) ? '(' + f + ')' : f)}(x)</span></th>${B.map(b => `<th scope="col">${esc(b)}</th>`).join('')}</tr>`;
     const body = A.map(a => `<tr><th scope="row">${esc(a)}</th>${B.map(b => {
       const on = s.m[a] === b;
       return `<td><button type="button" class="cell${on ? ' on' : ''}" data-act="fm" data-k="${c.k}" data-a="${esc(a)}" data-b="${esc(b)}" data-fk="fm-${c.k}-${esc(a)}-${esc(b)}" aria-pressed="${on}" aria-label="${esc(f)}(${esc(a)}) = ${esc(b)}"${dis(c)}>${esc(b)}</button></td>`;
@@ -431,7 +431,7 @@ W.fmap = {
     return h;
   },
   check(p, s) {
-    const A = p.A.map(String), f = p.fn || 'f';
+    const A = p.A.map(String), f0 = p.fn || 'f', f = /\s/.test(f0) ? '(' + f0 + ')' : f0;
     if (!A.some(a => s.m[a] != null)) return { ok: false, score: 0, empty: true, msg: 'اختر صورة لكل عنصر أول.' };
     const I = fmapInfo(p, s.m);
     if (I.miss.length) return { ok: false, score: 0, msg: '<b>مو دالة للحين.</b> ' + ar('العنصر `' + I.miss[0] + '` ما له صورة، والدالة لازم تعطي **كل** عنصر صورة.') };
@@ -497,7 +497,8 @@ W.builder = {
 W.choice = {
   init: () => ({ v: null }),
   html(p, s, c) {
-    return `<div class="opts">${p.opts.map((o, i) => {
+    return `<div class="opts">${ordOf(p.opts.length, c.k).map(i => {
+      const o = p.opts[i];
       let cls = '';
       if (c.fbOn && s.v === i) cls = i === p.ok ? ' ok' : ' no';
       if (c.sub && i === p.ok) cls = ' ok';
@@ -516,8 +517,8 @@ W.choice = {
 W.multi = {
   init: () => ({ v: [] }),
   html(p, s, c) {
-    return `<div class="opts">${p.opts.map((o, i) => {
-      const on = s.v.includes(i);
+    return `<div class="opts">${ordOf(p.opts.length, c.k).map(i => {
+      const o = p.opts[i], on = s.v.includes(i);
       let cls = '';
       if (c.sub) cls = p.ok.includes(i) ? ' ok' : on ? ' no' : '';
       const lab = o.e != null ? `<span class="x">${esc(o.e)}</span>` : ar(o.a);
@@ -568,7 +569,7 @@ W.fill = {
   html(p, s, c) {
     const sel = i => {
       const b = p.b[i], cls = c.marks ? (c.marks[i] ? 'good' : 'bad') : '';
-      return `<select class="${cls}" data-act="fill" data-k="${c.k}" data-i="${i}" data-fk="fill-${c.k}-${i}" aria-label="blank ${i + 1}"${dis(c)}><option value="">…</option>${b.o.map((o, oi) => `<option value="${oi}"${s.v[i] === oi ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+      return `<select class="${cls}" data-act="fill" data-k="${c.k}" data-i="${i}" data-fk="fill-${c.k}-${i}" aria-label="blank ${i + 1}"${dis(c)}><option value="">…</option>${ordOf(b.o.length, c.k + '.' + i).map(oi => `<option value="${oi}"${s.v[i] === oi ? ' selected' : ''}>${esc(b.o[oi])}</option>`).join('')}</select>`;
     };
     const lines = p.lines.map(line => line.split(/\{(\d+)\}/).map((seg, j) => (j % 2 ? sel(+seg) : esc(seg))).join('')).join('\n');
     return `<div class="en fill" dir="ltr" lang="en">${lines}</div>`;
@@ -591,6 +592,12 @@ function shuffle(arr, seed) {
   }
   if (a.length > 1 && a.every((v, i) => v === arr[i])) a.push(a.shift());
   return a;
+}
+/* display order of a part's options: chapters with shuf (Ch10, whose answers were mostly written first) show 3+ options
+   in a fixed order shuffled by the part's key; data-i and option values keep the original index, so checking is unchanged */
+function ordOf(n, seed) {
+  const a = [...Array(n).keys()];
+  return SHUF && n > 2 ? shuffle(a, String(seed)) : a;
 }
 W.order = {
   init: () => ({ seq: [] }),
