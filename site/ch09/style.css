@@ -1,4 +1,4 @@
-/* Chapter 9 study site, version 2. Arabic page (RTL); English and math live in isolated LTR pieces. */
+/* Study site for chapters 9 and 10. Arabic page (RTL); English and math live in isolated LTR pieces. */
 :root {
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #111214);
@@ -61,6 +61,14 @@ main { outline: none; min-height: 60vh; }
   color: var(--mut); text-decoration: none; font-size: .95rem; font-weight: 500; white-space: nowrap;
 }
 .tabs a:hover { color: var(--ink); }
+.chs { display: flex; align-items: center; gap: 4px; margin-inline-end: auto; }
+.chl { font-weight: 700; margin-inline-end: 2px; white-space: nowrap; }
+.chs a {
+  min-height: 40px; min-width: 42px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px;
+  border-radius: 10px; border: 1px solid var(--line); color: var(--mut); text-decoration: none; font-weight: 600; background: var(--card);
+}
+.chs a:hover { color: var(--ink); border-color: var(--math); }
+.chs a[aria-current="true"] { background: var(--math); border-color: var(--math); color: var(--on); }
 .tabs a[aria-current="page"] { color: var(--math); background: var(--mathsoft); }
 
 /* ---------- math and English ---------- */
@@ -350,6 +358,9 @@ svg .nd circle { fill: var(--card); stroke: var(--ink); stroke-width: 1.5; }
 svg .ed, svg .lp { fill: none; stroke: currentColor; stroke-width: 1.8; }
 svg .ed.hl { stroke: var(--ok); stroke-width: 2.4; }
 svg .ahh { fill: var(--ok); }
+svg .nd.hot circle { fill: var(--oksoft); stroke: var(--ok); stroke-width: 2.4; }
+svg .fnl { fill: var(--math); font-size: 16px; font-weight: 700; font-style: italic; }
+svg.pic.w3 { width: min(440px, 100%); }
 svg .set { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
 svg .lab { fill: var(--mut); font-size: 15px; font-weight: 600; }
 svg .dial { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
@@ -393,7 +404,9 @@ table.res { border-collapse: collapse; width: 100%; }
   .st { padding: 12px 14px 14px; }
   .card { padding: 12px; }
   .en { padding: 8px 10px; font-size: .97rem; }
-  .tabs a { padding: 0 9px; }
+  .tabs a { padding: 0 8px; }
+  .xw { display: none; }
+  .top { gap: 4px; padding: 4px 8px; }
   .tli { grid-template-columns: 64px 1fr; gap: 8px; }
   .tli::before { inset-inline-start: 31px; }
   .tb { padding: 10px 12px; }

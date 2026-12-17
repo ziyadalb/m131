@@ -1,18 +1,27 @@
 'use strict';
 {
-/* Engine for the chapter 9 study site, version 2.
-   Content: content.js (window.CH9: META, PLAN, TEST, SHEET) and one file per lesson (lesson0.js ... lesson6.js)
-   that sets CH9.LESSONS[n] = { steps: [...] }.
+/* Engine for the study site: chapter 9 (equivalence relations) and chapter 10 (functions).
+   Each chapter has a content file (content.js sets window.CH9, c10.js sets window.CH10: META, PLAN, TEST, SHEET, INFO)
+   and one file per lesson (lesson0.js ... lesson6.js, c10l0.js ... c10l6.js) that sets LESSONS[n] = { steps: [...] }.
+   Chapter 9 keeps its old links (#plan, #lesson-3) and its saved progress; chapter 10 uses #c10-plan, #c10-lesson-3.
    Bidi rule: Arabic strings mark every number, English word or symbol with backticks;
    ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes. */
-const D = window.CH9;
-const KEY = 'm131-ch09-v2';
-const VIEWS = ['plan', 'lesson-0', 'lesson-1', 'lesson-2', 'lesson-3', 'lesson-4', 'lesson-5', 'lesson-6', 'test', 'sheet'];
+const CHS = [
+  { n: 9, D: window.CH9, key: 'm131-ch09-v2', pre: '' },
+  { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-' }
+].filter(c => c.D);
+const LASTKEY = 'm131-last-ch';
+let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre;
+let PARTS = {}, WK = {};
+const H = v => '#' + PRE + v;
 const PROPN = ['انعكاسية', 'تناظرية', 'متعدية'];
-const PROPE = ['Reflexive', 'Symmetric', 'Transitive'];
-const PROPX = ['الانعكاسية', 'التناظر', 'التعدي'];
-const NEEDCHK = new Set(['props', 'builder', 'multi', 'num', 'fill', 'order', 'groups']);
-const CLEAR = new Set(['builder', 'order', 'groups']);
+const PN = {
+  rel: [['انعكاسية', 'Reflexive', 'الانعكاسية'], ['تناظرية', 'Symmetric', 'التناظر'], ['متعدية', 'Transitive', 'التعدي']],
+  fn: [['متباينة', 'one-to-one', 'التباين'], ['شاملة', 'onto', 'الشمول']]
+};
+const pnOf = p => (Array.isArray(p.pn) ? p.pn : PN[p.pn || 'rel']);
+const NEEDCHK = new Set(['props', 'builder', 'multi', 'num', 'fill', 'order', 'groups', 'fmap']);
+const CLEAR = new Set(['builder', 'order', 'groups', 'fmap']);
 const KIND = { idea: 'فكرة', check: 'جرّب', method: 'طريقة الحل', worked: 'مثال محلول', try: 'تمارين', book: 'تمارين الكتاب', exam: 'من الاختبارات السابقة', gen: 'تمرين بلا نهاية', sum: 'الخلاصة' };
 
 const DEF = () => ({
@@ -22,7 +31,11 @@ const DEF = () => ({
   zn: { n: 6, op: '·', cell: null }
 });
 let S = DEF();
+CH.S = S;
 let view = '';
+function useCh(c) { CH = c; D = c.D; KEY = c.key; PRE = c.pre; S = c.S; PARTS = c.PARTS; WK = c.WK; }
+const withCh = (c, f) => { const keep = CH; useCh(c); try { return f(); } finally { useCh(keep); } };
+const INFO = () => D.INFO || {};
 let timerId = 0;
 let UID = 0;
 
@@ -51,7 +64,7 @@ const f1 = v => Math.round(v * 10) / 10;
 
 /* ---------- storage ---------- */
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: keep going */ } }
-function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
+function load(key) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
 function restore(o) {
   const s = DEF();
@@ -75,8 +88,7 @@ function restore(o) {
   return s;
 }
 
-/* ---------- index ---------- */
-const PARTS = {}, WK = {};
+/* ---------- index (runs once per chapter, with that chapter selected) ---------- */
 const LES = n => D.LESSONS[n] || null;
 const LOADED = () => D.META.map(M => LES(M.n)).filter(Boolean);
 const LISTK = new Set(['try', 'book', 'exam']);
@@ -226,6 +238,41 @@ function bipSvg(p) {
   const lab = 'أسهم من A إلى B: ' + p.R.map(([x, y]) => `(${x}, ${y})`).join(', ');
   return `<svg class="pic" viewBox="0 0 300 ${f1(Ht + 10)}" role="img" aria-label="${esc(lab)}"><defs>${marker(id)}</defs>${h}</svg>`;
 }
+/* functions as arrow diagrams: cols = sets left to right, maps[j] = arrows from cols[j] to cols[j + 1],
+   names = set names, fl = function names, hot[j] = highlighted elements (an arrow is highlighted when both ends are) */
+function fnSvg(o) {
+  const cols = o.cols.map(c => c.map(String)), nc = cols.length;
+  const names = o.names || ['A', 'B', 'C'].slice(0, nc), fl = o.fl || (nc === 3 ? ['f', 'g'] : ['f']);
+  const hot = (o.hot || []).map(c => new Set((c || []).map(String)));
+  const isHot = (j, v) => !!hot[j] && hot[j].has(v);
+  const id = 'ah' + (++UID), idh = id + 'h', gap = 44, r = 15, dx = 150;
+  const xs = cols.map((_, j) => 70 + j * dx);
+  const rows = Math.max(...cols.map(c => c.length), 1);
+  const mid = 64 + gap * (rows - 1) / 2, Ht = mid * 2 + 4;
+  const pos = cols.map((c, j) => { const o2 = {}; c.forEach((v, i) => { o2[v] = [xs[j], mid + (i - (c.length - 1) / 2) * gap]; }); return o2; });
+  let h = '';
+  cols.forEach((c, j) => {
+    const ry = gap * (Math.max(c.length, 1) - 1) / 2 + 30;
+    h += `<ellipse class="set" cx="${xs[j]}" cy="${f1(mid)}" rx="40" ry="${f1(ry)}"/><text class="lab" x="${xs[j]}" y="${f1(mid - ry - 8)}" text-anchor="middle">${esc(names[j] || '')}</text>`;
+  });
+  fl.forEach((nm, j) => { if (j < nc - 1) h += `<text class="fnl" x="${f1((xs[j] + xs[j + 1]) / 2)}" y="20" text-anchor="middle">${esc(nm)}</text>`; });
+  (o.maps || []).forEach((mp, j) => {
+    for (const [a, b] of mp) {
+      const p1 = pos[j] && pos[j][String(a)], p2 = pos[j + 1] && pos[j + 1][String(b)];
+      if (!p1 || !p2) continue;
+      const [x1, y1] = p1, [x2, y2] = p2, ddx = x2 - x1, ddy = y2 - y1, L = Math.hypot(ddx, ddy), ux = ddx / L, uy = ddy / L;
+      const hl = isHot(j, String(a)) && isHot(j + 1, String(b));
+      h += `<path class="ed${hl ? ' hl' : ''}" d="M${f1(x1 + ux * (r + 1))},${f1(y1 + uy * (r + 1))} L${f1(x2 - ux * (r + 3))},${f1(y2 - uy * (r + 3))}" marker-end="url(#${hl ? idh : id})"/>`;
+    }
+  });
+  cols.forEach((c, j) => c.forEach(v => {
+    const [x, y] = pos[j][v];
+    h += `<g class="nd${isHot(j, v) ? ' hot' : ''}"><circle cx="${x}" cy="${f1(y)}" r="${r}"/><text x="${x}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central">${esc(v)}</text></g>`;
+  }));
+  const lab = o.label || ('رسم أسهم: ' + (o.maps || []).map((mp, j) => (fl[j] || '') + ' = {' + mp.map(([a, b]) => `(${a}, ${b})`).join(', ') + '}').join('، '));
+  const Wd = xs[nc - 1] + 70;
+  return `<svg class="pic${nc > 2 ? ' w3' : ''}" viewBox="0 0 ${Wd} ${f1(Ht + 6)}" role="img" aria-label="${esc(lab)}"><defs>${marker(id)}${marker(idh, 'ahh')}</defs>${h}</svg>`;
+}
 function props3() {
   const a = relSvg(['x', 'y', 'z'], ['x,x', 'y,y', 'z,z'], { label: 'كل نقطة عليها حلقة' });
   const b = relSvg(['x', 'y'], ['x,y', 'y,x'], { label: 'سهم من x إلى y وسهم راجع من y إلى x' });
@@ -263,6 +310,7 @@ function figure(p) {
   let inner = '';
   if (p.k === 'rel') inner = relSvg(p.set, p.R.map(([x, y]) => x + ',' + y), p);
   else if (p.k === 'bip') inner = bipSvg(p);
+  else if (p.k === 'fn') inner = fnSvg(p);
   else if (p.k === 'props3') inner = props3();
   else if (p.k === 'rooms') inner = roomsHTML(p.groups, p.labels);
   else if (p.k === 'part') inner = partSvg();
@@ -341,16 +389,64 @@ const dis = c => (c.lock ? ' disabled' : '');
 const W = {};
 
 W.props = {
-  init: () => ({ v: [null, null, null] }),
+  init: p => ({ v: pnOf(p).map(() => null) }),
   html(p, s, c) {
-    return `<div class="props">${PROPN.map((nm, i) => `<div class="prow"><span>${nm} ${m(PROPE[i])}</span><span class="seg">${[1, 0].map(v => `<button type="button" data-act="pv" data-k="${c.k}" data-i="${i}" data-v="${v}" data-fk="pv-${c.k}-${i}-${v}" aria-pressed="${s.v[i] === v}"${dis(c)}>${v ? 'نعم' : 'لا'}</button>`).join('')}</span></div>`).join('')}</div>`;
+    return `<div class="props">${pnOf(p).map(([nm, e], i) => `<div class="prow"><span>${nm} ${m(e)}</span><span class="seg">${[1, 0].map(v => `<button type="button" data-act="pv" data-k="${c.k}" data-i="${i}" data-v="${v}" data-fk="pv-${c.k}-${i}-${v}" aria-pressed="${s.v[i] === v}"${dis(c)}>${v ? 'نعم' : 'لا'}</button>`).join('')}</span></div>`).join('')}</div>`;
   },
   check(p, s) {
-    if (s.v.some(v => v === null)) return { ok: false, score: 0, empty: true, msg: 'اختر جواب لكل خاصية.' };
+    const N = pnOf(p);
+    if (s.v.length !== N.length || s.v.some(v => v === null)) return { ok: false, score: 0, empty: true, msg: 'اختر جواب لكل خاصية.' };
     const bad = p.ans.map((a, i) => (a !== s.v[i] ? i : -1)).filter(i => i >= 0);
-    if (bad.length) return { ok: false, score: 0, msg: `<b>مو صح.</b> راجع ${bad.map(i => PROPX[i]).join(' و ')}.` };
-    const why = p.why ? `<ul>${p.why.map((w, i) => `<li>${p.ans[i] ? '' : 'مو '}${PROPN[i]}: ${ar(w)}</li>`).join('')}</ul>` : '';
+    if (bad.length) return { ok: false, score: 0, msg: `<b>مو صح.</b> راجع ${bad.map(i => N[i][2]).join(' و ')}.` };
+    const why = p.why ? `<ul>${p.why.map((w, i) => `<li>${p.ans[i] ? '' : 'مو '}${N[i][0]}: ${ar(w)}</li>`).join('')}</ul>` : '';
     return { ok: true, score: 1, msg: '<b>صح.</b>' + why };
+  }
+};
+
+/* function builder: rows are the elements of A, columns the elements of B; one image per row */
+const wantFn = w => [['متباينة', w[0]], ['شاملة', w[1]]].filter(x => x[1] != null).map(([nm, v]) => (v ? nm : '**مو** ' + nm)).join(' و ');
+function fmapInfo(p, mp) {
+  const A = p.A.map(String), B = p.B.map(String), hit = {};
+  A.forEach(a => { if (mp[a] != null) (hit[mp[a]] = hit[mp[a]] || []).push(a); });
+  const dupB = B.find(b => (hit[b] || []).length > 1);
+  return { miss: A.filter(a => mp[a] == null), inj: !dupB, surj: B.every(b => hit[b]), dup: dupB ? [hit[dupB][0], hit[dupB][1], dupB] : null, lone: B.filter(b => !hit[b]) };
+}
+W.fmap = {
+  init: () => ({ m: {} }),
+  html(p, s, c) {
+    const A = p.A.map(String), B = p.B.map(String), f = p.fn || 'f';
+    let h = '';
+    if (p.want) h += `<p class="pa">${ar('المطلوب: دالة ' + wantFn(p.want) + '.')}</p>`;
+    h += `<p class="tip">${ar('كل صف عنصر من `' + (p.an || 'A') + '`. اضغط صورته في `' + (p.bn || 'B') + '`. الصف ياخذ صورة وحدة بس، والضغطة الثانية على نفس الخانة تشيلها.')}</p>`;
+    const head = `<tr><th scope="col"><span class="x">x \\ ${esc(f)}(x)</span></th>${B.map(b => `<th scope="col">${esc(b)}</th>`).join('')}</tr>`;
+    const body = A.map(a => `<tr><th scope="row">${esc(a)}</th>${B.map(b => {
+      const on = s.m[a] === b;
+      return `<td><button type="button" class="cell${on ? ' on' : ''}" data-act="fm" data-k="${c.k}" data-a="${esc(a)}" data-b="${esc(b)}" data-fk="fm-${c.k}-${esc(a)}-${esc(b)}" aria-pressed="${on}" aria-label="${esc(f)}(${esc(a)}) = ${esc(b)}"${dis(c)}>${esc(b)}</button></td>`;
+    }).join('')}</tr>`).join('');
+    const pairs = A.filter(a => s.m[a] != null).map(a => [a, s.m[a]]);
+    h += `<div class="bwrap"><div class="tw" dir="ltr"><table class="grid${B.length > 4 ? ' big' : ''}"><thead>${head}</thead><tbody>${body}</tbody></table></div>${fnSvg({ cols: [A, B], maps: [pairs], names: [p.an || 'A', p.bn || 'B'], fl: [f] })}</div>`;
+    h += `<div class="en rset" dir="ltr">${esc(f)} = ${esc(pairs.length ? '{' + pairs.map(([a, b]) => '(' + a + ',\u00a0' + b + ')').join(', ') + '}' : '∅')}</div>`;
+    return h;
+  },
+  check(p, s) {
+    const A = p.A.map(String), f = p.fn || 'f';
+    if (!A.some(a => s.m[a] != null)) return { ok: false, score: 0, empty: true, msg: 'اختر صورة لكل عنصر أول.' };
+    const I = fmapInfo(p, s.m);
+    if (I.miss.length) return { ok: false, score: 0, msg: '<b>مو دالة للحين.</b> ' + ar('العنصر `' + I.miss[0] + '` ما له صورة، والدالة لازم تعطي **كل** عنصر صورة.') };
+    if (p.any) return { ok: true, score: 1, msg: '<b>صح.</b> ' + ar('كل عنصر من `' + (p.an || 'A') + '` له صورة وحدة بالضبط، فهذي دالة.') };
+    if (p.exact) {
+      const E = {};
+      p.exact.forEach(([a, b]) => { E[String(a)] = String(b); });
+      const bad = A.filter(a => E[a] !== s.m[a]), ok = !bad.length;
+      return { ok, score: ok ? 1 : 0, msg: ok ? '<b>صح.</b> نفس الدالة بالضبط.' : '<b>مو صح.</b> ' + ar('راجع صورة `' + bad[0] + '`' + (bad.length > 1 ? '، وفيه غيرها. عدد الصور الغلط `' + bad.length + '`' : '') + '.') };
+    }
+    const got = [I.inj, I.surj], ok = p.want.every((w, i) => w == null || !!w === got[i]);
+    const why = [];
+    if (p.want[0] != null) why.push(I.inj ? 'متباينة: كل عنصرين مختلفين صورهم مختلفة' : 'مو متباينة: `' + f + '(' + I.dup[0] + ') = ' + f + '(' + I.dup[1] + ') = ' + I.dup[2] + '`');
+    if (p.want[1] != null) why.push(I.surj ? 'شاملة: كل عنصر في `' + (p.bn || 'B') + '` عليه سهم' : 'مو شاملة: `' + I.lone[0] + '` ما عليه ولا سهم');
+    let msg = (ok ? '<b>صح.</b> ' : '<b>مو مطابق.</b> ') + ar('دالتك ' + why.join('، و') + '.');
+    if (!ok) msg += ' ' + ar('والمطلوب: ' + wantFn(p.want) + '.');
+    return { ok, score: ok ? 1 : 0, msg };
   }
 };
 
@@ -813,6 +909,241 @@ G.zn = { make(r) {
     sol: [QE('[' + a + '] + [' + b + '] = [' + (a + b) + '] = [' + (a + b) % n + ']\n[' + a + '] · [' + b + '] = [' + a * b + '] = [' + (a * b) % n + ']\n−[' + a + '] = [' + n + ' − ' + a + '] = [' + mod(-a, n) + ']\n[' + u + ']⁻¹ = [' + inv + '], since [' + u + '] · [' + inv + '] = [' + u * inv + '] = [1]')]
   };
 } };
+/* ===== chapter 10: functions ===== */
+const fset = arr => '{' + arr.join(', ') + '}';
+const fpairs = pr => '{' + pr.map(([a, b]) => '(' + a + ', ' + b + ')').join(', ') + '}';
+function someOf(r, arr, lo, hi) {
+  const k = ri(r, lo, hi), pool = arr.slice(), out = [];
+  while (out.length < k && pool.length) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  return arr.filter(x => out.includes(x));
+}
+function shuffleR(r, arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function choiceOf(r, right, wrong, why) {
+  const seen = new Set([right]), opts = [right];
+  for (const w of wrong) if (!seen.has(w) && opts.length < 4) { seen.add(w); opts.push(w); }
+  const order = shuffleR(r, opts.map((_, i) => i));
+  return { w: 'choice', opts: order.map(i => ({ e: opts[i] })), ok: order.indexOf(0), why: order.map(i => why(i === 0)) };
+}
+const frac = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(p, q) || 1; p /= g; q /= g; return q === 1 ? fmtN(p) : (p < 0 ? '−' : '') + Math.abs(p) + '/' + q; };
+const ivl = (lo, hi, lc, rc) => (lc ? '[' : '(') + lo + ', ' + hi + (rc ? ']' : ')');
+
+/* lesson 1 */
+const ISFN = [{ a: 'نعم، دالة' }, { a: 'لا، فيه عنصر له صورتين' }, { a: 'لا، فيه عنصر ما له صورة' }];
+G.isfn = { make(r) {
+  const [A, B] = pk(r, [[['1', '2', '3'], ['x', 'y', 'z']], [['1', '2', '3', '4'], ['a', 'b', 'c']], [['a', 'b', 'c'], ['1', '2', '3', '4']], [['a', 'b', 'c', 'd'], ['x', 'y', 'z']]]);
+  const kind = ri(r, 0, 2);
+  let R = A.map(a => [a, pk(r, B)]), why;
+  if (kind === 1) {
+    const a = pk(r, A), b0 = R.find(p => p[0] === a)[1], b = pk(r, B.filter(x => x !== b0));
+    R.push([a, b]);
+    why = 'العنصر `' + a + '` له صورتين: `(' + a + ', ' + b0 + ')` و `(' + a + ', ' + b + ')`. والدالة تعطي كل عنصر صورة وحدة بس.';
+  } else if (kind === 2) {
+    const a = pk(r, A);
+    R = R.filter(p => p[0] !== a);
+    why = 'العنصر `' + a + '` من `A` ما يطلع منه ولا سهم، يعني ما له صورة.';
+  } else {
+    const lone = B.filter(b => !R.some(p => p[1] === b));
+    why = 'كل عنصر من `A` يطلع منه سهم واحد بالضبط.' + (lone.length ? ' و `' + lone.join(', ') + '` في `B` ما عليها سهم، وهذا عادي.' : '');
+  }
+  R.sort((p, q) => A.indexOf(p[0]) - A.indexOf(q[0]) || B.indexOf(p[1]) - B.indexOf(q[1]));
+  return {
+    q: [QE('Let A = ' + fset(A) + ' and B = ' + fset(B) + '. Is R = ' + fpairs(R) + ' a function from A to B?')],
+    p: { w: 'choice', opts: ISFN, ok: kind, why: [why, why, why] },
+    sol: [{ pic: { k: 'fn', cols: [A, B], maps: [R], fl: ['R'] } }, QA(why)]
+  };
+} };
+G.nfun = { make(r) {
+  const m = ri(r, 1, 4), n = ri(r, 2, 4);
+  return {
+    q: [QE('|A| = ' + m + ' and |B| = ' + n + '. How many functions are there from A to B?')],
+    p: { w: 'num', f: [{ l: '|B^A| =', ans: n ** m }] },
+    sol: [QE('|B^A| = |B|^|A| = ' + n + '^' + m + ' = ' + n ** m), QA('كل عنصر من `A` يختار صورته من `' + n + '` خيارات، والاختيارات مستقلة: `' + Array(m).fill(n).join(' · ') + ' = ' + n ** m + '`.')]
+  };
+} };
+
+/* lesson 2 */
+G.fimg = { make(r) {
+  const A = ['a', 'b', 'c', 'd', 'e'], B = ['1', '2', '3', '4', '5', '6'];
+  const f = A.map(a => [a, pk(r, B)]), img = a => f.find(p => p[0] === a)[1];
+  const head = 'Let A = {a, b, c, d, e}, B = {1, 2, 3, 4, 5, 6} and f : A → B, f = ' + fpairs(f) + '.';
+  const pic = hot => ({ pic: { k: 'fn', cols: [A, B], maps: [f], hot } });
+  if (r() < 0.5) {
+    const C = someOf(r, A, 2, 3), FC = B.filter(b => C.some(a => img(a) === b));
+    return {
+      q: [QE(head + '\nLet C = ' + fset(C) + '. Find f(C).'), QA('اختر كل عناصر `f(C)`.')],
+      p: { w: 'multi', opts: B.map(b => ({ e: b })), ok: FC.map(b => B.indexOf(b)), okWhy: '`f(C)` هي صور عناصر `C` بس.' },
+      sol: [pic([C, FC]), QE(C.map(a => 'f(' + a + ') = ' + img(a)).join(',  ') + '\nf(C) = ' + fset(FC))]
+    };
+  }
+  const D0 = someOf(r, B, 1, 3), PD = A.filter(a => D0.includes(img(a)));
+  return {
+    q: [QE(head + '\nLet D = ' + fset(D0) + '. Find f⁻¹(D).'), QA('اختر كل عناصر `f⁻¹(D)`. ولو ما فيه ولا عنصر، اختر `∅`.')],
+    p: { w: 'multi', opts: A.map(a => ({ e: a })).concat([{ e: '∅' }]), ok: PD.length ? PD.map(a => A.indexOf(a)) : [A.length], okWhy: '`f⁻¹(D)` هي العناصر اللي صورتها داخل `D`.' },
+    sol: [pic([PD, D0]), QE(D0.map(b => { const pre = A.filter(a => img(a) === b); return 'f⁻¹(' + b + ') = ' + (pre.length ? fset(pre) : '∅'); }).join('\n') + '\nf⁻¹(D) = ' + (PD.length ? fset(PD) : '∅'))]
+  };
+} };
+G.fint = { make(r) {
+  const a = pk(r, [2, 3, -1, -2, -3]), b = ri(r, -5, 6) || 3, lin1 = lin([[a, 'x'], [b, '']]);
+  const lo = ri(r, -3, 2), hi = lo + ri(r, 1, 4), lc = r() < 0.5, rc = r() < 0.5, f = x => a * x + b;
+  const why = good => (good ? 'نعوض الطرفين، ولأن ' + (a > 0 ? '`f` متزايدة، الترتيب والأقواس تبقى مثل ما هي.' : '`f` متناقصة، الطرفين يتبادلون **ومعهم أقواسهم**.') : 'عوّض الطرفين في `f`، وانتبه للأقواس' + (a < 0 ? ': المعامل سالب، فالطرفين يتبادلون مع أقواسهم.' : '.'));
+  if (r() < 0.5) {
+    const [y1, y2, c1, c2] = a > 0 ? [f(lo), f(hi), lc, rc] : [f(hi), f(lo), rc, lc];
+    const right = ivl(fmtN(y1), fmtN(y2), c1, c2);
+    const nb = [a * lo, a * hi].sort((u, v) => u - v);
+    const wrong = [ivl(fmtN(f(lo)), fmtN(f(hi)), lc, rc), ivl(fmtN(y1), fmtN(y2), lc, rc), ivl(fmtN(y1), fmtN(y2), !c1, !c2), ivl(fmtN(nb[0]), fmtN(nb[1]), c1, c2), ivl(fmtN(y1), fmtN(y2), true, true), ivl(fmtN(y1), fmtN(y2), false, false)];
+    return {
+      q: [QE('f : ℝ → ℝ, f(x) = ' + lin1 + '. Find f(C) for C = ' + ivl(fmtN(lo), fmtN(hi), lc, rc) + '.')],
+      p: choiceOf(r, right, wrong, why),
+      sol: [QE('f(' + fmtN(lo) + ') = ' + fmtN(f(lo)) + ',  f(' + fmtN(hi) + ') = ' + fmtN(f(hi)) + '\nf(C) = ' + right)]
+    };
+  }
+  const p = f(a > 0 ? lo : hi), q = f(a > 0 ? hi : lo);
+  const D0 = ivl(fmtN(p), fmtN(q), a > 0 ? lc : rc, a > 0 ? rc : lc);
+  const right = ivl(fmtN(lo), fmtN(hi), lc, rc);
+  const nd = [p - b, q - b].sort((u, v) => u - v), dl = a > 0 ? lc : rc, dr = a > 0 ? rc : lc;
+  const wrong = [ivl(fmtN(lo), fmtN(hi), rc, lc), ivl(fmtN(nd[0]), fmtN(nd[1]), lc, rc), ivl(fmtN(f(p)), fmtN(f(q)), dl, dr), ivl(fmtN(lo), fmtN(hi), !lc, !rc), ivl(fmtN(lo), fmtN(hi), true, true), ivl(fmtN(lo), fmtN(hi), false, false)];
+  return {
+    q: [QE('f : ℝ → ℝ, f(x) = ' + lin1 + '. Find f⁻¹(D) for D = ' + D0 + '.')],
+    p: choiceOf(r, right, wrong, good => (good ? 'حل المتباينة: `' + fmtN(p) + ' ≤ ' + lin1 + ' ≤ ' + fmtN(q) + '` بنفس أنواع الأقواس.' + (a < 0 ? ' ولما تقسم على عدد سالب تنقلب المتباينة.' : '') : 'حل المتباينة اللي تقول إن `f(x)` داخل `D`' + (a < 0 ? '، ولما تقسم على `' + fmtN(a) + '` تنقلب المتباينة.' : '.'))),
+    sol: [QE('f⁻¹(D) = {x ∈ ℝ : f(x) ∈ D}\n' + fmtN(p) + ' ≤ ' + lin1 + ' ≤ ' + fmtN(q) + '   (with the brackets of D)\n' + fmtN(p - b) + ' ≤ ' + lin([[a, 'x']]) + ' ≤ ' + fmtN(q - b) + '\nf⁻¹(D) = ' + right)]
+  };
+} };
+
+/* lessons 3 and 4 */
+G.fprops = { make(r) {
+  const nA = ri(r, 2, 4), nB = ri(r, 2, 4), A = ['1', '2', '3', '4'].slice(0, nA), B = ['a', 'b', 'c', 'd'].slice(0, nB);
+  const perm = shuffleR(r, B);
+  const fixed = nA === nB && r() < 0.45 ? A.map((x, i) => [x, perm[i]]) : A.map(x => [x, pk(r, B)]);
+  const mp = {};
+  fixed.forEach(([x, y]) => { mp[x] = y; });
+  const I = fmapInfo({ A, B }, mp);
+  return {
+    q: [QA('هذي دالة من `A` إلى `B`. هل هي متباينة؟ وهل هي شاملة؟'), QE('A = ' + fset(A) + ',  B = ' + fset(B) + ',  f = ' + fpairs(fixed))],
+    p: { w: 'props', pn: 'fn', ans: [I.inj ? 1 : 0, I.surj ? 1 : 0],
+      why: [I.inj ? 'كل عنصرين مختلفين في `A` صورهم مختلفة.' : '`f(' + I.dup[0] + ') = f(' + I.dup[1] + ') = ' + I.dup[2] + '` مع إن `' + I.dup[0] + ' ≠ ' + I.dup[1] + '`.',
+        I.surj ? 'كل عنصر في `B` عليه سهم.' : '`' + I.lone[0] + '` في `B` ما عليه ولا سهم.'] },
+    sol: [{ pic: { k: 'fn', cols: [A, B], maps: [fixed] } }, QA('متباينة: ما فيه عنصر في `B` عليه سهمين. شاملة: ما فيه عنصر في `B` بدون سهم.')]
+  };
+} };
+const oneOver = a => (a < 0 ? '−1/' + (-a) : '1/' + a);
+G.linzz = { make(r) {
+  const kind = ri(r, 0, 4);
+  let dom, rule, inj, surj, wi, ws;
+  if (kind <= 1) {
+    const a = kind === 0 ? pk(r, [2, 3, 5, -2, -3]) : pk(r, [1, -1]), b = ri(r, -9, 9);
+    rule = 'f(n) = ' + lin([[a, 'n'], [b, '']]); dom = 'ℤ → ℤ'; inj = 1;
+    wi = 'لو `f(a) = f(b)` فـ `' + lin([[a, 'a'], [b, '']]) + ' = ' + lin([[a, 'b'], [b, '']]) + '`، ونطلع منها `a = b`.';
+    if (Math.abs(a) === 1) { surj = 1; ws = 'لأي `m ∈ ℤ` خذ `n = ' + (a === 1 ? lin([[1, 'm'], [-b, '']]) : lin([[b, ''], [-1, 'm']])) + '`، وهو عدد صحيح، و `f(n) = m`.'; }
+    else { surj = 0; ws = 'العدد `' + fmtN(b + 1) + '` ما له أصل: `' + lin([[a, 'n'], [b, '']]) + ' = ' + fmtN(b + 1) + '` يعطي `n = ' + oneOver(a) + ' ∉ ℤ`.'; }
+  } else if (kind === 2) {
+    const a = pk(r, [2, 3, 5, -2, -4]), b = ri(r, -9, 9);
+    rule = 'f(x) = ' + lin([[a, 'x'], [b, '']]); dom = 'ℝ → ℝ'; inj = 1; surj = 1;
+    wi = 'لو `f(a) = f(b)` فـ `' + lin([[a, 'a'], [b, '']]) + ' = ' + lin([[a, 'b'], [b, '']]) + '`، ونطلع منها `a = b`.';
+    ws = 'لأي `y ∈ ℝ` خذ `x = ' + (b ? '(y ' + (b < 0 ? '+ ' + (-b) : '− ' + b) + ')' : 'y') + '/' + par(a) + '`، وهو عدد حقيقي، و `f(x) = y`. هنا القسمة مسموحة لأن المجال `ℝ`.';
+  } else if (kind === 3) {
+    const h = ri(r, -3, 3), k = ri(r, -4, 6);
+    rule = 'f(x) = ' + (h ? '(x ' + (h < 0 ? '+ ' + (-h) : '− ' + h) + ')²' : 'x²') + (k ? (k < 0 ? ' − ' + (-k) : ' + ' + k) : ''); dom = 'ℝ → ℝ'; inj = 0; surj = 0;
+    wi = '`f(' + fmtN(h - 1) + ') = f(' + fmtN(h + 1) + ') = ' + fmtN(k + 1) + '` مع إن `' + fmtN(h - 1) + ' ≠ ' + fmtN(h + 1) + '`.';
+    ws = 'المربع ما يكون سالب، فـ `f(x) ≥ ' + fmtN(k) + '`. يعني `' + fmtN(k - 1) + '` ما له أصل.';
+  } else {
+    const L = [
+      ['f(n) = n²', 'ℤ → ℤ', 0, 0, '`f(1) = f(−1) = 1`.', '`2` ما له أصل، لأن ما فيه عدد صحيح مربعه `2`.'],
+      ['f(n) = n + 1', 'ℕ → ℕ', 1, 0, 'لو `a + 1 = b + 1` فـ `a = b`.', '`1` ما له أصل: `n + 1 = 1` يعطي `n = 0 ∉ ℕ`.'],
+      ['f(x) = x³', 'ℝ → ℝ', 1, 1, 'لو `a³ = b³` فـ `a = b`، لأن الجذر التكعيبي وحيد.', 'لأي `y` خذ `x = ∛y`، و `f(x) = y`.'],
+      ['f(x) = eˣ', 'ℝ → ℝ', 1, 0, 'لو `eᵃ = eᵇ` ناخذ `ln` للطرفين: `a = b`.', '`eˣ > 0` دايماً، فـ `0` ما له أصل.'],
+      ['f(x) = |x|', 'ℝ → ℝ', 0, 0, '`f(2) = f(−2) = 2`.', '`|x| ≥ 0`، فـ `−1` ما له أصل.'],
+      ['f(n) = 2n', 'ℤ → E (E = even integers)', 1, 1, 'لو `2a = 2b` فـ `a = b`.', 'كل زوجي `m = 2k`، خذ `n = k ∈ ℤ`.']
+    ];
+    [rule, dom, inj, surj, wi, ws] = pk(r, L);
+  }
+  return {
+    q: [QE('Let f : ' + dom + ' be defined by ' + rule + '. Is f one-to-one? Is f onto?')],
+    p: { w: 'props', pn: 'fn', ans: [inj, surj], why: [wi, ws] },
+    sol: [QA('اللي تتحقق تحتاج برهان عام بالقالب، واللي ما تتحقق يكفيها مثال مضاد واحد بأرقام.')]
+  };
+} };
+G.pre = { make(r) {
+  if (r() < 0.55) {
+    const a = pk(r, [2, 3, 4, 5, -2, -3, 7]), b = ri(r, -9, 9), x = ri(r, -6, 8), y = a * x + b, rule = lin([[a, 'x'], [b, '']]);
+    return {
+      q: [QE('f(x) = ' + rule + '. Find x such that f(x) = ' + fmtN(y) + '.')],
+      p: { w: 'num', neg: true, f: [{ l: 'x =', ans: x }] },
+      sol: [QE(rule + ' = ' + fmtN(y) + '\n' + lin([[a, 'x']]) + ' = ' + fmtN(y - b) + '\nx = ' + fmtN(y - b) + ' / ' + par(a) + ' = ' + fmtN(x)), QA('اعزل `x`: انقل الثابت للطرف الثاني، بعدين اقسم على معامل `x`.')]
+    };
+  }
+  const a = pk(r, [2, 3, 4, 6]), c = pk(r, [1, 2, 3, -1, -2]);
+  const ds = [];
+  for (let d = -Math.abs(a * c); d <= Math.abs(a * c); d++) if (d && (a * c) % d === 0) ds.push(d);
+  const d = pk(r, ds), x = c + d, y = a * x / d;
+  const den = lin([[1, 'x'], [-c, '']]), rule = a + 'x/(' + den + ')';
+  return {
+    q: [QE('f(x) = ' + rule + ',  x ≠ ' + fmtN(c) + '. Find x such that f(x) = ' + fmtN(y) + '.')],
+    p: { w: 'num', neg: true, f: [{ l: 'x =', ans: x }] },
+    sol: [QE('y(' + den + ') = ' + a + 'x\nxy ' + (c < 0 ? '+ ' + (-c) : '− ' + c) + 'y = ' + a + 'x\nx(y − ' + a + ') = ' + lin([[c, 'y']]) + '\nx = ' + lin([[c, 'y']]) + '/(y − ' + a + ') = ' + fmtN(c) + ' · ' + par(y) + '/(' + fmtN(y) + ' − ' + a + ') = ' + fmtN(x)), QA('اضرب في المقام، جمّع حدود `x` في طرف، وطلّع `x` عامل مشترك.')]
+  };
+} };
+
+/* lesson 5 */
+G.fcomp = { make(r) {
+  const a = pk(r, [2, 3, -1, 4, -2]), b = ri(r, -5, 6), c = pk(r, [1, 2, 3, -3]), dd = ri(r, -4, 5), quad = r() < 0.5;
+  const f = x => a * x + b, g = quad ? x => x * x + dd : x => c * x + dd;
+  const fs = lin([[a, 'x'], [b, '']]), gs = quad ? lin([[1, 'x²'], [dd, '']]) : lin([[c, 'x'], [dd, '']]);
+  const k = ri(r, -3, 4);
+  return {
+    q: [QE('Let f, g : ℝ → ℝ, f(x) = ' + fs + ' and g(x) = ' + gs + '. Compute:')],
+    p: { w: 'num', neg: true, f: [{ l: '(g ∘ f)(' + fmtN(k) + ') =', ans: g(f(k)) }, { l: '(f ∘ g)(' + fmtN(k) + ') =', ans: f(g(k)) }] },
+    sol: [QE('(g ∘ f)(' + fmtN(k) + ') = g(f(' + fmtN(k) + ')) = g(' + fmtN(f(k)) + ') = ' + fmtN(g(f(k))) + '\n(f ∘ g)(' + fmtN(k) + ') = f(g(' + fmtN(k) + ')) = f(' + fmtN(g(k)) + ') = ' + fmtN(f(g(k)))), QA('`g ∘ f` معناها `f` أول، بعدين `g`. والترتيب يغير الجواب.')]
+  };
+} };
+
+/* lesson 6 */
+G.finv = { make(r) {
+  if (r() < 0.6) {
+    const a = pk(r, [2, 3, 4, 5, -2, -3]), b = ri(r, -9, 9) || 4, fs = lin([[a, 'x'], [b, '']]);
+    const right = a > 0 ? '(x ' + (b < 0 ? '+ ' + (-b) : '− ' + b) + ')/' + a : '(' + fmtN(b) + ' − x)/' + (-a);
+    const plus = a > 0 ? '(x ' + (b < 0 ? '− ' + (-b) : '+ ' + b) + ')/' + a : '(' + fmtN(-b) + ' − x)/' + (-a);
+    const wrong = [plus, '1/(' + fs + ')', lin([[a, 'x'], [-b, '']]), '(x − ' + Math.abs(a) + ')/' + Math.abs(b)];
+    return {
+      q: [QE('f : ℝ → ℝ, f(x) = ' + fs + ' is bijective. Find f⁻¹(x).')],
+      p: choiceOf(r, right, wrong, good => (good ? 'حل `y = ' + fs + '` لـ `x`، بعدين بدّل الحرف `y` بـ `x`.' : 'حل `y = ' + fs + '` لـ `x` خطوة خطوة. وتأكد: `f(f⁻¹(x))` لازم يرجع `x`.')),
+      sol: [QE('y = ' + fs + '\n' + lin([[a, 'x']]) + ' = y ' + (b < 0 ? '+ ' + (-b) : '− ' + b) + '\nx = ' + (a > 0 ? '(y ' + (b < 0 ? '+ ' + (-b) : '− ' + b) + ')/' + a : '(' + fmtN(b) + ' − y)/' + (-a)) + '\nf⁻¹(x) = ' + right)]
+    };
+  }
+  const a = pk(r, [2, 3, 4, 5]), c = pk(r, [1, 2, 3, 4, -1, -2]);
+  const dc = lin([[1, 'x'], [-c, '']]), da = lin([[1, 'x'], [-a, '']]);
+  const fs = a + 'x/(' + dc + ')', right = lin([[c, 'x']]) + '/(' + da + ')';
+  const wrong = [fs, lin([[c, 'x']]) + '/(' + lin([[1, 'x'], [a, '']]) + ')', '(' + dc + ')/(' + a + 'x)', a + 'x/(' + da + ')'];
+  return {
+    q: [QE('f : ℝ − {' + fmtN(c) + '} → ℝ − {' + a + '}, f(x) = ' + fs + ', is bijective. Find f⁻¹(x).')],
+    p: choiceOf(r, right, wrong, good => (good ? 'اضرب في المقام، جمّع حدود `x`، وطلّعها عامل مشترك.' : 'حل `y = ' + fs + '` لـ `x`: اضرب في المقام أول. وانتبه: `f⁻¹(x)` مو `1/f(x)`.')),
+    sol: [QE('y(' + dc + ') = ' + a + 'x\nxy ' + (c < 0 ? '+ ' + (-c) : '− ' + c) + 'y = ' + a + 'x\nxy − ' + a + 'x = ' + lin([[c, 'y']]) + '\nx(y − ' + a + ') = ' + lin([[c, 'y']]) + '\nx = ' + lin([[c, 'y']]) + '/(y − ' + a + ')\nf⁻¹(x) = ' + right)]
+  };
+} };
+G.perm = { make(r) {
+  const n = pk(r, [3, 4, 4, 5]), N = range(1, n);
+  const al = shuffleR(r, N), be = shuffleR(r, N), inv = r() < 0.4;
+  const row = (nm, p) => [nm, ...p.map(String)];
+  const tbl = { t: { head: ['x', ...N.map(String)], rows: [row('α(x)', al), row('β(x)', be)] } };
+  if (inv) {
+    const ai = N.map(y => al.indexOf(y) + 1);
+    return {
+      q: [QE('α and β are permutations of {' + N.join(', ') + '}:'), tbl, QE('Find α⁻¹.')],
+      p: { w: 'num', f: N.map(x => ({ l: 'α⁻¹(' + x + ') =', ans: ai[x - 1] })) },
+      sol: [QE(N.map(x => 'α(' + ai[x - 1] + ') = ' + x + '  ⟹  α⁻¹(' + x + ') = ' + ai[x - 1]).join('\n')), QA('اقلب الأسهم: دوّر الرقم في صف `α(x)`، واكتب اللي فوقه.')]
+    };
+  }
+  const ab = N.map(x => al[be[x - 1] - 1]);
+  return {
+    q: [QE('α and β are permutations of {' + N.join(', ') + '}:'), tbl, QE('Find α ∘ β.')],
+    p: { w: 'num', f: N.map(x => ({ l: '(α ∘ β)(' + x + ') =', ans: ab[x - 1] })) },
+    sol: [QE(N.map(x => '(α ∘ β)(' + x + ') = α(β(' + x + ')) = α(' + be[x - 1] + ') = ' + ab[x - 1]).join('\n')), QA('`α ∘ β` معناها `β` أول: خذ `β(x)` من صفها، بعدين دوّره في الصف العلوي وانزل لـ `α`.')]
+  };
+} };
+
 function gst(name) {
   let g = S.gen[name];
   if (!isObj(g) || !(g.seed > 0)) g = S.gen[name] = { seed: 1 + Math.floor(Math.random() * 999983), right: 0, solved: 0 };
@@ -826,9 +1157,11 @@ function genPart(name) {
   }
   return PARTS[k];
 }
-D.gen = (name, seed) => G[name].make(rng(seed));
-D.genSeed = name => gst(name).seed;
-D.genNames = () => Object.keys(G);
+for (const c of CHS) {
+  c.D.gen = (name, seed) => G[name].make(rng(seed));
+  c.D.genSeed = name => withCh(c, () => gst(name).seed);
+  c.D.genNames = () => Object.keys(G);
+}
 
 
 /* ---------- parts, items, steps ---------- */
@@ -931,26 +1264,27 @@ function planTimes() {
 function planRow(o) {
   const b = o.b, time = `<p class="tt">${clock(o.start)}</p>`;
   if (b.brk) return `<li class="tli brk">${time}<div class="tb"><h3>${ar('استراحة `' + b.mins + '` دقايق')}</h3><p>${ar(b.a)}</p></div></li>`;
-  if (b.rev) return `<li class="tli">${time}<div class="tb"><p class="tn">${ar('`' + b.mins + '` دقيقة')}</p><h3>${ar(b.t)}</h3><p>${ar(b.a)}</p><a class="btn" href="#sheet">افتح الملخص</a></div></li>`;
+  if (b.rev) return `<li class="tli">${time}<div class="tb"><p class="tn">${ar('`' + b.mins + '` دقيقة')}</p><h3>${ar(b.t)}</h3><p>${ar(b.a)}</p><a class="btn" href="${H('sheet')}">افتح الملخص</a></div></li>`;
   const M = D.META[b.L], L = LES(b.L), tn = `<p class="tn">${ar('الدرس `' + M.n + '` · `' + M.mins + '` دقيقة')}`;
   if (!L) return `<li class="tli soon">${time}<div class="tb">${tn}</p><h3>${ar(M.t)}</h3><p>${ar(M.sub)}</p><p class="soonl">قيد التجهيز، ينزل هنا بعد شوي.</p></div></li>`;
   const s = lessonStats(L);
-  return `<li class="tli${s.fin ? ' done' : ''}">${time}<div class="tb">${tn}${s.fin ? OKMARK : ''}</p><h3><a href="#lesson-${M.n}">${ar(M.t)}</a></h3><p>${ar(M.sub)}</p>${b.star ? `<p class="flag">${ar(b.star)}</p>` : ''}<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('قريت `' + s.rev + '` من `' + s.tot + '` خطوة.')}</p></div></li>`;
+  return `<li class="tli${s.fin ? ' done' : ''}">${time}<div class="tb">${tn}${s.fin ? OKMARK : ''}</p><h3><a href="${H('lesson-' + M.n)}">${ar(M.t)}</a></h3><p>${ar(M.sub)}</p>${b.star ? `<p class="flag">${ar(b.star)}</p>` : ''}<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('قريت `' + s.rev + '` من `' + s.tot + '` خطوة.')}</p></div></li>`;
 }
 function viewPlan() {
   const T = planTimes(), t0 = S.plan.t0, last = T[T.length - 1], end = last.start + last.mins * 60000;
   const nx = LOADED().find(L => !lessonStats(L).fin);
-  let h = `<section class="hero"><div class="in"><p class="eyebrow">${ar('رياضيات `131` · الفصل `9`: علاقات التكافؤ')}</p><h1>${ar('تخلص الفصل `9` الليلة')}</h1>`;
-  h += `<p class="lead">${ar('سبع دروس تبدأ من الصفر. كل درس يمشي معك خطوة خطوة: فكرة، بعدها سؤال صغير، بعدها طريقة الحل ومثال محلول، وتمارين تتصحح فوراً، وآخر شي أسئلة الاختبارات السابقة على نفس الدرس.')}</p>`;
+  const I = INFO();
+  let h = `<section class="hero"><div class="in"><p class="eyebrow">${ar(I.eyebrow)}</p><h1>${ar(I.h1)}</h1>`;
+  h += `<p class="lead">${ar(I.lead)}</p>`;
   if (t0) h += `<p class="started">${ar('بديت الساعة')} ${clock(t0)}${ar('، والخطة تخلص تقريباً')} ${clock(end)}.</p>`;
   h += '<div class="row">';
   if (!t0) h += `<button type="button" class="btn big on" data-act="plan" data-fk="plan">ابدأ الخطة الحين</button>`;
-  if (nx) h += `<a class="btn big ${t0 ? 'on' : 'line'}" href="#lesson-${nx.n}">${ar((revOf(nx) > 1 ? 'كمّل' : 'افتح') + ' الدرس `' + nx.n + '`')}</a>`;
+  if (nx) h += `<a class="btn big ${t0 ? 'on' : 'line'}" href="${H('lesson-' + nx.n)}">${ar((revOf(nx) > 1 ? 'كمّل' : 'افتح') + ' الدرس `' + nx.n + '`')}</a>`;
   h += `</div>${countdown()}</div></section>`;
-  h += `<section class="wrap"><h2>${t0 ? 'خطتك الليلة' : 'الخطة لو بديت الحين'}</h2><ol class="tl">${T.map(planRow).join('')}</ol>`;
+  h += `<section class="wrap"><h2>${t0 ? ar(I.mine) : 'الخطة لو بديت الحين'}</h2><ol class="tl">${T.map(planRow).join('')}</ol>`;
   if (t0) h += `<p class="sub">${ar('تأخرت أو تقدمت؟')} <button type="button" class="link" data-act="plan" data-fk="plan">احسب الأوقات من الحين</button></p>`;
-  h += `</section><section class="wrap more2"><div class="card"><h3>اختبار تجريبي</h3><p>${ar('`8` أسئلة، `16` درجة، `40` دقيقة، بأسلوب نهائي `1447`. خلّه لبكرة الصبح بعد ما تخلص الدروس.')}</p><a class="btn" href="#test">افتح الاختبار</a></div>`;
-  h += `<div class="card"><h3>ملخص ليلة الاختبار</h3><p>${ar('الفصل كله في صفحة: التعاريف، قوالب البرهان، والفخاخ.')}</p><a class="btn" href="#sheet">افتح الملخص</a></div></section>`;
+  h += `</section><section class="wrap more2"><div class="card"><h3>اختبار تجريبي</h3><p>${ar(I.testCard)}</p><a class="btn" href="${H('test')}">افتح الاختبار</a></div>`;
+  h += `<div class="card"><h3>ملخص ليلة الاختبار</h3><p>${ar(I.sheetCard)}</p><a class="btn" href="${H('sheet')}">افتح الملخص</a></div></section>`;
   h += `<section class="wrap"><p class="sub">${ar('تقدمك ينحفظ في هذا الجهاز بس.')} <button type="button" class="link" data-act="reset" data-fk="reset">امسح تقدمي</button></p></section>`;
   return h;
 }
@@ -958,18 +1292,20 @@ function moreHTML(L) {
   const s = lessonStats(L);
   if (!s.fin) return `<button type="button" class="btn pri big" data-act="more" data-l="${L.n}" data-fk="more">كمّل</button><p class="sub">${ar('الخطوة `' + s.rev + '` من `' + s.tot + '`')} · <button type="button" class="link" data-act="showall" data-l="${L.n}" data-fk="showall">اعرض الدرس كامل</button></p>`;
   const nx = LES(L.n + 1);
-  return `<div class="fin"><h2>${ar('خلصت الدرس `' + L.n + '`')}</h2><p>${ar('ارجع لأي تمرين ما حليته، وبعدها كمّل.')}</p><div class="row">${nx ? `<a class="btn pri big" href="#lesson-${nx.n}">${ar('الدرس الجاي: ' + nx.t)}</a>` : `<a class="btn pri big" href="#plan">ارجع للخطة</a>`}</div></div>`;
+  return `<div class="fin"><h2>${ar('خلصت الدرس `' + L.n + '`')}</h2><p>${ar('ارجع لأي تمرين ما حليته، وبعدها كمّل.')}</p><div class="row">${nx ? `<a class="btn pri big" href="${H('lesson-' + nx.n)}">${ar('الدرس الجاي: ' + nx.t)}</a>` : `<a class="btn pri big" href="${H('plan')}">ارجع للخطة</a>`}</div></div>`;
 }
 function viewLesson(L) {
-  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><p class="lno">${ar('الدرس `' + L.n + '`' + (L.sec ? ' · القسم `' + L.sec + '`' : '') + ' · `' + L.mins + '` دقيقة')}</p><h1>${ar(L.t)}</h1>`;
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><p class="lno">${ar('الدرس `' + L.n + '`' + (L.sec ? ' · القسم `' + L.sec + '`' : '') + ' · `' + L.mins + '` دقيقة')}</p><h1>${ar(L.t)}</h1>`;
   h += `<div class="goal"><p class="lbl">بنهاية الدرس تقدر:</p><ul>${L.goal.map(g => `<li>${ar(g)}</li>`).join('')}</ul></div><div data-prog="${L.n}">${progHTML(L)}</div></div></header>`;
   h += `<div class="wrap"><div class="steps" data-steps="${L.n}">${L.steps.slice(0, revOf(L)).map(stepHTML).join('')}</div><div class="more" data-more="${L.n}">${moreHTML(L)}</div></div>`;
   return h;
 }
 function viewSoon(n) {
   const M = D.META[n];
-  return `<section class="wrap"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>${ar(M ? M.t : 'الدرس')}</h1><p>${ar('هذا الدرس قيد التجهيز، وبينزل هنا بعد شوي. ابدأ باللي قبله.')}</p><a class="btn pri" href="#plan">ارجع للخطة</a></section>`;
+  return `<section class="wrap"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>${ar(M ? M.t : 'الدرس')}</h1><p>${ar('هذا الدرس قيد التجهيز، وبينزل هنا بعد شوي. ابدأ باللي قبله.')}</p><a class="btn pri" href="${H('plan')}">ارجع للخطة</a></section>`;
 }
+const testTotal = () => D.TEST.reduce((t, x) => t + x.parts.reduce((a, p) => a + p.mk, 0), 0);
+const testMins = () => INFO().mins || 40;
 function scoreTest() {
   let tot = 0;
   const per = D.TEST.map(x => {
@@ -982,24 +1318,28 @@ function scoreTest() {
 }
 function resultHTML() {
   const { tot, per } = scoreTest();
-  const rows = per.map((r, i) => `<tr><td>${m(i + 1)}</td><td>${m(fmtS(r.sc) + ' / ' + r.mk)}</td><td>${r.sc < r.mk - 1e-9 ? `<a href="#lesson-${r.x.l}">${ar('راجع الدرس `' + r.x.l + '`')}</a>` : OKMARK}</td></tr>`).join('');
-  return `<h2 tabindex="-1" data-reshead>نتيجتك</h2><p class="score">${m(fmtS(tot))} <span class="sub">من</span> ${m(16)}</p>
+  const rows = per.map((r, i) => `<tr><td>${m(i + 1)}</td><td>${m(fmtS(r.sc) + ' / ' + r.mk)}</td><td>${r.sc < r.mk - 1e-9 ? `<a href="${H('lesson-' + r.x.l)}">${ar('راجع الدرس `' + r.x.l + '`')}</a>` : OKMARK}</td></tr>`).join('');
+  return `<h2 tabindex="-1" data-reshead>نتيجتك</h2><p class="score">${m(fmtS(tot))} <span class="sub">من</span> ${m(testTotal())}</p>
 <p class="sub">${ar('أسئلة البرهان تتصحح بنفسك: تحت كل سؤال منها نموذج، علّم النقاط اللي في حلك، والدرجة تتحدث مباشرة.')}</p>
 <div class="tw"><table class="res"><thead><tr><th scope="col">السؤال</th><th scope="col">درجتك</th><th scope="col">المراجعة</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function timerTxt() {
-  const left = Math.max(0, 40 * 60 - Math.floor((Date.now() - S.test.t0) / 1000));
+  const left = Math.max(0, testMins() * 60 - Math.floor((Date.now() - S.test.t0) / 1000));
   if (!left) return ar('انتهى الوقت. سلّم الحين.');
   return ar('الوقت الباقي: `' + String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0') + '`');
 }
 function timerHTML() {
   if (S.test.sub) return '';
-  if (!S.test.t0) return `<div class="row"><button type="button" class="btn" data-act="timer" data-fk="timer">ابدأ المؤقت: ${m(40)} دقيقة</button></div>`;
+  if (!S.test.t0) return `<div class="row"><button type="button" class="btn" data-act="timer" data-fk="timer">ابدأ المؤقت: ${m(testMins())} دقيقة</button></div>`;
   return `<div class="row"><span class="timer" data-timer>${timerTxt()}</span><button type="button" class="btn ghost" data-act="timer" data-fk="timer">أوقف المؤقت</button></div>`;
 }
+function viewEmpty(h1) {
+  return `<section class="wrap"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>${h1}</h1><p>${ar('قيد التجهيز، وبينزل هنا بعد ما تخلص الدروس. ابدأ بالدروس من الخطة.')}</p><a class="btn pri" href="${H('plan')}">ارجع للخطة</a></section>`;
+}
 function viewTest() {
+  if (!D.TEST.length) return viewEmpty('اختبار تجريبي');
   const sub = S.test.sub;
-  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>اختبار تجريبي</h1><p class="lead">${ar('`8` أسئلة، `16` درجة، `40` دقيقة. بأسلوب نهائي `1447`، وكل أسئلته جديدة.')}</p>`;
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>اختبار تجريبي</h1><p class="lead">${ar(INFO().testLead)}</p>`;
   if (!sub) h += `<p class="sub">${ar('ما فيه تصحيح فوري هنا. جاوب كل الأسئلة، وبعدين اضغط «سلّم الاختبار» تحت. أسئلة البرهان تكتبها على ورقة.')}</p>`;
   h += timerHTML() + '</div></header><div class="wrap">';
   if (sub) h += `<section class="card result" data-res>${resultHTML()}</section>`;
@@ -1011,14 +1351,21 @@ function viewTest() {
   return h;
 }
 function viewSheet() {
-  return `<header class="lhead"><div class="in"><p class="crumb"><a href="#plan">خطة الليلة</a></p><h1>ملخص ليلة الاختبار</h1><p class="lead">${ar('الفصل كله في صفحة وحدة. التعاريف بالإنجليزي مثل ما تجي في الاختبار.')}</p></div></header><div class="wrap">${D.SHEET.map(s => `<section class="card"><h2>${ar(s.h)}</h2>${blocks(s.b)}</section>`).join('')}<div class="row"><a class="btn pri" href="#test">الاختبار التجريبي</a><a class="btn" href="#plan">خطة الليلة</a></div></div>`;
+  if (!D.SHEET.length) return viewEmpty('ملخص ليلة الاختبار');
+  return `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>ملخص ليلة الاختبار</h1><p class="lead">${ar('الفصل كله في صفحة وحدة. التعاريف بالإنجليزي مثل ما تجي في الاختبار.')}</p></div></header><div class="wrap">${D.SHEET.map(s => `<section class="card"><h2>${ar(s.h)}</h2>${blocks(s.b)}</section>`).join('')}<div class="row"><a class="btn pri" href="${H('test')}">الاختبار التجريبي</a><a class="btn" href="${H('plan')}">${ar(INFO().crumb)}</a></div></div>`;
 }
 
 /* ---------- render ---------- */
 function bars(root) { (root || document).querySelectorAll('[data-pct]').forEach(el => { el.style.width = el.dataset.pct + '%'; }); }
 function renderTop() {
+  const top = document.querySelector('.top');
+  if (!top) return;
   const cur = view.startsWith('lesson-') ? 'plan' : view;
-  document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const tab = (v, lab) => `<a href="${H(v)}"${v === cur ? ' aria-current="page"' : ''}>${lab}</a>`;
+  const chs = CHS.map(c => `<a class="chb" href="#${c.pre}plan"${c === CH ? ' aria-current="true"' : ''} aria-label="الفصل ${c.n}">${m(c.n)}</a>`).join('');
+  top.innerHTML = `<div class="chs" role="group" aria-label="اختر الفصل"><span class="chl">الفصل</span>${chs}</div><div class="tabs">${tab('plan', 'الخطة')}${tab('test', 'اختبار<span class="xw"> تجريبي</span>')}${tab('sheet', 'الملخص')}</div>`;
+  const t = INFO().title;
+  if (t) document.title = plain(t);
 }
 function render() {
   const main = document.getElementById('main');
@@ -1029,10 +1376,21 @@ function render() {
   renderTop();
   bars(main);
 }
+function lastCh() {
+  let n = null;
+  try { n = localStorage.getItem(LASTKEY); } catch (e) { /* storage blocked */ }
+  return CHS.find(c => String(c.n) === n) || CHS[CHS.length - 1];
+}
 function route() {
   const h = location.hash.slice(1);
-  const v = VIEWS.includes(h) ? h : 'plan';
-  const changed = v !== view;
+  let c = CHS.find(x => x.pre && h.startsWith(x.pre)), v;
+  if (c) v = h.slice(c.pre.length);
+  else if (h) { c = CHS.find(x => !x.pre) || CHS[0]; v = h; }
+  else { c = lastCh(); v = 'plan'; }
+  if (!c.views.includes(v)) v = 'plan';
+  const changed = v !== view || c !== CH;
+  useCh(c);
+  try { localStorage.setItem(LASTKEY, String(c.n)); } catch (e) { /* storage blocked */ }
   view = v;
   render();
   setupTimer();
@@ -1157,6 +1515,7 @@ function onClick(e) {
       if (P.p.w === 'builder') { s.r[s.t] = []; s.ok[s.t] = false; }
       else if (P.p.w === 'order') s.seq = [];
       else if (P.p.w === 'groups') s.g = {};
+      else if (P.p.w === 'fmap') s.m = {};
       s.fb = null; save(); rerenderPart(k, fk);
       break;
     }
@@ -1167,6 +1526,7 @@ function onClick(e) {
       break;
     }
     case 'tgt': s.t = +t.dataset.i; s.fb = null; save(); rerenderPart(k, fk); break;
+    case 'fm': { const a2 = t.dataset.a, b2 = t.dataset.b; if (s.m[a2] === b2) delete s.m[a2]; else s.m[a2] = b2; s.fb = null; save(); rerenderPart(k, fk); break; }
     case 'opt': {
       const P = PARTS[k];
       s.v = +t.dataset.i;
@@ -1198,7 +1558,7 @@ function onClick(e) {
     }
     case 'retest': S.test = { a: {}, sub: false, t0: 0 }; save(); render(); window.scrollTo(0, 0); break;
     case 'reset':
-      if (t.dataset.arm === '1') { S = DEF(); save(); render(); focusFk('reset'); }
+      if (t.dataset.arm === '1') { S = CH.S = DEF(); save(); render(); focusFk('reset'); }
       else {
         t.dataset.arm = '1'; t.textContent = 'متأكد؟ اضغط مرة ثانية';
         setTimeout(() => { if (t.isConnected) { t.dataset.arm = ''; t.textContent = 'امسح تقدمي'; } }, 4000);
@@ -1247,8 +1607,15 @@ function onKey(e) {
 
 /* ---------- boot ---------- */
 function start(data) {
-  S = restore(data && data.S ? data.S : load());
-  index();
+  const SS = data && isObj(data.SS) ? data.SS : {};
+  for (const c of CHS) {
+    c.S = restore(SS[c.n] || (c.n === 9 && data && data.S) || load(c.key));
+    c.PARTS = {}; c.WK = {};
+    useCh(c);
+    index();
+    c.views = ['plan', ...D.META.map(M => 'lesson-' + M.n), 'test', 'sheet'];
+  }
+  useCh(CHS[0]);
   if (window.__ch9off) window.__ch9off();
   document.addEventListener('click', onClick);
   document.addEventListener('change', onChange);
@@ -1266,7 +1633,7 @@ function start(data) {
   view = '';
   route();
 }
-window.claude?.hot?.snapshot?.(() => ({ S }));
+window.claude?.hot?.snapshot?.(() => ({ SS: Object.fromEntries(CHS.map(c => [c.n, c.S])) }));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
 }

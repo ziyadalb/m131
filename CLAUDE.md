@@ -10,8 +10,9 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 
 ## Repo contents
 - `Math 131 syllabus.pdf`, `Foundations of Mathematics(List of Exersices).pdf`: syllabus and the recommended exercise list.
-- `ch05_slides_0.pdf`, `ch06_slides_0.pdf`, `ch09_slides_0.pdf`: lecture slides.
+- `ch05_slides_0.pdf`, `ch06_slides_0.pdf`, `ch09_slides_0.pdf`, `ch10_slides_0.pdf`: lecture slides.
 - `IMG_3809.jpeg` … `IMG_3813.jpeg`: textbook exercise pages for sections 9.1–9.5, in order (`IMG_3812` is 9.4). The 9.6 page is missing.
+- `IMG_3832.jpeg` … `IMG_3838.jpeg`: textbook exercise pages for Chapter 10: `IMG_3832` 10.1–10.17, `IMG_3833` 10.18–10.29, `IMG_3834.png` page 262 (Result 10.10) and 10.30–10.36, `IMG_3835` 10.30–10.36, `IMG_3837` 10.37–10.48, `IMG_3838` 10.49–10.62.
 - `IMG_3296.jpeg`: this semester's Midterm 2 (Nov 2026; proofs and induction, no Chapter 9).
 - Past exams. Term codes in the file names: 452 = 1445 sem 2, 461 = 1446 sem 1, 462 = 1446 sem 2, 471 = 1447 sem 1. The Arabic-named files are 1445 sem 1. `Final 443` is from 1443.
   - Duplicates: `*_461_5567.pdf` are identical to `*_461_3834.pdf`.
@@ -30,19 +31,28 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - Chapter 9 (Equivalence Relations): `analysis/ch09/ch09_analysis.md` (three rounds: inventory, detailed study with all plan exercises solved, verification/frequency/predictions), `analysis/ch09/ch09_exam_questions.csv` (50 exam items), `analysis/ch09/ch09_checks.py` (140 brute-force checks; run `python3 ch09_checks.py`).
   - Teaching plan: `analysis/ch09/ch09_teaching_plan.md` (three design rounds: diagnosis, lesson design with chosen worked examples and practice, beginner walk-through review). It plans 6 lessons, 20 worked examples, 21 practice items and a mock test, and maps all 56 plan exercises.
   - Teaching method v2: `analysis/ch09/ch09_teaching_v2.md`, written after the user found v1's explanations too thin, its design odd and its practice too short. Three rounds: diagnosis, the new method (start from zero, one idea per step), and a plan to finish the chapter in one evening plus the design system. Its last section records the later addition of the textbook plan exercises to the lessons.
-  - Interactive site, version 2 (the user chose this format): `site/ch09/`.
-    - `index.html` and `style.css` hold the shell.
-    - `app.js` is the engine: plan view with clock times, lessons revealed one step at a time, widgets, random generators, answer checking, and progress in localStorage under key `m131-ch09-v2`.
-    - `content.js` holds the lesson list (`META`), tonight's plan (`PLAN`), the mock test (16 marks) and the summary sheet.
-    - `lesson0.js` … `lesson6.js` hold one lesson each. Step kinds: idea, check, method, worked, try, book, exam, gen, sum. Lesson 0 covers prerequisites; lessons 1–6 cover sections 9.1–9.6. Each lesson ends with its past exam questions.
-    - `book` steps («تمارين الكتاب», shown just before the past exam questions) hold every textbook plan exercise of that section, one item per exercise. Each item has `src: 'تمرين `9.xx`'`, with « · مهم للاختبار» added on exam-type ones. Lesson 1 already had 9.1, 9.5, 9.7, 9.8 in earlier steps. Lesson 6 has none yet.
-    - v1's design notes are in `analysis/ch09/ch09_site_design.md`.
-    - Published as the artifact «علاقات التكافؤ من الصفر»: https://claude.ai/artifact/UMavBQVvFm4qrx6kscmx9n (slug `dd868570-3682-4e2b-a53b-d1a248d7a049`). To republish: get the live version with `get_artifact`, call `list_files`, then `publish_files` with the changed files. `index.html` must load every lesson file, between `content.js` and `app.js`.
-    - Bidi rule for content: Arabic strings wrap every number, Latin letter and math symbol in backticks (rendered as LTR `<bdi>`); English and proofs go in `E()` blocks. Short feedback must not start with «صح», since the engine already adds it.
-    - Tests: `node site/ch09/test_site.js [screenshot-dir]`. It uses Playwright and runs about 39,200 checks; run it after every content change. It checks:
-      - static bidi rules on all content and on 200 seeds of each random generator, and unique ids;
-      - every lesson stepped through with «كمّل», every worked example opened, every exercise answered wrong then right, and random practice solved for 3 rounds;
-      - 100% progress per lesson, and the plan view;
-      - the mock test: 0 when empty, 16/16 when full;
-      - a DOM bidi scan, no sideways scroll at 360/390 px, and the top bar fitting at 360/1280 px.
-  - Still missing: statements of exercises 9.54–9.61 (section 9.6). When the user uploads that page, add them to the analysis, to `ch09_checks.py`, and as a `book` step in `lesson6.js`.
+- Chapter 10 (Functions): `analysis/ch10/ch10_rounds.md`, three rounds in Arabic written before the Ch10 lessons: (1) chapter map, the exam items and predictions for the 1448 final; (2) proof templates T1–T10 in English, traps, and verified solutions to every plan exercise; (3) lesson design, new site widgets, the mock test, and how Ch10 joins the site. `analysis/ch10/ch10_exam_questions.csv` (45 exam items), `analysis/ch10/ch10_checks.py` (7,437 brute-force checks; run `python3 ch10_checks.py`).
+
+## Interactive site: `site/ch09/` (Chapters 9 and 10)
+The user chose this format (v2). One page holds both chapters; the «الفصل» switch in the top bar picks one.
+- `index.html` and `style.css` hold the shell. `index.html` loads `content.js`, `lesson0.js` … `lesson6.js`, `c10.js`, `c10l0.js` … `c10l6.js`, and `app.js` last. A chapter's data file must load before its lessons.
+- `app.js` is the engine: plan view with clock times, lessons revealed one step at a time, widgets, random generators, answer checking, progress in localStorage.
+  - Chapters are registered in `CHS`. Ch9: `window.CH9`, key `m131-ch09-v2`, links `#plan`, `#lesson-N`, `#test`, `#sheet` (unchanged from before Ch10). Ch10: `window.CH10`, key `m131-ch10-v1`, the same links with prefix `c10-`. An empty hash opens the last chapter used (key `m131-last-ch`).
+  - Per-chapter texts (title, headings, card texts, test minutes) come from each chapter's `INFO`. An empty `TEST` or `SHEET`, or a lesson not loaded yet, shows a «قيد التجهيز» page.
+  - Added for Ch10: the `fmap` widget (build a function by clicking a grid; target `exact`, `want: [one-to-one, onto]` or `any`), the `{k:'fn'}` figure (arrow diagrams, up to three columns, `hot` highlighting), and `props` with `pn: 'fn'` (one-to-one, onto).
+- Chapter 9: `content.js` (`META`, tonight's `PLAN`, the mock test of 16 marks, the summary sheet, `INFO`) and `lesson0.js` … `lesson6.js`. Lesson 0 covers prerequisites; lessons 1–6 cover sections 9.1–9.6.
+- Chapter 10: `c10.js` (the same parts) and `c10l0.js` … `c10l6.js`. Lesson 0 covers tools (evaluating, intervals, solving for x); lessons 1–2 cover 10.1 (functions, images and inverse images); lesson 3 covers 10.2, 4 covers 10.3, 5 covers 10.4, 6 covers 10.5. Lesson plans and the mock test plan are in round 3 of `ch10_rounds.md`.
+- Step kinds: idea, check, method, worked, try, book, exam, gen, sum. Each lesson ends with its past exam questions.
+- `book` steps («تمارين الكتاب», shown just before the past exam questions) hold every textbook plan exercise of that section, one item per exercise. Each item has `src: 'تمرين `9.xx`'` (or `10.xx`), with « · مهم للاختبار» added on exam-type ones. Ch9 lesson 1 already had 9.1, 9.5, 9.7, 9.8 in earlier steps; Ch9 lesson 6 has none yet.
+- v1's design notes are in `analysis/ch09/ch09_site_design.md`.
+- Artifact «علاقات التكافؤ والدوال من الصفر»: https://claude.ai/artifact/UMavBQVvFm4qrx6kscmx9n (slug `dd868570-3682-4e2b-a53b-d1a248d7a049`). To update it: get the live version with `get_artifact`, call `list_files`, then `publish_files` with the changed files.
+- Bidi rule for content: Arabic strings wrap every number, Latin letter and math symbol in backticks (rendered as LTR `<bdi>`); English and proofs go in `E()` blocks. Short feedback must not start with «صح», since the engine already adds it. A key holding Latin text must not be one the test checks as Arabic (the function name is `fn`, because `f` is the num widget's fields).
+- Tests: `node site/ch09/test_site.js [screenshot-dir]`. It uses Playwright and runs about 74,600 checks (with Ch10 lessons 0–2); run it after every content change. For each chapter it checks:
+  - static bidi rules on all content and on 200 seeds of each random generator, unique ids, and that each generator's choices are valid;
+  - every lesson stepped through with «كمّل», every worked example opened, every exercise answered wrong then right, and random practice solved for 3 rounds;
+  - 100% progress per lesson, progress kept after a reload, and the plan view;
+  - the mock test: 0 when empty, full marks when full;
+  - a DOM bidi scan, no sideways scroll at 360/390 px, and the top bar fitting at 360/1280 px;
+  - switching chapters, and the last chapter reopening on a reload.
+- Status (17 Dec 2026): Ch10 lessons 0–2 are live. Lessons 3–6, the mock test and the summary sheet are being written; until then they show «قيد التجهيز».
+- Still missing: statements of exercises 9.54–9.61 (section 9.6). When the user uploads that page, add them to `analysis/ch09/ch09_analysis.md`, to `ch09_checks.py`, and as a `book` step in `lesson6.js`.
