@@ -108,7 +108,8 @@ window.CH10.LESSONS[1] = { steps: [
   { k: 'book', h: 'تمارين الخطة لقسم `10.1`', b: [A('التمرين `10.1` حليته فوق. هذي الباقية بنفس أرقامها في الكتاب. والتمارين `10.10` إلى `10.12` في الدرس الجاي.')], items: [
     { id: 'k2', src: 'تمرين `10.2`', q: [E('Let A = {1, 2, 3} and B = {a, b, c, d}. Give an example of a relation R from A to B containing exactly three elements such that R is not a function from A to B. Explain why R is not a function.'),
       A('أي واحد من هذي مثال صحيح؟')],
-      p: { w: 'choice', opts: [{ e: 'R = {(1, a), (2, b), (3, c)}' }, { e: 'R = {(1, a), (1, b), (2, c)}' }, { e: 'R = {(1, a), (2, a), (3, a)}' }], ok: 1,
+      xq: [E('Let A = {1, 2, 3} and B = {a, b, c, d}. Give an example of a relation R from A to B containing exactly three elements such that R is not a function from A to B. Explain why R is not a function.')],
+      p: { w: 'choice', xl: 0, xany: 'مثالك ممكن يختلف: أي `R` فيها ثلاث أزواج وعنصر من `A` يطلع فيها مرتين يصلح، لأن وقتها فيه عنصر ثاني ما له صورة.', opts: [{ e: 'R = {(1, a), (2, b), (3, c)}' }, { e: 'R = {(1, a), (1, b), (2, c)}' }, { e: 'R = {(1, a), (2, a), (3, a)}' }], ok: 1,
         why: ['هذي دالة: كل عنصر له صورة وحدة.', '`1` له صورتين، و `3` ما له صورة.', 'هذي دالة ثابتة: كل عنصر له صورة وحدة.'] },
       sol: [E('R = {(1, a), (1, b), (2, c)} is not a function: 1 has two images (a and b), and 3 has no image.')] },
     { id: 'k3', src: 'تمرين `10.3`', q: [E('Let A be a nonempty set. If R is a relation from A to A that is both an equivalence relation and a function, then what familiar function is R? Justify your answer.')],

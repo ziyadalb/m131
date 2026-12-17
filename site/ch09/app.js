@@ -5,13 +5,17 @@
    and one file per lesson (lesson0.js ... lesson6.js, c10l0.js ... c10l6.js) that sets LESSONS[n] = { steps: [...] }.
    Chapter 9 keeps its old links (#plan, #lesson-3) and its saved progress; chapter 10 uses #c10-plan, #c10-lesson-3.
    Bidi rule: Arabic strings mark every number, English word or symbol with backticks;
-   ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes. */
+   ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes.
+   Two ways to practise, chosen per chapter («التمارين: اكتب بيدك / اختر من خيارات»):
+   choice mode (c) is the original; write mode (x) hides the options of choice, multi, props, fill and order parts:
+   you write the answer on paper, press «قارن», then grade yourself (صح / ناقص / غلط). Each mode keeps its own progress:
+   the choice store stays under key, the write store under key + '-x'. Chapter 9 starts in write mode (xm). */
 const CHS = [
-  { n: 9, D: window.CH9, key: 'm131-ch09-v2', pre: '' },
+  { n: 9, D: window.CH9, key: 'm131-ch09-v2', pre: '', xm: 1 },
   { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-', shuf: 1 }
 ].filter(c => c.D);
 const LASTKEY = 'm131-last-ch';
-let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre, SHUF = !!CH.shuf;
+let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre, SHUF = !!CH.shuf, XM = false;
 let PARTS = {}, WK = {};
 const H = v => '#' + PRE + v;
 const PROPN = ['انعكاسية', 'تناظرية', 'متعدية'];
@@ -22,6 +26,14 @@ const PN = {
 const pnOf = p => (Array.isArray(p.pn) ? p.pn : PN[p.pn || 'rel']);
 const NEEDCHK = new Set(['props', 'builder', 'multi', 'num', 'fill', 'order', 'groups', 'fmap']);
 const CLEAR = new Set(['builder', 'order', 'groups', 'fmap']);
+/* write mode: these widgets become 'xw' (write, compare, grade yourself); the auto-checked ones keep their check
+   and gain «ما عرفت، اعرض الجواب» */
+const CONV = new Set(['choice', 'multi', 'props', 'fill', 'order']);
+const AUTO = new Set(['num', 'builder', 'groups', 'fmap']);
+const wOf = P => (XM && CONV.has(P.p.w) ? 'xw' : P.p.w);
+/* in write mode a proof is written, not completed or arranged: «كمّل البرهان» and «رتّب البرهان» read «اكتب البرهان» */
+const PROOFW = p => p.w === 'fill' || p.w === 'order';
+const toWrite = (s, parts) => (XM && s && parts.some(PROOFW) ? s.replace(/(^|[\s`(])(كمّل|رتّب)/g, '$1اكتب') : s);
 const KIND = { idea: 'فكرة', check: 'جرّب', method: 'طريقة الحل', worked: 'مثال محلول', try: 'تمارين', book: 'تمارين الكتاب', exam: 'من الاختبارات السابقة', gen: 'تمرين بلا نهاية', sum: 'الخلاصة' };
 
 const DEF = () => ({
@@ -31,9 +43,13 @@ const DEF = () => ({
   zn: { n: 6, op: '·', cell: null }
 });
 let S = DEF();
-CH.S = S;
 let view = '';
-function useCh(c) { CH = c; D = c.D; KEY = c.key; PRE = c.pre; SHUF = !!c.shuf; S = c.S; PARTS = c.PARTS; WK = c.WK; }
+function useCh(c) {
+  CH = c; D = c.D; PRE = c.pre; SHUF = !!c.shuf; PARTS = c.PARTS; WK = c.WK;
+  XM = c.mode === 'x'; KEY = c.key + (XM ? '-x' : '');
+  if (XM && !c.SX) c.SX = seedX(c);
+  S = XM ? c.SX : c.SC;
+}
 const withCh = (c, f) => { const keep = CH; useCh(c); try { return f(); } finally { useCh(keep); } };
 const INFO = () => D.INFO || {};
 let timerId = 0;
@@ -87,6 +103,22 @@ function restore(o) {
   }
   return s;
 }
+/* the write-mode store starts from the choice store's reading place (lessons stay open as far as you got);
+   exercises, worked examples, random practice and the mock test start fresh */
+function seedX(c) {
+  const s = DEF(), o = c.SC || DEF();
+  s.rev = { ...o.rev };
+  s.plan.t0 = o.plan.t0;
+  s.hero = { ...o.hero };
+  s.zn = { ...o.zn };
+  return s;
+}
+const MODEKEY = c => c.key + '-mode';
+function loadMode(c) {
+  let v = null;
+  try { v = localStorage.getItem(MODEKEY(c)); } catch (e) { /* storage blocked */ }
+  return v === 'x' || v === 'c' ? v : c.xm ? 'x' : 'c';
+}
 
 /* ---------- index (runs once per chapter, with that chapter selected) ---------- */
 const LES = n => D.LESSONS[n] || null;
@@ -110,28 +142,49 @@ function index() {
   });
   D.TEST.forEach(x => { x.uid = x.id; x.parts.forEach((p, i) => { PARTS[x.id + '.' + i] = { x, p, i, mode: 'x', k: x.id + '.' + i }; }); });
 }
+const boxOf = P => (P.mode === 'x' ? S.test.a : S.ws);
 function st(k) {
-  const P = PARTS[k];
-  const box = P.mode === 'x' ? S.test.a : S.ws;
+  const P = PARTS[k], w = wOf(P), box = boxOf(P);
   let s = box[k];
-  if (!s || s.w !== P.p.w) { s = W[P.p.w].init(P.p); s.w = P.p.w; box[k] = s; }
+  if (!s || s.w !== w) { s = W[w].init(P.p); s.w = w; box[k] = s; }
   return s;
 }
+/* the saved state of a part in the current mode, without creating one */
+const raw = k => { const P = PARTS[k], s = boxOf(P)[k]; return s && s.w === wOf(P) ? s : null; };
 function markDone(k) {
   const P = PARTS[k];
   if (P.mode === 'p') S.done[k] = 1;
   else if (P.mode === 'g') { const g = gst(P.x.gen); if (!g.solved) { g.solved = 1; g.right++; } }
 }
+function unDone(k) { if (PARTS[k].mode === 'p') delete S.done[k]; }
 const itemDone = x => x.parts.every((_, i) => S.done[x.uid + '.' + i]);
+/* write mode: a part is "open" once its answer may be seen (solved, compared or given up);
+   it is "to review" when you graded it below full marks, gave up, or revealed the answer of an auto-checked part */
+function partOpen(k) {
+  if (S.done[k]) return true;
+  const s = raw(k);
+  if (!s) return false;
+  if (s.w === 'xw') return !!s.sh;
+  if (s.w === 'self') return !!s.open;
+  return !!s.rv || (PARTS[k].mode === 'g' && !!s.fb && !!s.fb.ok);
+}
+function partRev(k) {
+  const s = raw(k);
+  if (!s || S.done[k]) return false;
+  return s.w === 'xw' ? !!s.sh && s.g != null && s.g < 1 : !!s.rv;
+}
+const itemRev = x => XM && !itemDone(x) && x.parts.some((_, i) => partRev(x.uid + '.' + i));
+const solOn = x => !XM || x.parts.every((_, i) => partOpen(x.uid + '.' + i));
 const revOf = L => Math.min(Math.max(S.rev[L.n] || 1, 1), L.steps.length);
 function lessonStats(L) {
-  let q = 0, qd = 0, e = 0, ed = 0;
+  let q = 0, qd = 0, e = 0, ed = 0, r = 0;
   L.steps.forEach(stp => stepItems(stp).forEach(x => {
     const d = itemDone(x);
+    if (!d && itemRev(x)) r++;
     if (x.ex) { e++; if (d) ed++; } else { q++; if (d) qd++; }
   }));
   const tot = L.steps.length, rev = revOf(L);
-  return { tot, rev, q, qd, e, ed, pct: Math.round(100 * rev / tot), fin: rev >= tot };
+  return { tot, rev, q, qd, e, ed, r, pct: Math.round(100 * rev / tot), fin: rev >= tot };
 }
 
 /* ---------- blocks ---------- */
@@ -683,6 +736,122 @@ W.self = {
   }
 };
 
+/* ---------- write mode ---------- */
+/* A choice part whose options are the material of the question («أي عبارة صحيحة؟», "Which of these…") shows them
+   as a list you judge one by one; every other choice part hides its options. xl: 1 or 0 on the part overrides the guess. */
+const LISTRE = /(^|[\s(«*])أي(\s|$)|\b[Ww]hich (of|one|ones|set|sets|is|are)\b/;
+const btxt = bl => (bl || []).map(b => (b && (b.a || b.e)) || '').join(' ');
+function isList(P) {
+  const p = P.p;
+  if (p.w === 'multi') return true;
+  if (p.w !== 'choice') return false;
+  if (p.xl != null) return !!p.xl;
+  return LISTRE.test(btxt(P.x.q) + ' ' + (p.a || '') + ' ' + btxt(p.q));
+}
+const YESNO = /^(نعم|لا|True|False|Yes|No)(?![A-Za-z؀-ۿ])/;
+const LONGO = o => o.e != null && o.e.length > 18;
+const oline = o => `<div class="en xo" dir="ltr" lang="en">${en(o.e)}</div>`;
+const olab = o => (o.e != null ? oline(o) : ar(o.a));
+const trapRow = (o, w) => `<li>${LONGO(o) ? ar('لو كتبت:') + oline(o) : `${ar('لو كتبت')} ${o.e != null ? chip(en(o.e)) : '«' + ar(o.a) + '»'}:`}<span class="trw">${ar(w)}</span></li>`;
+const enBox = h => `<div class="en paper" dir="ltr" lang="en">${h}</div>`;
+const vrow = (yes, lab, why) => `<li class="${yes ? 'vy' : 'vn'}"><span class="vm" role="img" aria-label="${yes ? 'صح' : 'غلط'}">${yes ? '✓' : '✗'}</span><div class="vb">${lab}${why ? `<span class="vw">${ar(why)}</span>` : ''}</div></li>`;
+const proofish = p => p.w === 'fill' || p.w === 'order';
+function xwTip(P) {
+  const p = P.p;
+  if (proofish(p)) return 'اكتب البرهان كامل في ورقتك، وبعدين قارنه بالنموذج.';
+  if (p.w === 'props') return 'لكل خاصية اكتب في ورقتك: نعم أو لا. واللي نعم برهنها، واللي لا اكتب لها مثال مضاد.';
+  if (isList(P)) return 'اكتب حكمك على كل واحد وسببه في ورقتك، وبعدين قارن.';
+  return p.opts.some(o => YESNO.test(o.a || o.e || '')) ? 'اكتب جوابك وسببه في ورقتك، وبعدين قارن.' : 'اكتب جوابك في ورقتك، وبعدين قارن.';
+}
+/* what stays on screen before you compare: the list to judge, or the properties to decide */
+function xwPre(P, k) {
+  const p = P.p;
+  if (p.w === 'props') return `<ul class="xlist">${pnOf(p).map(([nm, e]) => `<li>${nm} ${m(e)}</li>`).join('')}</ul>`;
+  if (isList(P)) return `<ul class="xlist">${ordOf(p.opts.length, k).map(i => `<li>${olab(p.opts[i])}</li>`).join('')}</ul>`;
+  return '';
+}
+/* the model answer; the reasons written for the wrong options become «أخطاء شائعة» */
+function xwAns(P, k) {
+  const p = P.p;
+  let h = '', tr = '';
+  if (p.w === 'choice' || p.w === 'multi') {
+    const why = p.why || [], ord = ordOf(p.opts.length, k);
+    if (isList(P)) {
+      const yes = i => (p.xv ? !!p.xv[i] : p.w === 'multi' ? p.ok.includes(i) : i === p.ok);
+      h = `<ul class="xv">${ord.map(i => vrow(yes(i), olab(p.opts[i]), why[i])).join('')}</ul>${p.okWhy ? `<p>${ar(p.okWhy)}</p>` : ''}`;
+    } else {
+      const o = p.opts[p.ok], w0 = why[p.ok];
+      h = (o.e != null ? enBox(en(o.e)) : `<p class="xa1">${ar(o.a)}</p>`) + (w0 ? `<p>${ar(w0)}</p>` : '');
+      const bad = ord.filter(i => i !== p.ok && why[i] && why[i] !== w0);
+      if (bad.length) tr = `<div class="traps"><p class="lbl">أخطاء شائعة</p><ul>${bad.map(i => trapRow(p.opts[i], why[i])).join('')}</ul></div>`;
+    }
+  } else if (p.w === 'props') {
+    h = `<ul class="xv">${pnOf(p).map(([nm, e], i) => vrow(!!p.ans[i], `${nm} ${m(e)}: <b>${p.ans[i] ? 'نعم' : 'لا'}</b>`, p.why && p.why[i])).join('')}</ul>`;
+  } else if (p.w === 'fill') {
+    const ln = p.lines.map(line => line.split(/\{(\d+)\}/).map((seg, j) => (j % 2 ? `<mark>${esc(p.b[+seg].o[p.b[+seg].ok])}</mark>` : esc(seg))).join('')).join('\n');
+    h = enBox(ln) + `<p class="tip">${ar('المظلل هو اللي كان فراغات، وهو قلب البرهان.')}</p>`;
+  } else if (p.w === 'order') {
+    const seq = (p.acc && p.acc[0]) || p.steps.map((_, i) => i);
+    h = enBox(seq.map(i => en(p.steps[i])).join('\n'));
+    if (p.acc && p.acc.length > 1) h += `<p class="tip">${ar('فيه أكثر من ترتيب صحيح، وهذا واحد منها.')}</p>`;
+    if (p.bad) tr = `<div class="traps"><p class="lbl">انتبه</p><p>${ar(p.bad.length > 1 ? 'هذي خطوات غلط تتكرر في الحلول، لا تكتبها:' : 'هذي خطوة غلط تتكرر في الحلول، لا تكتبها:')}</p><div class="en" dir="ltr" lang="en">${p.bad.map(en).join('\n')}</div></div>`;
+  }
+  if (p.xany) h += `<p class="xany">${ar(p.xany)}</p>`;
+  return `<div class="xans"><p class="lbl">الجواب</p>${h}</div>${tr}`;
+}
+/* answers of the auto-checked widgets, for «ما عرفت، اعرض الجواب» */
+function fmapEx(p) {
+  const A = p.A.map(String), B = p.B.map(String);
+  for (let t = 0; t < B.length ** A.length; t++) {
+    let v = t;
+    const mp = {};
+    A.forEach(a => { mp[a] = B[v % B.length]; v = Math.floor(v / B.length); });
+    if (p.any) return mp;
+    const I = fmapInfo(p, mp), got = [I.inj, I.surj];
+    if (p.want.every((w, i) => w == null || !!w === got[i])) return mp;
+  }
+  return null;
+}
+function autoAns(P) {
+  const p = P.p;
+  let h = '';
+  if (p.w === 'num') h = enBox(esc(p.f.map(f => f.l + (/[[(]$/.test(f.l) ? '' : ' ') + fmtN(f.ans) + (f.r || '')).join('\n')));
+  else if (p.w === 'groups') h = p.any ? `<p>${ar('أي توزيع على `' + p.k + '` مجموعات غير فاضية يصلح.')}</p>` : enBox(esc(p.ans.map(g => '{' + g.join(', ') + '}').join('\n')));
+  else if (p.w === 'builder' && p.exact) h = enBox('R = ' + esc(setTxt(p.set.map(String), p.exact.map(([a, b]) => a + ',' + b))));
+  else if (p.w === 'fmap') {
+    const mp = p.exact ? Object.fromEntries(p.exact.map(([a, b]) => [String(a), String(b)])) : fmapEx(p);
+    h = mp ? enBox(esc((p.fn || 'f') + ' = {' + p.A.map(a => '(' + a + ', ' + mp[String(a)] + ')').join(', ') + '}')) + (p.exact ? '' : `<p class="tip">${ar('هذا مثال واحد، وفيه غيره.')}</p>`) : `<p>${ar('ما فيه دالة بهالشروط.')}</p>`;
+  }
+  if (!h) h = `<p>${ar(P.x.sol ? 'شوف الحل تحت: فيه مثال.' : 'أي علاقة تحقق المطلوب فوق تصلح.')}</p>`;
+  return `<div class="xans"><p class="lbl">الجواب</p>${h}</div>`;
+}
+const GRADES = [[1, 'صح'], [0.5, 'ناقص'], [0, 'غلط']];
+const GRMSG = {
+  1: '<b>تمام.</b> انحسب لك.',
+  0.5: '<b>ناقص.</b> انحفظ في «راجع أخطائك»، ارجع له قبل الاختبار.',
+  0: '<b>غلط.</b> انحفظ في «راجع أخطائك»، ارجع له قبل الاختبار.'
+};
+const GAVEUP = '<b>ما عرفته هالمرة.</b> انحفظ في «راجع أخطائك»، ارجع له بعدين.';
+const retryRow = k => `<div class="row"><button type="button" class="btn ghost" data-act="retry" data-k="${k}" data-fk="retry-${k}">جرّب مرة ثانية</button></div>`;
+function gradeHTML(k, s, c) {
+  const btn = ([v, lab]) => `<button type="button" data-act="gr" data-k="${k}" data-v="${v}" data-fk="gr-${k}-${v}" aria-pressed="${s.g === v}">${lab}</button>`;
+  return `<div class="grade" role="group" aria-label="صحح نفسك"><p class="lbl">${ar(c.exam ? 'قارن جوابك بالجواب، وصحح نفسك:' : 'قارن جوابك بالجواب فوق، وصحح نفسك:')}</p><span class="seg">${GRADES.map(btn).join('')}</span>${s.g == null ? `<p class="tip">${ar('ناقص: جوابك صح بس السبب ناقص، أو جزء منه غلط.')}</p>` : ''}</div>`;
+}
+W.xw = {
+  init: () => ({ sh: 0, g: null, gu: 0 }),
+  html(p, s, c) {
+    const P = PARTS[c.k], show = c.exam ? c.sub : !!s.sh;
+    if (!show) {
+      const pre = xwPre(P, c.k);
+      if (c.exam) return pre + `<p class="tip">${ar(proofish(p) ? 'اكتب البرهان على ورقة. بعد ما تسلّم يطلع لك النموذج وتصحح نفسك.' : 'اكتب جوابك على ورقة. بعد ما تسلّم يطلع لك الجواب وتصحح نفسك.')}</p>`;
+      return pre + `<p class="tip">${ar(xwTip(P))}</p><div class="row"><button type="button" class="btn pri" data-act="cmp" data-k="${c.k}" data-fk="cmp-${c.k}">كتبت جوابي، قارن</button><button type="button" class="btn ghost" data-act="gu" data-k="${c.k}" data-fk="gu-${c.k}">ما عرفت، اعرض الجواب</button></div>`;
+    }
+    const h = xwAns(P, c.k);
+    return c.exam || !s.gu ? h + gradeHTML(c.k, s, c) : h;
+  },
+  check: (p, s) => ({ ok: s.g === 1, score: s.g == null ? 0 : s.g, empty: s.g == null, msg: '' })
+};
+
 
 /* ---------- random questions (unlimited practice) ---------- */
 function rng(seed) {
@@ -1204,36 +1373,51 @@ for (const c of CHS) {
 
 /* ---------- parts, items, steps ---------- */
 function partHTML(k) {
-  const P = PARTS[k], p = P.p, s = st(k);
-  const exam = P.mode === 'x', sub = exam && S.test.sub;
-  const c = { k, exam, sub, lock: sub && p.w !== 'self' };
+  const P = PARTS[k], p = P.p, s = st(k), w = wOf(P);
+  const exam = P.mode === 'x', sub = exam && S.test.sub, rv = XM && !exam && !!s.rv;
+  const c = { k, exam, sub, lock: (sub && w !== 'self' && w !== 'xw') || rv };
   let fb = null;
   if (!exam && s.fb) fb = s.fb;
-  if (sub && p.w !== 'self') {
-    const r = W[p.w].check(p, s);
+  if (sub && w !== 'self' && w !== 'xw') {
+    const r = W[w].check(p, s);
     fb = { ok: r.ok, msg: r.empty ? '<b>ما جاوبت.</b>' : r.msg };
   }
-  if ((p.w === 'num' || p.w === 'fill') && (sub || (!exam && s.fb))) c.marks = W[p.w].marks(p, s);
+  if ((w === 'num' || w === 'fill') && (sub || (!exam && s.fb))) c.marks = W[w].marks(p, s);
   c.fbOn = exam ? sub : s.v != null && !!s.fb;
   let h = `<div class="part" data-part="${k}">`;
-  if (p.a) h += `<p class="pa">${ar(p.a)}</p>`;
+  const pa = XM && p.xa != null ? p.xa : toWrite(p.a, [p]);
+  if (pa) h += `<p class="pa">${ar(pa)}</p>`;
   if (p.q) h += blocks(p.q);
-  h += W[p.w].html(p, s, c);
-  if (!exam && NEEDCHK.has(p.w)) {
-    h += `<div class="row"><button type="button" class="btn pri" data-act="chk" data-k="${k}" data-fk="chk-${k}">تحقق</button>${CLEAR.has(p.w) ? `<button type="button" class="btn ghost" data-act="clr" data-k="${k}" data-fk="clr-${k}">ابدأ من جديد</button>` : ''}</div>`;
+  h += W[w].html(p, s, c);
+  if (!exam && NEEDCHK.has(w)) {
+    if (rv) h += autoAns(P) + retryRow(k);
+    else {
+      const giveUp = XM && AUTO.has(w) && !S.done[k] && !(P.mode === 'g' && s.fb && s.fb.ok);
+      h += `<div class="row"><button type="button" class="btn pri" data-act="chk" data-k="${k}" data-fk="chk-${k}">تحقق</button>${CLEAR.has(w) ? `<button type="button" class="btn ghost" data-act="clr" data-k="${k}" data-fk="clr-${k}">ابدأ من جديد</button>` : ''}${giveUp ? `<button type="button" class="btn ghost" data-act="rv" data-k="${k}" data-fk="rv-${k}">ما عرفت، اعرض الجواب</button>` : ''}</div>`;
+    }
   }
-  h += `<div class="fb${fb ? (fb.ok ? ' ok' : ' no') : ''}" role="status">${fb ? fb.msg : ''}</div></div>`;
-  return h;
+  const fc = fb ? fb.c || (fb.ok ? 'ok' : 'no') : '';
+  h += `<div class="fb${fc ? ' ' + fc : ''}" role="status">${fb ? fb.msg : ''}</div>`;
+  if (w === 'xw' && !exam && s.sh && (s.gu || s.g != null)) h += retryRow(k);
+  return h + '</div>';
 }
 const OKMARK = '<span class="okmark">تم</span>';
+const REVMARK = '<span class="revmark">راجعها</span>';
+const markOf = x => (itemDone(x) ? OKMARK : itemRev(x) ? REVMARK : '');
 const markTxt = n => (n === 1 ? 'درجة واحدة' : n === 2 ? 'درجتين' : '`' + n + '` درجات');
+/* in write mode the solution stays hidden until every part of the item is solved, compared or given up */
+function solBox(x) {
+  if (!x.sol) return '';
+  const on = solOn(x);
+  return `<div class="solw" data-sol="${x.uid}" data-on="${on ? 1 : 0}">${on ? `<details class="sol"><summary>${x.ex ? 'الحل النموذجي' : 'الحل'}</summary>${blocks(x.sol)}</details>` : ''}</div>`;
+}
 function itemBody(x) {
-  return `${blocks(x.q)}${x.parts.map((p, i) => partHTML(x.uid + '.' + i)).join('')}${x.hint ? `<details class="hint"><summary>تلميح</summary>${blocks(x.hint)}</details>` : ''}${x.sol ? `<details class="sol"><summary>${x.ex ? 'الحل النموذجي' : 'الحل'}</summary>${blocks(x.sol)}</details>` : ''}`;
+  return `${blocks(XM && x.xq ? x.xq : x.q)}${x.parts.map((p, i) => partHTML(x.uid + '.' + i)).join('')}${x.hint ? `<details class="hint"><summary>تلميح</summary>${blocks(x.hint)}</details>` : ''}${solBox(x)}`;
 }
 function itemHTML(x) {
-  const done = itemDone(x);
-  const head = `${x.t ? `<h3>${ar(x.t)}</h3>` : ''}${x.src ? `<span class="src">${ar(x.src)}</span>` : ''}${x.mk ? `<span class="mk">${ar(markTxt(x.mk))}</span>` : ''}${done ? OKMARK : ''}`;
-  return `<article class="card ex${x.ex ? ' exq' : ''}${done ? ' done' : ''}" data-ex="${x.uid}"><header class="ch">${head}</header>${itemBody(x)}</article>`;
+  const done = itemDone(x), rev = !done && itemRev(x), t = toWrite(x.t, x.parts);
+  const head = `${t ? `<h3>${ar(t)}</h3>` : ''}${x.src ? `<span class="src">${ar(x.src)}</span>` : ''}${x.mk ? `<span class="mk">${ar(markTxt(x.mk))}</span>` : ''}${markOf(x)}`;
+  return `<article class="card ex${x.ex ? ' exq' : ''}${done ? ' done' : ''}${rev ? ' rev' : ''}" data-ex="${x.uid}"><header class="ch">${head}</header>${itemBody(x)}</article>`;
 }
 function methodHTML(x) {
   let h = `<ol class="do">${x.do.map(d => `<li>${ar(d)}</li>`).join('')}</ol>`;
@@ -1254,12 +1438,13 @@ function workedHTML(w) {
 }
 function genHTML(name) {
   const g = gst(name), P = genPart(name);
-  return `<div class="gen" data-gen="${name}"><p class="gmeta">${ar('حليت صح: `' + g.right + '`')}</p>${blocks(P.x.q)}${partHTML(P.k)}${P.x.sol ? `<details class="sol"><summary>الحل</summary>${blocks(P.x.sol)}</details>` : ''}<div class="row"><button type="button" class="btn" data-act="gnew" data-g="${name}" data-fk="gnew-${name}">سؤال جديد</button></div></div>`;
+  return `<div class="gen" data-gen="${name}"><p class="gmeta">${ar('حليت صح: `' + g.right + '`')}</p>${blocks(P.x.q)}${partHTML(P.k)}${solBox(P.x)}<div class="row"><button type="button" class="btn" data-act="gnew" data-g="${name}" data-fk="gnew-${name}">سؤال جديد</button></div></div>`;
 }
 function stepHTML(stp, i) {
-  const k = stp.k, check = k === 'check', done = check && itemDone(stp);
-  let h = `<section class="st st-${k}${done ? ' done' : ''}" data-step="${i}"${check ? ` data-ex="${stp.uid}"` : ''} tabindex="-1"><p class="kind">${KIND[k]}${done ? OKMARK : ''}</p>`;
-  if (stp.h) h += `<h2>${ar(stp.h)}</h2>`;
+  const k = stp.k, check = k === 'check', done = check && itemDone(stp), rev = check && !done && itemRev(stp);
+  const hh = toWrite(stp.h, stepItems(stp).flatMap(x => x.parts));
+  let h = `<section class="st st-${k}${done ? ' done' : ''}${rev ? ' rev' : ''}" data-step="${i}"${check ? ` data-ex="${stp.uid}"` : ''} tabindex="-1"><p class="kind">${KIND[k]}${check ? markOf(stp) : ''}</p>`;
+  if (hh) h += `<h2>${ar(hh)}</h2>`;
   if (k === 'idea' || k === 'sum') h += blocks(stp.b);
   else if (check) h += itemBody(stp);
   else if (k === 'method') h += methodHTML(stp);
@@ -1275,6 +1460,7 @@ function progHTML(L) {
   let t = 'قريت `' + s.rev + '` من `' + s.tot + '` خطوة';
   if (s.q) t += '، وحليت `' + s.qd + '` من `' + s.q + '` تمرين';
   if (s.e) t += '، و `' + s.ed + '` من `' + s.e + '` سؤال اختبار';
+  if (s.r) t += '. و `' + s.r + '` ' + (s.r === 1 ? 'تمرين يحتاج' : 'تمارين تحتاج') + ' مراجعة';
   return `<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar(t + '.')}</p>`;
 }
 function countdown() {
@@ -1319,12 +1505,48 @@ function viewPlan() {
   if (!t0) h += `<button type="button" class="btn big on" data-act="plan" data-fk="plan">ابدأ الخطة الحين</button>`;
   if (nx) h += `<a class="btn big ${t0 ? 'on' : 'line'}" href="${H('lesson-' + nx.n)}">${ar((revOf(nx) > 1 ? 'كمّل' : 'افتح') + ' الدرس `' + nx.n + '`')}</a>`;
   h += `</div>${countdown()}</div></section>`;
+  h += modeCard();
   h += `<section class="wrap"><h2>${t0 ? ar(I.mine) : 'الخطة لو بديت الحين'}</h2><ol class="tl">${T.map(planRow).join('')}</ol>`;
   if (t0) h += `<p class="sub">${ar('تأخرت أو تقدمت؟')} <button type="button" class="link" data-act="plan" data-fk="plan">احسب الأوقات من الحين</button></p>`;
   h += `</section><section class="wrap more2"><div class="card"><h3>اختبار تجريبي</h3><p>${ar(I.testCard)}</p><a class="btn" href="${H('test')}">افتح الاختبار</a></div>`;
   h += `<div class="card"><h3>ملخص ليلة الاختبار</h3><p>${ar(I.sheetCard)}</p><a class="btn" href="${H('sheet')}">افتح الملخص</a></div></section>`;
   h += `<section class="wrap"><p class="sub">${ar('تقدمك ينحفظ في هذا الجهاز بس.')} <button type="button" class="link" data-act="reset" data-fk="reset">امسح تقدمي</button></p></section>`;
   return h;
+}
+/* the switch between the two ways of practising, and the write-mode review list */
+function modeHTML() {
+  const b = (v, lab) => `<button type="button" data-act="mode" data-v="${v}" data-fk="mode-${v}" aria-pressed="${(v === 'x') === XM}">${lab}</button>`;
+  return `<div class="mode" role="group" aria-label="طريقة التمارين"><span class="ml">التمارين:</span><span class="seg">${b('x', 'اكتب بيدك')}${b('c', 'اختر من خيارات')}</span></div>`;
+}
+function revItems() {
+  const out = [];
+  LOADED().forEach(L => L.steps.forEach(stp => stepItems(stp).forEach(x => { if (itemRev(x)) out.push([L, x]); })));
+  return out;
+}
+function modeCard() {
+  let h = `<section class="wrap"><div class="card modec"><h2>طريقة حل التمارين</h2>${modeHTML()}`;
+  h += `<p class="sub">${ar(XM
+    ? 'تحل في ورقتك، بعدين تضغط «قارن» وتصحح نفسك: صح أو ناقص أو غلط. مثل الاختبار بالضبط، ما فيه خيارات.'
+    : 'تختار من خيارات وتتصحح فوراً. أسرع، بس الجواب قدامك قبل ما تفكر، والاختبار ما فيه خيارات.')} ${ar('كل طريقة لها تقدم لحالها.')}</p>`;
+  if (XM) {
+    const n = revItems().length;
+    h += `<div class="row"><a class="btn" href="${H('review')}">${ar(n ? 'راجع أخطائك: `' + n + '`' : 'راجع أخطائك')}</a><span class="sub">${ar(n ? 'تمارين غلطت فيها أو ما عرفتها.' : 'اللي تغلط فيه يتجمع هنا.')}</span></div>`;
+  }
+  return h + '</div></section>';
+}
+function viewReview() {
+  const list = XM ? revItems() : [];
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>راجع أخطائك</h1>`;
+  if (!XM) h += `<p class="lead">${ar('هذي الصفحة تجمع التمارين اللي غلطت فيها أو ما عرفتها في طريقة «اكتب بيدك».')}</p>${modeHTML()}`;
+  else if (!list.length) h += `<p class="lead">${ar('ما عندك ولا تمرين يحتاج مراجعة. اللي تصححه «ناقص» أو «غلط»، أو تضغط فيه «ما عرفت»، يتجمع هنا.')}</p>`;
+  else h += `<p class="lead">${ar('عندك `' + list.length + '` ' + (list.length === 1 ? 'تمرين' : 'تمارين') + ' غلطت فيها أو ما عرفتها. اضغط «جرّب مرة ثانية» تحت كل واحد، وحله من جديد في ورقتك.')}</p>`;
+  h += '</div></header><div class="wrap">';
+  let last = null;
+  for (const [L, x] of list) {
+    if (L !== last) { h += `<h2 class="revh">${ar('الدرس `' + L.n + '`: ' + L.t)}</h2>`; last = L; }
+    h += itemHTML(x);
+  }
+  return h + `<div class="row"><a class="btn pri" href="${H('plan')}">ارجع للخطة</a></div></div>`;
 }
 function moreHTML(L) {
   const s = lessonStats(L);
@@ -1334,7 +1556,7 @@ function moreHTML(L) {
 }
 function viewLesson(L) {
   let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><p class="lno">${ar('الدرس `' + L.n + '`' + (L.sec ? ' · القسم `' + L.sec + '`' : '') + ' · `' + L.mins + '` دقيقة')}</p><h1>${ar(L.t)}</h1>`;
-  h += `<div class="goal"><p class="lbl">بنهاية الدرس تقدر:</p><ul>${L.goal.map(g => `<li>${ar(g)}</li>`).join('')}</ul></div><div data-prog="${L.n}">${progHTML(L)}</div></div></header>`;
+  h += `<div class="goal"><p class="lbl">بنهاية الدرس تقدر:</p><ul>${L.goal.map(g => `<li>${ar(g)}</li>`).join('')}</ul></div>${modeHTML()}<div data-prog="${L.n}">${progHTML(L)}</div></div></header>`;
   h += `<div class="wrap"><div class="steps" data-steps="${L.n}">${L.steps.slice(0, revOf(L)).map(stepHTML).join('')}</div><div class="more" data-more="${L.n}">${moreHTML(L)}</div></div>`;
   return h;
 }
@@ -1348,7 +1570,7 @@ function scoreTest() {
   let tot = 0;
   const per = D.TEST.map(x => {
     let sc = 0, mk = 0;
-    x.parts.forEach((p, i) => { const r = W[p.w].check(p, st(x.id + '.' + i)); sc += p.mk * r.score; mk += p.mk; });
+    x.parts.forEach((p, i) => { const k = x.id + '.' + i, r = W[wOf(PARTS[k])].check(p, st(k)); sc += p.mk * r.score; mk += p.mk; });
     tot += sc;
     return { x, sc, mk };
   });
@@ -1358,7 +1580,9 @@ function resultHTML() {
   const { tot, per } = scoreTest();
   const rows = per.map((r, i) => `<tr><td>${m(i + 1)}</td><td>${m(fmtS(r.sc) + ' / ' + r.mk)}</td><td>${r.sc < r.mk - 1e-9 ? `<a href="${H('lesson-' + r.x.l)}">${ar('راجع الدرس `' + r.x.l + '`')}</a>` : OKMARK}</td></tr>`).join('');
   return `<h2 tabindex="-1" data-reshead>نتيجتك</h2><p class="score">${m(fmtS(tot))} <span class="sub">من</span> ${m(testTotal())}</p>
-<p class="sub">${ar('أسئلة البرهان تتصحح بنفسك: تحت كل سؤال منها نموذج، علّم النقاط اللي في حلك، والدرجة تتحدث مباشرة.')}</p>
+<p class="sub">${ar(XM
+    ? 'الأسئلة المكتوبة تصححها بنفسك: تحت كل سؤال جوابه، قارن واختر صح أو ناقص أو غلط، وفي البراهين علّم النقاط اللي في حلك. والدرجة تتحدث مباشرة.'
+    : 'أسئلة البرهان تتصحح بنفسك: تحت كل سؤال منها نموذج، علّم النقاط اللي في حلك، والدرجة تتحدث مباشرة.')}</p>
 <div class="tw"><table class="res"><thead><tr><th scope="col">السؤال</th><th scope="col">درجتك</th><th scope="col">المراجعة</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 function timerTxt() {
@@ -1383,7 +1607,7 @@ function viewTest() {
   if (sub) h += `<section class="card result" data-res>${resultHTML()}</section>`;
   h += D.TEST.map((x, qi) => {
     const mk = x.parts.reduce((a, p) => a + p.mk, 0);
-    return `<article class="card ex exq" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="mk">${ar(markTxt(mk))}</span></header>${blocks(x.q)}${x.parts.map((p, i) => partHTML(x.id + '.' + i)).join('')}${sub && x.sol ? `<details class="sol"><summary>الحل النموذجي</summary>${blocks(x.sol)}</details>` : ''}</article>`;
+    return `<article class="card ex exq" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="mk">${ar(markTxt(mk))}</span></header>${blocks(XM && x.xq ? x.xq : x.q)}${x.parts.map((p, i) => partHTML(x.id + '.' + i)).join('')}${sub && x.sol ? `<details class="sol"><summary>الحل النموذجي</summary>${blocks(x.sol)}</details>` : ''}</article>`;
   }).join('');
   h += `<div class="row">${sub ? '<button type="button" class="btn pri big" data-act="retest" data-fk="retest">أعد الاختبار من جديد</button>' : '<button type="button" class="btn pri big" data-act="sub" data-fk="sub">سلّم الاختبار</button>'}</div></div>`;
   return h;
@@ -1398,7 +1622,7 @@ function bars(root) { (root || document).querySelectorAll('[data-pct]').forEach(
 function renderTop() {
   const top = document.querySelector('.top');
   if (!top) return;
-  const cur = view.startsWith('lesson-') ? 'plan' : view;
+  const cur = view.startsWith('lesson-') || view === 'review' ? 'plan' : view;
   const tab = (v, lab) => `<a href="${H(v)}"${v === cur ? ' aria-current="page"' : ''}>${lab}</a>`;
   const chs = CHS.map(c => `<a class="chb" href="#${c.pre}plan"${c === CH ? ' aria-current="true"' : ''} aria-label="الفصل ${c.n}">${m(c.n)}</a>`).join('');
   top.innerHTML = `<div class="chs" role="group" aria-label="اختر الفصل"><span class="chl">الفصل</span>${chs}</div><div class="tabs">${tab('plan', 'الخطة')}${tab('test', 'اختبار<span class="xw"> تجريبي</span>')}${tab('sheet', 'الملخص')}</div>`;
@@ -1410,6 +1634,7 @@ function render() {
   if (view === 'plan') main.innerHTML = viewPlan();
   else if (view.startsWith('lesson-')) { const n = +view.slice(7), L = LES(n); main.innerHTML = L ? viewLesson(L) : viewSoon(n); }
   else if (view === 'test') main.innerHTML = viewTest();
+  else if (view === 'review') main.innerHTML = viewReview();
   else main.innerHTML = viewSheet();
   renderTop();
   bars(main);
@@ -1454,6 +1679,20 @@ function focusFk(fk, k) {
 function refreshProg() {
   document.querySelectorAll('[data-prog]').forEach(el => { const L = LES(+el.dataset.prog); if (L) { el.innerHTML = progHTML(L); bars(el); } });
 }
+/* an item's «تم» / «راجعها» mark can change both ways in write mode (grades change, «جرّب مرة ثانية») */
+function setMarks(el, x) {
+  const d = itemDone(x), r = !d && itemRev(x), hd = el.querySelector('.ch, .kind');
+  el.classList.toggle('done', d);
+  el.classList.toggle('rev', r);
+  if (hd) {
+    hd.querySelectorAll('.okmark, .revmark').forEach(e => e.remove());
+    if (d || r) hd.insertAdjacentHTML('beforeend', d ? OKMARK : REVMARK);
+  }
+}
+function updSol(x) {
+  const el = document.querySelector(`[data-sol="${x.uid}"]`);
+  if (el && el.dataset.on !== (solOn(x) ? '1' : '0')) el.outerHTML = solBox(x);
+}
 function rerenderPart(k, fk) {
   const el = document.querySelector(`[data-part="${k}"]`);
   if (!el) return;
@@ -1461,15 +1700,13 @@ function rerenderPart(k, fk) {
   el.outerHTML = partHTML(k);
   if (P.mode === 'p') {
     const card = document.querySelector(`[data-ex="${P.x.uid}"]`);
-    if (card) {
-      const d = itemDone(P.x), hd = card.querySelector('.ch, .kind');
-      card.classList.toggle('done', d);
-      if (d && hd && !hd.querySelector('.okmark')) hd.insertAdjacentHTML('beforeend', OKMARK);
-    }
+    if (card) setMarks(card, P.x);
+    updSol(P.x);
     refreshProg();
   } else if (P.mode === 'g') {
     const gm = document.querySelector(`[data-gen="${P.x.gen}"] .gmeta`);
     if (gm) gm.innerHTML = ar('حليت صح: `' + gst(P.x.gen).right + '`');
+    updSol(P.x);
   } else if (S.test.sub) {
     const res = document.querySelector('[data-res]');
     if (res) res.innerHTML = resultHTML();
@@ -1491,7 +1728,7 @@ function rerenderFig(sel, fn, fk) {
 }
 function runCheck(k, fk) {
   const P = PARTS[k], s = st(k);
-  const r = W[P.p.w].check(P.p, s);
+  const r = W[wOf(P)].check(P.p, s);
   s.fb = { ok: r.vis != null ? r.vis : r.ok, msg: r.msg };
   if (r.ok) markDone(k);
   save();
@@ -1505,7 +1742,7 @@ function onClick(e) {
   if (!t || t.disabled) return;
   const a = t.dataset.act, k = t.dataset.k, fk = t.dataset.fk;
   if (k && !PARTS[k]) return;
-  const locked = k && PARTS[k].mode === 'x' && S.test.sub && PARTS[k].p.w !== 'self';
+  const locked = k && PARTS[k].mode === 'x' && S.test.sub && !['self', 'xw'].includes(wOf(PARTS[k]));
   if (locked) return;
   const s = k ? st(k) : null;
   switch (a) {
@@ -1583,6 +1820,28 @@ function onClick(e) {
     case 'brush': s.b = +t.dataset.i; save(); rerenderPart(k, fk); break;
     case 'gel': { const el = t.dataset.v; s.g[el] = s.g[el] === s.b ? 0 : s.b; s.fb = null; save(); rerenderPart(k, fk); break; }
     case 'open': s.open = true; save(); rerenderPart(k, 'rub-' + k + '-0'); break;
+    /* write mode */
+    case 'cmp': s.sh = 1; save(); rerenderPart(k, 'gr-' + k + '-1'); break;
+    case 'gu': s.sh = 1; s.gu = 1; s.g = 0; s.fb = { ok: false, msg: GAVEUP }; unDone(k); save(); rerenderPart(k, 'retry-' + k); break;
+    case 'gr': {
+      const v = +t.dataset.v;
+      if (!s.sh && PARTS[k].mode !== 'x') break;
+      s.g = v;
+      if (PARTS[k].mode !== 'x') {
+        s.fb = { ok: v === 1, c: v === 0.5 ? 'hm' : '', msg: GRMSG[v] };
+        if (v === 1) markDone(k); else unDone(k);
+      }
+      save(); rerenderPart(k, fk);
+      break;
+    }
+    case 'retry': {
+      const P = PARTS[k], w = wOf(P), n = W[w].init(P.p);
+      n.w = w; boxOf(P)[k] = n; unDone(k); save();
+      rerenderPart(k, w === 'xw' ? 'cmp-' + k : 'chk-' + k);
+      break;
+    }
+    case 'rv': s.rv = 1; s.fb = null; save(); rerenderPart(k, 'retry-' + k); break;
+    case 'mode': setMode(t.dataset.v); break;
     case 'hn': S.hero.n = +t.dataset.v; S.hero.pick = null; save(); rerenderFig('[data-hero]', heroInner, fk); break;
     case 'hp': S.hero.pick = +t.dataset.v; save(); rerenderFig('[data-hero]', heroInner, fk); break;
     case 'zop': S.zn.op = t.dataset.v; S.zn.cell = null; save(); rerenderFig('[data-zn]', znInner, fk); break;
@@ -1596,7 +1855,7 @@ function onClick(e) {
     }
     case 'retest': S.test = { a: {}, sub: false, t0: 0 }; save(); render(); window.scrollTo(0, 0); break;
     case 'reset':
-      if (t.dataset.arm === '1') { S = CH.S = DEF(); save(); render(); focusFk('reset'); }
+      if (t.dataset.arm === '1') { S = DEF(); if (XM) CH.SX = S; else CH.SC = S; save(); render(); focusFk('reset'); }
       else {
         t.dataset.arm = '1'; t.textContent = 'متأكد؟ اضغط مرة ثانية';
         setTimeout(() => { if (t.isConnected) { t.dataset.arm = ''; t.textContent = 'امسح تقدمي'; } }, 4000);
@@ -1604,6 +1863,15 @@ function onClick(e) {
       break;
     default: break;
   }
+}
+function setMode(v) {
+  if ((v !== 'x' && v !== 'c') || v === CH.mode) return;
+  CH.mode = v;
+  try { localStorage.setItem(MODEKEY(CH), v); } catch (e) { /* storage blocked */ }
+  useCh(CH);
+  render();
+  setupTimer();
+  focusFk('mode-' + v);
 }
 function onChange(e) {
   const t = e.target, a = t.dataset && t.dataset.act;
@@ -1646,12 +1914,16 @@ function onKey(e) {
 /* ---------- boot ---------- */
 function start(data) {
   const SS = data && isObj(data.SS) ? data.SS : {};
+  const SX = data && isObj(data.SX) ? data.SX : {}, MD = data && isObj(data.MD) ? data.MD : {};
   for (const c of CHS) {
-    c.S = restore(SS[c.n] || (c.n === 9 && data && data.S) || load(c.key));
+    c.SC = restore(SS[c.n] || (c.n === 9 && data && data.S) || load(c.key));
+    const sx = SX[c.n] || load(c.key + '-x');
+    c.SX = sx ? restore(sx) : null;
+    c.mode = MD[c.n] === 'x' || MD[c.n] === 'c' ? MD[c.n] : loadMode(c);
     c.PARTS = {}; c.WK = {};
     useCh(c);
     index();
-    c.views = ['plan', ...D.META.map(M => 'lesson-' + M.n), 'test', 'sheet'];
+    c.views = ['plan', ...D.META.map(M => 'lesson-' + M.n), 'test', 'sheet', 'review'];
   }
   useCh(CHS[0]);
   if (window.__ch9off) window.__ch9off();
@@ -1671,7 +1943,11 @@ function start(data) {
   view = '';
   route();
 }
-window.claude?.hot?.snapshot?.(() => ({ SS: Object.fromEntries(CHS.map(c => [c.n, c.S])) }));
+window.claude?.hot?.snapshot?.(() => ({
+  SS: Object.fromEntries(CHS.map(c => [c.n, c.SC])),
+  SX: Object.fromEntries(CHS.filter(c => c.SX).map(c => [c.n, c.SX])),
+  MD: Object.fromEntries(CHS.map(c => [c.n, c.mode]))
+}));
 if (window.claude?.hot?.ready) window.claude.hot.ready(start);
 else start(window.claude?.hot?.data ?? {});
 }

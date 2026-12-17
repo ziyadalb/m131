@@ -89,7 +89,8 @@ window.CH10.LESSONS[5] = { steps: [
       { th: '`g ∘ f` متباينة، فنطلع `a₁ = a₂`.', wr: 'Since g ∘ f is one-to-one, a₁ = a₂. Hence f is one-to-one.' }
     ] },
   { k: 'check', id: 'c6', q: [A('سؤال ميد `2` `1446`: تبي مثال فيه `f : A → B` شاملة و `g : B → C` متباينة، لكن `g ∘ f` **مو** شاملة. أي مثال يمشي؟')],
-    p: { w: 'choice', opts: [{ e: 'A = B = {1}, C = {1, 2}, f(1) = 1, g(1) = 1' }, { e: 'A = {1, 2}, B = C = {1}, f(1) = f(2) = 1, g(1) = 1' }, { e: 'A = B = C = {1, 2}, f = g = the identity' }], ok: 0,
+    xq: [A('سؤال ميد `2` `1446`: اكتب مثال فيه `f : A → B` شاملة و `g : B → C` متباينة، لكن `g ∘ f` **مو** شاملة.')],
+    p: { w: 'choice', xl: 0, xany: 'مثالك ممكن يختلف: لأن `f` شاملة، `g ∘ f` شاملة بالضبط لما `g` شاملة. فالمهم يكون في `C` عنصر ما يطلع من `g`.', opts: [{ e: 'A = B = {1}, C = {1, 2}, f(1) = 1, g(1) = 1' }, { e: 'A = {1, 2}, B = C = {1}, f(1) = f(2) = 1, g(1) = 1' }, { e: 'A = B = C = {1, 2}, f = g = the identity' }], ok: 0,
       why: ['`g ∘ f = {(1, 1)}`، و `2 ∈ C` ما له أصل.', 'هنا `g ∘ f` شاملة: `C = {1}` و `(g ∘ f)(1) = 1`.', 'المحايدة تقابل، فـ `g ∘ f` شاملة.'] } },
 
   { k: 'try', h: 'تمارين على الدرس كله', items: [
@@ -144,7 +145,7 @@ window.CH10.LESSONS[5] = { steps: [
       parts: [
         { w: 'self', a: '`(a)` اكتب البرهان بعكس النقيض، بعدين صحح نفسك. المباشر حليته فوق.', model: [E('Contrapositive: assume f is not one-to-one. Then f(a₁) = f(a₂) for some a₁ ≠ a₂ in A.\nSo g(f(a₁)) = g(f(a₂)), that is, (g ∘ f)(a₁) = (g ∘ f)(a₂) with a₁ ≠ a₂.\nSo g ∘ f is not one-to-one.')],
           rub: [{ a: 'افترضت إن `f` مو متباينة، وكتبت `a₁ ≠ a₂` مع `f(a₁) = f(a₂)`.' }, { a: 'طبّقت `g` وطلّعت إن `g ∘ f` مو متباينة.' }] },
-        { w: 'choice', a: '`(b)` أي مثال مضاد يمشي؟', opts: [{ e: 'A = {1}, B = {1, 2}, C = {1}, f(1) = 1, g(1) = g(2) = 1' }, { e: 'A = B = C = {1, 2}, f = g = the identity' }, { e: 'A = {1, 2}, B = {1}, C = {1}, f(1) = f(2) = 1, g(1) = 1' }], ok: 0,
+        { w: 'choice', a: '`(b)` أي مثال مضاد يمشي؟', xa: '`(b)` اكتب مثال مضاد.', xl: 0, xany: 'مثالك ممكن يختلف: المهم `g ∘ f` متباينة، و `g` تودي عنصرين من `B` لنفس الصورة.', opts: [{ e: 'A = {1}, B = {1, 2}, C = {1}, f(1) = 1, g(1) = g(2) = 1' }, { e: 'A = B = C = {1, 2}, f = g = the identity' }, { e: 'A = {1, 2}, B = {1}, C = {1}, f(1) = f(2) = 1, g(1) = 1' }], ok: 0,
           why: ['`g ∘ f` على عنصر واحد، فهي متباينة. و `g(1) = g(2)`، فـ `g` مو متباينة.', 'هنا `g` متباينة، فما ينفي شي.', 'هنا `g ∘ f` مو متباينة أصلاً.'] }
       ],
       sol: [E('Direct: let f(a₁) = f(a₂). Then (g ∘ f)(a₁) = (g ∘ f)(a₂), so a₁ = a₂.\nContradiction: suppose g ∘ f is one-to-one but f is not. Then f(a₁) = f(a₂) for some a₁ ≠ a₂,\nso (g ∘ f)(a₁) = (g ∘ f)(a₂) with a₁ ≠ a₂, contradicting that g ∘ f is one-to-one.')] },

@@ -165,7 +165,7 @@ window.CH9.LESSONS[2] = { steps: [
       p: { w: 'builder', set: [1, 2, 3], targets: [{ l: 'R', want: [0, 1, 1] }] },
       sol: [E('For example, R = {(1, 1)}.\nNot reflexive: (2, 2) ∉ R.\nSymmetric: its only pair (1, 1) is its own reverse.\nTransitive: the only path 1 → 1 → 1 ends in (1, 1) ∈ R.'), A('حلول ثانية صحيحة: `∅` أو `{(1, 1), (2, 2)}` أو `{(1, 1), (1, 2), (2, 1), (2, 2)}`.')] },
     { id: 'e4', src: 'ميد `2` · `1446` الفصل الثاني', mk: 1, q: [E('Give an example of a relation on ℝ that is symmetric, not reflexive and not transitive.')],
-      p: { w: 'choice', opts: [{ e: 'R = {(1, 1)}' }, { e: 'R = {(x, y) : x ≤ y}' }, { e: 'R = {(1, 2), (2, 1)}' }, { e: 'R = ℝ × ℝ' }], ok: 2,
+      p: { w: 'choice', xany: 'مثالك ممكن يختلف. يصلح إذا كان تناظري، ومو انعكاسي (فيه عدد `x` بدون `(x, x)`)، ومو متعدي (فيه `(a, b)` و `(b, c)` بدون `(a, c)`).', opts: [{ e: 'R = {(1, 1)}' }, { e: 'R = {(x, y) : x ≤ y}' }, { e: 'R = {(1, 2), (2, 1)}' }, { e: 'R = ℝ × ℝ' }], ok: 2,
         why: ['هذي متعدية: الطريق الوحيد `1 → 1 → 1` نهايته موجودة.', 'هذي انعكاسية لأن `x ≤ x`.', 'تناظرية، ومو انعكاسية لأن `(1, 1) ∉ R`، ومو متعدية لأن `(1, 2)` و `(2, 1)` فيها و `(1, 1)` لا.', 'هذي فيها كل الأزواج، فهي انعكاسية وتناظرية ومتعدية.'] } },
     { id: 'e5', src: 'ميد `2` · `1446` الفصل الأول', mk: 1, q: [E('If R = R⁻¹, then R is necessarily …')],
       p: { w: 'choice', opts: [{ e: 'reflexive' }, { e: 'symmetric' }, { e: 'transitive' }, { e: 'an equivalence relation' }], ok: 1,

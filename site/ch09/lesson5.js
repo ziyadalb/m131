@@ -44,13 +44,13 @@ window.CH9.LESSONS[5] = { steps: [
     HL('الغرف ما تتداخل وتغطي كل الأعداد، يعني أصناف `mod n` تجزئة لـ `ℤ`، مثل ما شفت في الدرس `4`.')
   ] },
   { k: 'try', h: 'تمارين على الأصناف', items: [
-    { id: 'r1', q: [E('Modulo 4, which of these integers are in [3]?'), A('اختر **كل** الصحيح.')],
+    { id: 'r1', q: [E('Modulo 4, which of these integers are in [3]?'), A('اختر **كل** الصحيح.')], xq: [E('Modulo 4, which of these integers are in [3]?'), A('لكل عدد تحت: داخل `[3]` ولا لا؟')],
       p: { w: 'multi', opts: [{ e: '7' }, { e: '−1' }, { e: '2' }, { e: '11' }, { e: '−6' }, { e: '3' }], ok: [0, 1, 3, 5],
         okWhy: '`7 = 4 + 3` و `−1 = 4 · (−1) + 3` و `11 = 8 + 3`، أما `2` و `−6 = 4 · (−2) + 2` فباقيهم `2`.' } },
     { id: 'r2', q: [E('How many distinct equivalence classes does congruence modulo 7 have?')],
       p: { w: 'num', f: [{ l: 'number of classes =', ans: 7 }] }, sol: [E('[0], [1], [2], [3], [4], [5], [6]')] },
-    { id: 'r3', q: [E('Modulo 5, which set is [2]?')],
-      p: { w: 'choice', opts: [{ e: '{2, 7, 12, 17, …}' }, { e: '{2}' }, { e: '{5k + 2 : k ∈ ℤ}' }], ok: 2,
+    { id: 'r3', q: [E('Modulo 5, which set is [2]?')], xq: [E('Modulo 5, find [2].')],
+      p: { w: 'choice', xl: 0, opts: [{ e: '{2, 7, 12, 17, …}' }, { e: '{2}' }, { e: '{5k + 2 : k ∈ ℤ}' }], ok: 2,
         why: ['ناقصها السالب: `−3 ∈ [2]` لأن `−3 = 5 · (−1) + 2`.', 'الصنف لا نهائي: `7 ≡ 2 (mod 5)`.', 'كل الأعداد اللي باقيها `2`، الموجبة والسالبة.'] } },
     { id: 'r4', q: [E('Group the integers −4, −3, …, 5 into their equivalence classes modulo 3.')],
       p: { w: 'groups', k: 3, els: ['−4', '−3', '−2', '−1', '0', '1', '2', '3', '4', '5'], ans: [['−3', '0', '3'], ['−2', '1', '4'], ['−4', '−1', '2', '5']] },

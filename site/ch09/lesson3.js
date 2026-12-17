@@ -17,8 +17,8 @@ window.CH9.LESSONS[3] = { steps: [
     A('الفكرة ببساطة: علاقة التكافؤ معناها «**نفس الشي** من ناحية معينة». أمثلة على `ℤ`:'),
     UL('`x = y`: نفس العدد.', '`x² = y²`: نفس المربع.', '`x + y` زوجي: نفس النوع، الاثنين زوجيين أو الاثنين فرديين.', '`|x| = |y|`: نفس القيمة المطلقة.')
   ] },
-  { k: 'check', id: 'c1', q: [A('أي علاقة على `A = {1, 2, 3}` هي علاقة تكافؤ؟')],
-    p: { w: 'choice', opts: [{ e: '{(1, 2), (2, 1)}' }, { e: '{(1, 1), (2, 2), (3, 3), (1, 2)}' }, { e: '{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}' }], ok: 2,
+  { k: 'check', id: 'c1', q: [A('أي علاقة على `A = {1, 2, 3}` هي علاقة تكافؤ؟')], xq: [A('لكل علاقة تحت على `A = {1, 2, 3}`: هل هي علاقة تكافؤ؟ ولو لا، وش الخاصية اللي خربت؟')],
+    p: { w: 'choice', xl: 1, opts: [{ e: '{(1, 2), (2, 1)}' }, { e: '{(1, 1), (2, 2), (3, 3), (1, 2)}' }, { e: '{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}' }], ok: 2,
       why: ['مو انعكاسية: `(1, 1) ∉ R`.', 'مو تناظرية: `(1, 2) ∈ R` و `(2, 1) ∉ R`.', 'انعكاسية وتناظرية ومتعدية.'] } },
 
   { k: 'idea', h: 'الصنف `[a]`: عائلة العنصر `a`', b: [
@@ -83,7 +83,7 @@ window.CH9.LESSONS[3] = { steps: [
     { id: 'k3', q: [E('x R y if x − y is even on ℤ. Find [3].')],
       p: { w: 'choice', opts: [{ e: '{3}' }, { e: 'the even integers' }, { e: '{1, 3, 5}' }, { e: 'the odd integers' }], ok: 3,
         why: ['`5 − 3 = 2` زوجي، فـ `5 ∈ [3]`.', '`3` نفسه فردي، و `3 ∈ [3]`.', '`−1 − 3 = −4` زوجي، فـ `−1 ∈ [3]` كمان. الصنف لا نهائي.', '`x − 3` زوجي بالضبط لما `x` فردي.'] } },
-    { id: 'k4', q: [E('x R y if x + 3y is a multiple of 4 on ℤ. Which of these are in [1]?'), A('اختر **كل** الصحيح.')],
+    { id: 'k4', q: [E('x R y if x + 3y is a multiple of 4 on ℤ. Which of these are in [1]?'), A('اختر **كل** الصحيح.')], xq: [E('x R y if x + 3y is a multiple of 4 on ℤ. Which of these are in [1]?'), A('لكل عدد تحت: داخل `[1]` ولا لا؟')],
       p: { w: 'multi', opts: [{ e: '5' }, { e: '−3' }, { e: '3' }, { e: '9' }], ok: [0, 1, 3],
         okWhy: '`x ∈ [1]` يعني `x + 3` مضاعف لـ `4`: `5 + 3 = 8` و `−3 + 3 = 0` و `9 + 3 = 12`، أما `3 + 3 = 6` فلا.' } }
   ] },
@@ -126,7 +126,7 @@ window.CH9.LESSONS[3] = { steps: [
     { id: 'k28', src: 'تمرين `9.28` · مهم للاختبار', q: [E('(a) Let R be the relation defined on ℤ by a R b if a + b is even. Show that R is an equivalence relation and determine the distinct equivalence classes.\n(b) Suppose that "even" is replaced by "odd" in (a). Which of the properties reflexive, symmetric and transitive does R possess?'),
       A('الفرع `(a)` هو نفس سؤال نهائي `1447` المحلول فوق. اكتب برهانه من ذاكرتك، بعدين جاوب هنا.')],
       parts: [
-        { w: 'choice', a: '`(a)` الأصناف:', opts: [{ e: 'one class: ℤ' }, { e: '[0] = the even integers and [1] = the odd integers' }, { e: '[0], [1], [2], [3]' }], ok: 1,
+        { w: 'choice', a: '`(a)` الأصناف:', xl: 0, opts: [{ e: 'one class: ℤ' }, { e: '[0] = the even integers and [1] = the odd integers' }, { e: '[0], [1], [2], [3]' }], ok: 1,
           why: ['`0 + 1 = 1` فردي، فـ `1 ∉ [0]`.', '`x + 0` زوجي بالضبط لما `x` زوجي، و `x + 1` زوجي بالضبط لما `x` فردي.', '`0 + 2 = 2` زوجي، فـ `2 ∈ [0]`، يعني `[0] = [2]`.'] },
         { w: 'props', a: '`(b)` لما الشرط «فردي»:', ans: [0, 1, 0], why: ['`a + a = 2a` زوجي دايماً، فمثلاً `1` مو مرتبط بنفسه.', '`b + a = a + b`.', '`1 R 2` و `2 R 1` لأن `1 + 2 = 3` فردي، لكن `1 + 1 = 2` زوجي.'] }
       ],
@@ -145,7 +145,7 @@ window.CH9.LESSONS[3] = { steps: [
       sol: [E('(a) a/a = 2^0,   b/a = 2^(−m),   a/c = 2^(m+n).\n(b) x ∈ [3] ⟺ x/3 ∈ H ⟺ x = 3 · 2^m for some m ∈ ℤ.\n    [3] = {3 · 2^m : m ∈ ℤ} = {…, 3/4, 3/2, 3, 6, 12, …}.')] },
     { id: 'k32', src: 'تمرين `9.32`', q: [E('A relation R is defined on the set A = {a + b√2 : a, b ∈ ℚ, a + b√2 ≠ 0} by x R y if x/y ∈ ℚ. Show that R is an equivalence relation and determine the distinct equivalence classes.')],
       parts: [
-        { w: 'multi', a: 'أي هذي في `[√2]`؟ اختر **كل** الصحيح.', opts: [{ e: '3√2' }, { e: '2' }, { e: '−√2/2' }, { e: '1 + √2' }], ok: [0, 2],
+        { w: 'multi', a: 'أي هذي في `[√2]`؟ اختر **كل** الصحيح.', xa: 'لكل عدد تحت: داخل `[√2]` ولا لا؟', opts: [{ e: '3√2' }, { e: '2' }, { e: '−√2/2' }, { e: '1 + √2' }], ok: [0, 2],
           okWhy: '`3√2/√2 = 3` و `(−√2/2)/√2 = −1/2` أعداد نسبية. أما `2/√2 = √2` و `(1 + √2)/√2` فمو نسبية.' },
         { w: 'choice', a: 'كم صنف؟', opts: [{ e: 'two: [1] and [√2]' }, { e: 'infinitely many' }, { e: 'one: A' }], ok: 1,
           why: ['`[1]` و `[√2]` و `[1 + √2]` ثلاث أصناف مختلفة، وفيه غيرها.', 'لكل `r ∈ ℚ` فيه صنف `[1 + r√2]`، وفوقها `[√2]`.', '`1/√2` مو نسبي، فـ `1` و `√2` في صنفين مختلفين.'] }

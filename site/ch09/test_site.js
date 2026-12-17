@@ -4,7 +4,9 @@
 // no console errors, plan view, every lesson stepped through with «كمّل», every worked example opened, every exercise
 // answered wrong (not ok) then right (ok), random practice solved several rounds, 100% per lesson, mock test 0 empty
 // and full marks when complete, DOM bidi scan, no sideways scroll at 360/390 px, top bar fit at 360/1280 px,
-// chapter switch, separate saved progress per chapter.
+// chapter switch, separate saved progress per chapter. All of that runs in choice mode; then a write-mode pass
+// («اكتب بيدك») per chapter: no options before «قارن», give up / retry / half grade, auto widgets' «اعرض الجواب»,
+// solutions hidden until you try, progress, the review page, the mock test graded by hand, mode kept on reload.
 'use strict';
 const { chromium } = require('playwright');
 const http = require('http');
@@ -35,7 +37,7 @@ for (const c of CHAPS) {
 }
 const AR = /[؀-ۿ]/;
 const FORBID = /[A-Za-z0-9=<>+−×÷≤≥≠≡∈∉⊆⊂⊇∩∪∅⟹⟸⟺→←↔∣∤ℤℕℝℚ⁻¹²³ⁿ₀-₉∀∃\[\]{}|\/\\^_%#~@$&*π√∞–-]/;
-const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy', 'hl', 'note', 'th', 'sub', 'wl', 'star',
+const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy', 'hl', 'note', 'th', 'sub', 'wl', 'star', 'xa', 'xany',
   'title', 'eyebrow', 'h1', 'lead', 'mine', 'crumb', 'testCard', 'sheetCard', 'testLead']);
 const ARARR = new Set(['why', 'ul', 'ol', 'goal', 'do', 'traps', 'b', 'q', 'sol', 'hint', 'model', 'th']);
 const ENKEYS = new Set(['e', 'l', 'r', 'wr', 'write']);
@@ -91,6 +93,19 @@ for (const c of CHAPS) {
     ok(D.META[n] && D.META[n].goal.length >= 2, `ch ${c.n} lesson ${n} has META with goals`);
   });
 }
+/* write mode: in chapter 9 every choice part worded as a pick from the options («أي …»، "which of …") says how write
+   mode shows it (xl), and every list (xl: 1, multi) is reworded to judge each one (xq on the item or xa on the part) */
+const LISTRE = /(^|[\s(«*])أي(\s|$)|\b[Ww]hich (of|one|ones|set|sets|is|are)\b/;
+const btxt = bl => (bl || []).map(b => (b && (b.a || b.e)) || '').join(' ');
+for (const c of CHAPS.filter(c => c.n === 9)) c.D.LESSONS.forEach((L, n) => L && L.steps.forEach(stp => {
+  const items = stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : [];
+  items.forEach(x => (x.parts || [x.p]).forEach((p, i) => {
+    const where = `ch 9 lesson ${n} ${x.id}.${i}`;
+    if (p.w === 'choice' && LISTRE.test(btxt(x.q) + ' ' + (p.a || '') + ' ' + btxt(p.q))) ok(p.xl === 0 || p.xl === 1, `${where}: worded as a pick, needs xl`);
+    if (p.xl === 1 || p.w === 'multi') ok(!!(x.xq || p.xa), `${where}: list needs xq or xa wording`);
+    if (p.xv) ok(p.xv.length === p.opts.length, `${where}: xv length`);
+  }));
+}));
 const engine = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 ok(!/[‎‏‪-‮⁦-⁩]/.test(engine + SCRIPTS.slice(0, -1).map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('')), 'bidi control characters in source');
 console.log(`static content check: ${fails.length ? 'problems above' : 'clean'}`);
@@ -355,6 +370,14 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
   /* no hash: the newest chapter opens first */
   ok((await page.evaluate(() => location.hash)) === '' && (await page.$eval('.chs [aria-current="true"]', a => a.getAttribute('href'))) === '#' + CHAPS[CHAPS.length - 1].pre + 'plan', 'first visit opens the newest chapter');
 
+  /* chapter 9 starts in write mode, chapter 10 in choice mode; the checks below run in choice mode first */
+  const pressed = v => page.getAttribute(`[data-act="mode"][data-v="${v}"]`, 'aria-pressed');
+  for (const c of CHAPS) {
+    await go(c.pre + 'plan');
+    ok((await pressed(c.n === 9 ? 'x' : 'c')) === 'true', `ch ${c.n} starts in ${c.n === 9 ? 'write' : 'choice'} mode`);
+    if (c.n === 9) { await tap('[data-act="mode"][data-v="c"]'); ok((await pressed('c')) === 'true', 'ch 9: switch to choice mode'); }
+  }
+
   async function solveGen(c, name, rounds) {
     for (let r = 0; r < rounds; r++) {
       const seed = await page.evaluate(([cn, n]) => window[cn].genSeed(n), [c.name, name]);
@@ -508,6 +531,175 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
     await page.waitForSelector('#main h1');
     ok((await page.$eval('.chs [aria-current="true"]', a => a.getAttribute('href'))) === '#' + CHAPS[0].pre + 'plan', 'no hash reopens the last chapter used');
     ok(await page.evaluate(ks => ks.every(k => !!localStorage.getItem(k)), CHAPS.map(c => c.key)), 'each chapter keeps its own saved progress');
+  }
+
+  /* ---------- write mode («اكتب بيدك») ---------- */
+  const CONV = new Set(['choice', 'multi', 'props', 'fill', 'order']);
+  const AUTO = new Set(['num', 'builder', 'groups', 'fmap']);
+  const PICKS = '[data-act="opt"], [data-act="mopt"], [data-act="pv"], [data-act="pick"], select';
+  const hasIn = async (k, sel) => !!(await page.$(`[data-part="${k}"] ${sel}`));
+  const cntIn = async (k, sel) => (await page.$$(`[data-part="${k}"] ${sel}`)).length;
+  const pickCount = k => page.$$eval(`[data-part="${k}"] :is(${PICKS})`, els => els.length);
+  const scoreTxt = async () => (await page.textContent('.score')).replace(/\s+/g, ' ').trim();
+  async function solveX(k, p, card, how) {
+    const P = `[data-part="${k}"]`;
+    if (CONV.has(p.w)) {
+      ok((await pickCount(k)) === 0, `${k} ${p.w}: options hidden in write mode`);
+      if (p.w === 'multi' || p.xl === 1) ok((await cntIn(k, '.xlist li')) === p.opts.length, `${k}: list of ${p.opts.length} to judge`);
+      if (p.xl === 0 || p.w === 'fill' || p.w === 'order') ok(!(await hasIn(k, '.xlist')), `${k}: no list`);
+      if (how.giveUp) {
+        await tap(`${P} [data-act="gu"]`);
+        ok((await hasIn(k, '.xans')) && (await fb(k)) === 'no', `${k}: «ما عرفت» shows the answer and counts wrong`);
+        if (card) ok(await page.$eval(card, el => el.classList.contains('rev') && !!el.querySelector('.revmark')), `${k}: item marked for review`);
+        ok((await page.textContent('[data-prog] .pmeta')).includes('مراجعة'), `${k}: lesson progress counts it for review`);
+        await tap(`${P} [data-act="retry"]`);
+        ok((await hasIn(k, '[data-act="cmp"]')) && !(await hasIn(k, '.xans')), `${k}: «جرّب مرة ثانية» starts over`);
+      }
+      await tap(`${P} [data-act="cmp"]`);
+      ok((await hasIn(k, '.xans')) && (await cntIn(k, '[data-act="gr"]')) === 3, `${k}: «قارن» shows the answer and three grades`);
+      if (how.half) {
+        await tap(`${P} [data-act="gr"][data-v="0.5"]`);
+        ok(await page.$eval(`${P} .fb`, el => el.classList.contains('hm')), `${k}: «ناقص» feedback`);
+        if (card) ok(await page.$eval(card, el => el.classList.contains('rev')), `${k}: «ناقص» marks the item for review`);
+      }
+      await tap(`${P} [data-act="gr"][data-v="1"]`);
+      ok((await fb(k)) === 'ok', `${k}: «صح» counts`);
+      return;
+    }
+    if (AUTO.has(p.w)) {
+      ok(await hasIn(k, '[data-act="rv"]'), `${k} ${p.w}: offers «اعرض الجواب»`);
+      if (how.reveal) {
+        await tap(`${P} [data-act="rv"]`);
+        ok((await hasIn(k, '.xans')) && !(await hasIn(k, '[data-act="chk"]')), `${k} ${p.w}: «اعرض الجواب» shows the answer and locks the widget`);
+        await tap(`${P} [data-act="retry"]`);
+        ok(await hasIn(k, '[data-act="chk"]'), `${k}: «جرّب مرة ثانية» unlocks`);
+      }
+    }
+    await solve(k, p, 'p');
+  }
+  async function solveGenX(c, name, rounds) {
+    for (let r = 0; r < rounds; r++) {
+      const seed = await page.evaluate(([cn, n]) => window[cn].genSeed(n), [c.name, name]);
+      const it = await page.evaluate(([cn, n, s]) => window[cn].gen(n, s), [c.name, name, seed]);
+      const k = `g.${name}.${seed}.0`, G = `[data-gen="${name}"]`;
+      ok(!!(await page.$(`[data-part="${k}"]`)), `gen ${name}: part ${k} on page (write mode)`);
+      if (it.sol) ok(!(await page.$(`${G} [data-sol] details`)), `gen ${name}: solution hidden before you try`);
+      await solveX(k, it.p, null, {});
+      ok((await page.textContent(`${G} .gmeta`)).includes(String(r + 1)), `gen ${name} (write mode): counter after ${r + 1} rounds`);
+      if (it.sol) ok(!!(await page.$(`${G} [data-sol] details`)), `gen ${name}: solution shown after`);
+      await tap(`[data-act="gnew"][data-g="${name}"]`);
+    }
+  }
+  for (const c of CHAPS) {
+    const D = c.D, pre = c.pre, tag = `ch ${c.n} write`;
+    await go(pre + 'plan');
+    await tap('[data-act="mode"][data-v="x"]');
+    ok((await pressed('x')) === 'true' && (await page.evaluate(k => localStorage.getItem(k), c.key + '-mode')) === 'x', `${tag}: switch to write mode, saved`);
+    ok(!!(await page.$('.modec a[href="#' + pre + 'review"]')), `${tag}: plan links the review page`);
+    let firstExam = null;
+    for (const L of c.LOADED) {
+      const n = D.LESSONS.indexOf(L);
+      await go(pre + 'lesson-' + n);
+      ok((await page.$$(`[data-steps="${n}"] > .st`)).length === L.steps.length, `${tag} lesson ${n}: opens as far as you read`);
+      const wk = L.steps.find(stp => stp.k === 'worked');
+      if (wk) ok((await page.$$(`[data-wk="${n}.${wk.id}"] .wsteps li:not([hidden])`)).length === 0, `${tag} lesson ${n}: worked examples start closed`);
+      const did = {};
+      for (const stp of L.steps) {
+        const items = stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : [];
+        for (const x of items) {
+          const uid = n + '.' + x.id, parts = x.parts || [x.p], card = `[data-ex="${uid}"]`;
+          if (x.sol) ok(!(await page.$(`[data-sol="${uid}"] details`)), `${uid}: solution hidden before you try`);
+          for (let i = 0; i < parts.length; i++) {
+            const p = parts[i], how = {};
+            if (CONV.has(p.w) && !did.gu) how.giveUp = did.gu = true;
+            else if (CONV.has(p.w) && !did.half) how.half = did.half = true;
+            if (AUTO.has(p.w) && !did.rv) how.reveal = did.rv = true;
+            await solveX(uid + '.' + i, p, parts.length === 1 ? card : null, how);
+          }
+          ok(await page.$eval(card, el => el.classList.contains('done') && !el.classList.contains('rev')), `${tag} ${uid} done`);
+          if (x.sol) ok(!!(await page.$(`[data-sol="${uid}"] details`)), `${uid}: solution shown after`);
+          if (!firstExam && stp.k === 'exam' && parts.some(p => CONV.has(p.w))) firstExam = { n, uid, i: parts.findIndex(p => CONV.has(p.w)) };
+        }
+        if (stp.k === 'gen') await solveGenX(c, stp.g, 2);
+      }
+      const meta = await page.textContent('[data-prog] .pmeta'), nums = (meta.match(/\d+/g) || []).map(Number);
+      ok(nums.length >= 4 && nums[2] === nums[3] && (nums.length < 6 || nums[4] === nums[5]) && !meta.includes('مراجعة'), `${tag} lesson ${n} progress: ${meta}`);
+      await revealAll();
+      await scan(`${tag} lesson ${n}`);
+      await overflow(`${tag} lesson ${n}`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-write-lesson${n}-390.png`), fullPage: true });
+    }
+
+    /* the review page: give up on one exam question, find it there, solve it there */
+    ok(!!firstExam, `${tag}: an exam question to review`);
+    if (firstExam) {
+      const { n, uid, i } = firstExam, k = uid + '.' + i;
+      await go(pre + 'lesson-' + n);
+      await tap(`[data-part="${k}"] [data-act="retry"]`);
+      await tap(`[data-part="${k}"] [data-act="gu"]`);
+      await go(pre + 'plan');
+      ok((await page.textContent('.modec')).replace(/\s+/g, ' ').includes('راجع أخطائك: 1'), `${tag}: plan counts one to review`);
+      await go(pre + 'review');
+      const cards = await page.$$eval('[data-ex]', els => els.map(e => e.dataset.ex));
+      ok(cards.length === 1 && cards[0] === uid, `${tag}: review lists ${uid}, got ${cards.join(' ')}`);
+      await scan(`${tag} review`);
+      await overflow(`${tag} review`);
+      if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-write-review-390.png`), fullPage: true });
+      await tap(`[data-part="${k}"] [data-act="retry"]`);
+      await tap(`[data-part="${k}"] [data-act="cmp"]`);
+      await tap(`[data-part="${k}"] [data-act="gr"][data-v="1"]`);
+      ok(await page.$eval(`[data-ex="${uid}"]`, el => el.classList.contains('done')), `${tag}: solved from the review page`);
+      await page.reload();
+      await page.waitForSelector('#main h1');
+      ok(!(await page.$('[data-ex]')) && (await page.textContent('#main')).includes('ما عندك'), `${tag}: review page empty after solving`);
+    }
+
+    /* mock test: written answers graded by hand after submitting */
+    await go(pre + 'test');
+    const total = D.TEST.reduce((t, x) => t + x.parts.reduce((a, p) => a + p.mk, 0), 0);
+    await tap('[data-act="sub"]');
+    ok((await scoreTxt()).startsWith('0 '), `${tag}: empty test scores 0`);
+    await tap('[data-act="retest"]');
+    for (const x of D.TEST) for (let i = 0; i < x.parts.length; i++) {
+      const p = x.parts[i], k = x.id + '.' + i;
+      if (CONV.has(p.w)) ok((await pickCount(k)) === 0 && !(await hasIn(k, '[data-act="cmp"]')) && !(await hasIn(k, '.xans')), `${tag} test ${k}: written on paper, answer after submitting`);
+      else if (p.w !== 'self') await solve(k, p, 'x');
+    }
+    await tap('[data-act="sub"]');
+    let half = null;
+    for (const x of D.TEST) for (let i = 0; i < x.parts.length; i++) {
+      const p = x.parts[i], k = x.id + '.' + i;
+      if (CONV.has(p.w)) {
+        ok(await hasIn(k, '.xans'), `${tag} test ${k}: answer shown after submitting`);
+        await tap(`[data-part="${k}"] [data-act="gr"][data-v="1"]`);
+        if (!half) half = { k, mk: p.mk };
+      } else if (p.w === 'self') await solve(k, p, 'x');
+    }
+    let sc = await scoreTxt();
+    ok(sc.startsWith(total + ' ') && sc.endsWith(' ' + total), `${tag}: full test scores ${total}, got ${sc}`);
+    if (half) {
+      await tap(`[data-part="${half.k}"] [data-act="gr"][data-v="0.5"]`);
+      sc = await scoreTxt();
+      ok(sc.startsWith(String(Math.round((total - half.mk / 2) * 10) / 10) + ' '), `${tag}: «ناقص» gives half of ${half.mk}: ${sc}`);
+      await tap(`[data-part="${half.k}"] [data-act="gr"][data-v="1"]`);
+    }
+    await revealAll();
+    await scan(`${tag} test`);
+    await overflow(`${tag} test`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-write-test-390.png`), fullPage: true });
+
+    /* the mode stays after a reload; the choice-mode progress is untouched */
+    await page.reload();
+    await page.waitForSelector('#main h1');
+    await go(pre + 'plan');
+    ok((await pressed('x')) === 'true', `${tag}: write mode kept after reload`);
+    ok(await page.evaluate(k => !!localStorage.getItem(k), c.key + '-x'), `${tag}: progress saved under ${c.key}-x`);
+    await tap('[data-act="mode"][data-v="c"]');
+    await go(pre + 'lesson-' + D.LESSONS.indexOf(c.LOADED[1]));
+    const cm = ((await page.textContent('[data-prog] .pmeta')).match(/\d+/g) || []).map(Number);
+    ok(cm[2] === cm[3], `${tag}: choice-mode progress kept (${cm.join(' ')})`);
+    ok(await page.$$eval('[data-act="opt"]', b => b.length > 0), `${tag}: options back in choice mode`);
+    if (c.n === 9) { await go(pre + 'plan'); await tap('[data-act="mode"][data-v="x"]'); }
   }
 
   /* desktop and dark screenshots */
