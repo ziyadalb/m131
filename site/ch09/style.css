@@ -359,6 +359,9 @@ svg .ed, svg .lp { fill: none; stroke: currentColor; stroke-width: 1.8; }
 svg .ed.hl { stroke: var(--ok); stroke-width: 2.4; }
 svg .ahh { fill: var(--ok); }
 svg .nd.hot circle { fill: var(--oksoft); stroke: var(--ok); stroke-width: 2.4; }
+svg .ed.bd { stroke: var(--trap); stroke-width: 2.4; }
+svg .ahb { fill: var(--trap); }
+svg .nd.bad circle { fill: var(--trapsoft); stroke: var(--trap); stroke-width: 2.4; stroke-dasharray: 4 3; }
 svg .fnl { fill: var(--math); font-size: 16px; font-weight: 700; font-style: italic; }
 svg.pic.w3 { width: min(440px, 100%); }
 svg .set { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }

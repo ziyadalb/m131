@@ -245,7 +245,9 @@ function fnSvg(o) {
   const names = o.names || ['A', 'B', 'C'].slice(0, nc), fl = o.fl || (nc === 3 ? ['f', 'g'] : ['f']);
   const hot = (o.hot || []).map(c => new Set((c || []).map(String)));
   const isHot = (j, v) => !!hot[j] && hot[j].has(v);
-  const id = 'ah' + (++UID), idh = id + 'h', gap = 44, r = 15, dx = 150;
+  const bad = (o.bad || []).map(c => new Set((c || []).map(String)));
+  const isBad = (j, v) => !!bad[j] && bad[j].has(v);
+  const id = 'ah' + (++UID), idh = id + 'h', idb = id + 'b', gap = 44, r = 15, dx = 150;
   const xs = cols.map((_, j) => 70 + j * dx);
   const rows = Math.max(...cols.map(c => c.length), 1);
   const mid = 64 + gap * (rows - 1) / 2, Ht = mid * 2 + 4;
@@ -261,17 +263,17 @@ function fnSvg(o) {
       const p1 = pos[j] && pos[j][String(a)], p2 = pos[j + 1] && pos[j + 1][String(b)];
       if (!p1 || !p2) continue;
       const [x1, y1] = p1, [x2, y2] = p2, ddx = x2 - x1, ddy = y2 - y1, L = Math.hypot(ddx, ddy), ux = ddx / L, uy = ddy / L;
-      const hl = isHot(j, String(a)) && isHot(j + 1, String(b));
-      h += `<path class="ed${hl ? ' hl' : ''}" d="M${f1(x1 + ux * (r + 1))},${f1(y1 + uy * (r + 1))} L${f1(x2 - ux * (r + 3))},${f1(y2 - uy * (r + 3))}" marker-end="url(#${hl ? idh : id})"/>`;
+      const hl = isHot(j, String(a)) && isHot(j + 1, String(b)), bd = !hl && isBad(j, String(a)) && isBad(j + 1, String(b));
+      h += `<path class="ed${hl ? ' hl' : ''}${bd ? ' bd' : ''}" d="M${f1(x1 + ux * (r + 1))},${f1(y1 + uy * (r + 1))} L${f1(x2 - ux * (r + 3))},${f1(y2 - uy * (r + 3))}" marker-end="url(#${hl ? idh : bd ? idb : id})"/>`;
     }
   });
   cols.forEach((c, j) => c.forEach(v => {
     const [x, y] = pos[j][v];
-    h += `<g class="nd${isHot(j, v) ? ' hot' : ''}"><circle cx="${x}" cy="${f1(y)}" r="${r}"/><text x="${x}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central">${esc(v)}</text></g>`;
+    h += `<g class="nd${isHot(j, v) ? ' hot' : ''}${isBad(j, v) ? ' bad' : ''}"><circle cx="${x}" cy="${f1(y)}" r="${r}"/><text x="${x}" y="${f1(y)}" text-anchor="middle" dominant-baseline="central">${esc(v)}</text></g>`;
   }));
   const lab = o.label || ('رسم أسهم: ' + (o.maps || []).map((mp, j) => (fl[j] || '') + ' = {' + mp.map(([a, b]) => `(${a}, ${b})`).join(', ') + '}').join('، '));
   const Wd = xs[nc - 1] + 70;
-  return `<svg class="pic${nc > 2 ? ' w3' : ''}" viewBox="0 0 ${Wd} ${f1(Ht + 6)}" role="img" aria-label="${esc(lab)}"><defs>${marker(id)}${marker(idh, 'ahh')}</defs>${h}</svg>`;
+  return `<svg class="pic${nc > 2 ? ' w3' : ''}" viewBox="0 0 ${Wd} ${f1(Ht + 6)}" role="img" aria-label="${esc(lab)}"><defs>${marker(id)}${marker(idh, 'ahh')}${marker(idb, 'ahb')}</defs>${h}</svg>`;
 }
 function props3() {
   const a = relSvg(['x', 'y', 'z'], ['x,x', 'y,y', 'z,z'], { label: 'كل نقطة عليها حلقة' });
@@ -1084,6 +1086,35 @@ G.pre = { make(r) {
     q: [QE('f(x) = ' + rule + ',  x ≠ ' + fmtN(c) + '. Find x such that f(x) = ' + fmtN(y) + '.')],
     p: { w: 'num', neg: true, f: [{ l: 'x =', ans: x }] },
     sol: [QE('y(' + den + ') = ' + a + 'x\nxy ' + (c < 0 ? '+ ' + (-c) : '− ' + c) + 'y = ' + a + 'x\nx(y − ' + a + ') = ' + lin([[c, 'y']]) + '\nx = ' + lin([[c, 'y']]) + '/(y − ' + a + ') = ' + fmtN(c) + ' · ' + par(y) + '/(' + fmtN(y) + ' − ' + a + ') = ' + fmtN(x)), QA('اضرب في المقام، جمّع حدود `x` في طرف، وطلّع `x` عامل مشترك.')]
+  };
+} };
+
+/* lesson 4 */
+G.nbij = { make(r) {
+  const n = ri(r, 2, 5), m = r() < 0.7 ? n : ri(r, 2, 5);
+  let nb = 1;
+  for (let i = 2; i <= n; i++) nb *= i;
+  if (m !== n) nb = 0;
+  return {
+    q: [QE('|A| = ' + n + ' and |B| = ' + m + '. How many bijective functions are there from A to B? How many functions?')],
+    p: { w: 'num', f: [{ l: 'bijections =', ans: nb }, { l: 'functions =', ans: m ** n }] },
+    sol: [QE((m === n ? 'bijections: ' + n + '! = ' + range(1, n).reverse().join(' · ') + ' = ' + nb : 'bijections: 0, since |A| ≠ |B|') + '\nfunctions: |B|^|A| = ' + m + '^' + n + ' = ' + m ** n),
+      QA(m === n ? 'في التقابل العنصر الأول له `' + n + '` اختيارات، واللي بعده أقل بواحد، لين آخر عنصر له اختيار واحد.' : 'ما فيه تقابل بين مجموعتين منتهيتين عدد عناصرهم مختلف.')]
+  };
+} };
+G.ontox = { make(r) {
+  let a, b, c;
+  do { a = pk(r, [1, 2, 3, 4, 5, -2, -3]); b = ri(r, -5, 5); c = pk(r, [1, 2, 3, 4, -1, -2]); } while (a * c + b === 0);
+  const num = lin([[a, 'x'], [b, '']]), den = lin([[1, 'x'], [-c, '']]), ya = lin([[1, 'y'], [-a, '']]), top = lin([[c, 'y'], [b, '']]);
+  const right = '(' + top + ')/(' + ya + ')';
+  const wrong = ['(' + lin([[c, 'y'], [-b, '']]) + ')/(' + ya + ')', '(' + top + ')/(' + lin([[a, ''], [-1, 'y']]) + ')',
+    '(' + lin([[a, 'y'], [b, '']]) + ')/(' + lin([[1, 'y'], [-c, '']]) + ')', '(' + lin([[b, 'y'], [c, '']]) + ')/(' + ya + ')'];
+  return {
+    q: [QE('f : ℝ − {' + fmtN(c) + '} → ℝ − {' + fmtN(a) + '}, f(x) = (' + num + ')/(' + den + ').\nTo prove that f is onto, let y ∈ ℝ − {' + fmtN(a) + '}. Which x do you choose?')],
+    p: choiceOf(r, right, wrong, good => (good ? 'حل `y = f(x)`: اضرب في المقام، جمّع حدود `x` في طرف، وطلّعها عامل مشترك.' : 'حل `y = f(x)` خطوة خطوة، وانتبه للإشارات. وتأكد: لو عوّضت `x` لازم يطلع `f(x) = y`.')),
+    sol: [QE('y(' + den + ') = ' + num + '\n' + lin([[1, 'xy'], [-c, 'y']]) + ' = ' + num + '\nx(' + ya + ') = ' + top + '\nx = ' + right +
+      '\nx ≠ ' + fmtN(c) + ': if x = ' + fmtN(c) + ', then ' + top + ' = ' + lin([[c, 'y'], [-a * c, '']]) + ', so ' + fmtN(b) + ' = ' + fmtN(-a * c) + ', which is impossible.'),
+      QA('وفي البرهان لا تنسى السطرين: المقام `' + ya + '` مو صفر لأن `y ≠ ' + fmtN(a) + '`، و `x ≠ ' + fmtN(c) + '` بالتناقض.')]
   };
 } };
 
