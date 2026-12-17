@@ -22,6 +22,11 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - Arabic file names don't glob reliably in bash; use Python `os.listdir`.
 
 ## Analyses
+- Final exam plan: `analysis/final/final_plan.md`, written Thu 17 Dec 2026 after the user finished Chapter 9.
+  - Maps the 40 marks of the 1447 final by chapter. Ch10, Ch11, Ch15 and limits carry 22 of them; Ch6 carries 0.
+  - Records that questions recur: this semester's Midterm 2 repeated two Midterm 2 1447 questions word for word.
+  - Scans the older finals.
+  - Sets a three-day plan: Thursday Ch10 + Ch11, Friday Ch15 + limits, Saturday review and a timed run of the 1447 final.
 - Chapter 9 (Equivalence Relations): `analysis/ch09/ch09_analysis.md` (three rounds: inventory, detailed study with all plan exercises solved, verification/frequency/predictions), `analysis/ch09/ch09_exam_questions.csv` (50 exam items), `analysis/ch09/ch09_checks.py` (140 brute-force checks; run `python3 ch09_checks.py`).
   - Teaching plan: `analysis/ch09/ch09_teaching_plan.md` (three design rounds: diagnosis, lesson design with chosen worked examples and practice, beginner walk-through review). It plans 6 lessons, 20 worked examples, 21 practice items and a mock test, and maps all 56 plan exercises.
   - Teaching method v2: `analysis/ch09/ch09_teaching_v2.md`, written after the user found v1's explanations too thin, its design odd and its practice too short. Three rounds: diagnosis, the new method (start from zero, one idea per step), and a plan to finish the chapter in one evening plus the design system. Its last section records the later addition of the textbook plan exercises to the lessons.
