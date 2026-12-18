@@ -37,7 +37,7 @@ for (const c of CHAPS) {
 }
 const AR = /[؀-ۿ]/;
 const FORBID = /[A-Za-z0-9=<>+−×÷≤≥≠≡∈∉⊆⊂⊇∩∪∅⟹⟸⟺→←↔∣∤ℤℕℝℚ⁻¹²³ⁿ₀-₉∀∃\[\]{}|\/\\^_%#~@$&*π√∞–-]/;
-const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy', 'hl', 'note', 'th', 'sub', 'wl', 'star', 'xa', 'xany',
+const ARKEYS = new Set(['a', 't', 'src', 'trap', 'extra', 'ask', 'cap', 'h', 'okWhy', 'hl', 'note', 'th', 'sub', 'wl', 'star', 'xa', 'xany', 'fr', 'hot',
   'title', 'eyebrow', 'h1', 'lead', 'mine', 'crumb', 'testCard', 'sheetCard', 'testLead']);
 const ARARR = new Set(['why', 'ul', 'ol', 'goal', 'do', 'traps', 'b', 'q', 'sol', 'hint', 'model', 'th']);
 const ENKEYS = new Set(['e', 'l', 'r', 'wr', 'write']);
@@ -57,6 +57,11 @@ function walk(v, where, key) {
   } else if (Array.isArray(v)) {
     if (key === 'say') v.forEach((r, i) => { checkEn(r[0], `${where}[${i}][0]`); checkEn(r[1], `${where}[${i}][1]`); checkAr(r[2], `${where}[${i}][2]`); });
     else if (key === 'rows') v.forEach((r, i) => r.forEach(c => checkEn(String(c), `${where}[${i}]`)));
+    else if (key === 'st') v.forEach((r, i) => {
+      ok(Array.isArray(r) && r.length === 2 && (r[0] || r[1]), `${where}[${i}]: a solution row is [reason, line]`);
+      if (r[0] != null) checkAr(r[0], `${where}[${i}][0]`);
+      if (r[1] != null) checkEn(r[1], `${where}[${i}][1]`);
+    });
     else if (v.length && v.every(x => typeof x === 'string')) {
       v.forEach((s, i) => { if (ARARR.has(key)) checkAr(s, `${where}[${i}]`); else if (ENARR.has(key)) checkEn(s, `${where}[${i}]`); });
     } else v.forEach((x, i) => walk(x, `${where}[${i}]`, key));
@@ -92,7 +97,27 @@ for (const c of CHAPS) {
     });
     ok(D.META[n] && D.META[n].goal.length >= 2, `ch ${c.n} lesson ${n} has META with goals`);
   });
+  /* the exam track: every exam item sits in exactly one group and has a solution written as in the exam;
+     every exercise left in the lessons (not the optional ones) has one too */
+  const SO = D.SOLS || {}, all = new Set(), exU = [], core = [];
+  D.LESSONS.forEach((L, n) => L && L.steps.forEach(stp => (stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : []).forEach(x => {
+    const u = n + '.' + x.id;
+    all.add(u);
+    if (stp.k === 'exam') exU.push(u);
+    else if ((stp.k === 'try' || stp.k === 'book') && !stp.opt) core.push(u);
+  })));
+  for (const k of Object.keys(SO)) ok(all.has(k), `ch ${c.n} SOLS ${k}: no such item`);
+  const inG = (D.EXAMS || []).flatMap(g => g.ids);
+  ok(inG.length && new Set(inG).size === inG.length, `ch ${c.n} EXAMS: groups exist and no id is in two groups`);
+  for (const u of exU) ok(inG.includes(u), `ch ${c.n} EXAMS: exam item ${u} is in no group`);
+  for (const u of inG) ok(exU.includes(u), `ch ${c.n} EXAMS: ${u} is not an exam item`);
+  (D.EXAMS || []).forEach((g, i) => ok(g.t && g.fr && D.LESSONS[g.L] && g.ids.length, `ch ${c.n} EXAMS group ${i}: needs t, fr, L and ids`));
+  for (const u of exU.concat(core)) ok(!!SO[u], `ch ${c.n} ${u}: needs a solution written as in the exam (SOLS)`);
+  c.SO = SO;
 }
+/* the solution an item shows (SOLS replaces sol, or the model of a lone self part), and where it shows */
+const soloSelf = x => { const ps = x.parts || [x.p]; return ps.length === 1 && ps[0].w === 'self'; };
+const hasSol = (c, uid, x) => (c.SO[uid] ? !soloSelf(x) : !!x.sol);
 /* write mode: in chapter 9 every choice part worded as a pick from the options («أي …»، "which of …") says how write
    mode shows it (xl), and every list (xl: 1, multi) is reworded to judge each one (xq on the item or xa on the part) */
 const LISTRE = /(^|[\s(«*])أي(\s|$)|\b[Ww]hich (of|one|ones|set|sets|is|are)\b/;
@@ -418,6 +443,10 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
           await tap('[data-act="more"]');
           ok((await page.$$(`[data-steps="${n}"] > .st`)).length === si + 1, `${tag} lesson ${n}: «كمّل» shows step ${si + 1}`);
           ok(await page.evaluate(i => document.activeElement && document.activeElement.dataset.step === String(i), si), `${tag} lesson ${n}: focus moves to step ${si + 1}`);
+          if (L.steps[si].opt) {
+            ok(!(await page.$eval(`[data-step="${si}"] details.opt`, d => d.open)), `${tag} lesson ${n}: optional exercises start folded`);
+            await page.$eval(`[data-step="${si}"] details.opt`, d => { d.open = true; });
+          }
         }
         const stp = L.steps[si];
         if (stp.k === 'worked') {
@@ -466,6 +495,19 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-lesson${n}-390.png`), fullPage: true });
     }
 
+    /* past exam questions page: the lessons' own exam items, grouped */
+    await go(pre + 'exams');
+    const exN = D.EXAMS.reduce((a, g) => a + g.ids.length, 0);
+    ok((await page.$$('#main .xg')).length === D.EXAMS.length, `${tag}: exams page shows every group`);
+    ok((await page.$$('#main .xg [data-ex]')).length === exN, `${tag}: exams page shows every exam question`);
+    ok((await page.textContent('[data-xprog] .pmeta')).includes(String(exN)) && (await page.$eval('[data-xprog] [data-pct]', el => el.dataset.pct)) === '100', `${tag}: exam questions solved in the lessons count here`);
+    await tap('[data-act="jump"][data-id="xg-1"]');
+    ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'xg-1'), `${tag}: the list of types jumps to a type`);
+    await revealAll();
+    await scan(`${tag} exams`);
+    await overflow(`${tag} exams`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-exams-390.png`), fullPage: true });
+
     /* persistence and plan after the lessons */
     await page.reload();
     await page.waitForSelector('#main h1');
@@ -509,7 +551,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
     /* top bar fits and marks the current page */
     for (const w of [360, 1280]) {
       await page.setViewportSize({ width: w, height: 900 });
-      for (const v of ['plan', 'test', 'sheet']) {
+      for (const v of ['plan', 'exams', 'test', 'sheet']) {
         await go(pre + v);
         const r = await page.$eval('.top', el => ({ over: el.scrollWidth - el.clientWidth, h: el.getBoundingClientRect().height }));
         ok(r.over <= 1 && r.h <= 60, `${tag}: top bar at ${w}px on ${v}: overflow ${r.over}, height ${r.h}`);
@@ -577,16 +619,18 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
     }
     await solve(k, p, 'p');
   }
+  /* a solution shows open under the item, or inside the answer box of a one-part item */
+  const solSeen = async sel => !!(await page.$(`${sel} [data-sol] details, ${sel} .xsol, ${sel} .xans.xp`));
   async function solveGenX(c, name, rounds) {
     for (let r = 0; r < rounds; r++) {
       const seed = await page.evaluate(([cn, n]) => window[cn].genSeed(n), [c.name, name]);
       const it = await page.evaluate(([cn, n, s]) => window[cn].gen(n, s), [c.name, name, seed]);
       const k = `g.${name}.${seed}.0`, G = `[data-gen="${name}"]`;
       ok(!!(await page.$(`[data-part="${k}"]`)), `gen ${name}: part ${k} on page (write mode)`);
-      if (it.sol) ok(!(await page.$(`${G} [data-sol] details`)), `gen ${name}: solution hidden before you try`);
+      if (it.sol) ok(!(await solSeen(G)), `gen ${name}: solution hidden before you try`);
       await solveX(k, it.p, null, {});
       ok((await page.textContent(`${G} .gmeta`)).includes(String(r + 1)), `gen ${name} (write mode): counter after ${r + 1} rounds`);
-      if (it.sol) ok(!!(await page.$(`${G} [data-sol] details`)), `gen ${name}: solution shown after`);
+      if (it.sol) ok(await solSeen(G), `gen ${name}: solution shown after`);
       await tap(`[data-act="gnew"][data-g="${name}"]`);
     }
   }
@@ -604,11 +648,12 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
       const wk = L.steps.find(stp => stp.k === 'worked');
       if (wk) ok((await page.$$(`[data-wk="${n}.${wk.id}"] .wsteps li:not([hidden])`)).length === 0, `${tag} lesson ${n}: worked examples start closed`);
       const did = {};
+      await page.$$eval('details.opt', ds => ds.forEach(d => { d.open = true; }));
       for (const stp of L.steps) {
         const items = stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : [];
         for (const x of items) {
           const uid = n + '.' + x.id, parts = x.parts || [x.p], card = `[data-ex="${uid}"]`;
-          if (x.sol) ok(!(await page.$(`[data-sol="${uid}"] details`)), `${uid}: solution hidden before you try`);
+          if (hasSol(c, uid, x)) ok(!(await solSeen(card)), `${uid}: solution hidden before you try`);
           for (let i = 0; i < parts.length; i++) {
             const p = parts[i], how = {};
             if (CONV.has(p.w) && !did.gu) how.giveUp = did.gu = true;
@@ -617,7 +662,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
             await solveX(uid + '.' + i, p, parts.length === 1 ? card : null, how);
           }
           ok(await page.$eval(card, el => el.classList.contains('done') && !el.classList.contains('rev')), `${tag} ${uid} done`);
-          if (x.sol) ok(!!(await page.$(`[data-sol="${uid}"] details`)), `${uid}: solution shown after`);
+          if (hasSol(c, uid, x)) ok(await solSeen(card), `${uid}: solution shown after`);
           if (!firstExam && stp.k === 'exam' && parts.some(p => CONV.has(p.w))) firstExam = { n, uid, i: parts.findIndex(p => CONV.has(p.w)) };
         }
         if (stp.k === 'gen') await solveGenX(c, stp.g, 2);
@@ -629,6 +674,15 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
       await overflow(`${tag} lesson ${n}`);
       if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-write-lesson${n}-390.png`), fullPage: true });
     }
+
+    /* the exams page in write mode: the written answers count, and every answer shows with its reasons */
+    await go(pre + 'exams');
+    ok((await page.$eval('[data-xprog] [data-pct]', el => el.dataset.pct)) === '100', `${tag}: exams page counts the questions answered in the lessons`);
+    ok((await page.$$('#main .xg [data-ex].done')).length === D.EXAMS.reduce((a, g) => a + g.ids.length, 0), `${tag}: every exam question shows as done`);
+    await revealAll();
+    await scan(`${tag} exams`);
+    await overflow(`${tag} exams`);
+    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `c${c.n}-write-exams-390.png`), fullPage: true });
 
     /* the review page: give up on one exam question, find it there, solve it there */
     ok(!!firstExam, `${tag}: an exam question to review`);

@@ -71,9 +71,6 @@ window.CH10.LESSONS[5] = { steps: [
       { th: '`g` متباينة، فنشيلها. العنصرين `f(a₁)` و `f(a₂)` في `B`.', wr: 'Since g is one-to-one, f(a₁) = f(a₂).' },
       { th: '`f` متباينة، فنشيلها، ونختم.', wr: 'Since f is one-to-one, a₁ = a₂. Hence g ∘ f is one-to-one.' }
     ] },
-  { k: 'check', id: 'c5', h: 'رتّب البرهان', q: [E('Prove: if f : A → B and g : B → C are onto, then g ∘ f is onto.'), A('رتّب الأسطر. فيه سطر زيادة غلط.')],
-    p: { w: 'order', steps: ['Let c ∈ C.', 'Since g is onto, there exists b ∈ B such that g(b) = c.', 'Since f is onto, there exists a ∈ A such that f(a) = b.', 'Then (g ∘ f)(a) = g(f(a)) = g(b) = c. So g ∘ f is onto.'], bad: ['Let a ∈ A.'] } },
-
   { k: 'idea', h: 'بالعكس: وش تقول لك `g ∘ f` عن `f` و `g`؟', b: [
     A('تمرين `10.42` و `10.43` يسألون بالعكس: لو عرفنا شي عن `g ∘ f`، وش نعرف عن `f` و `g`؟'),
     T(['if g ∘ f is', 'then', 'but not necessarily'], ['one-to-one', 'f is one-to-one', 'g'], ['onto', 'g is onto', 'f']),
@@ -88,23 +85,10 @@ window.CH10.LESSONS[5] = { steps: [
       { th: 'نطبّق `g` على الطرفين. هذا مسموح دايماً، لأن `g` دالة: نفس المدخل يعطي نفس المخرج.', wr: 'Then g(f(a₁)) = g(f(a₂)), that is, (g ∘ f)(a₁) = (g ∘ f)(a₂).' },
       { th: '`g ∘ f` متباينة، فنطلع `a₁ = a₂`.', wr: 'Since g ∘ f is one-to-one, a₁ = a₂. Hence f is one-to-one.' }
     ] },
-  { k: 'check', id: 'c6', q: [A('سؤال ميد `2` `1446`: تبي مثال فيه `f : A → B` شاملة و `g : B → C` متباينة، لكن `g ∘ f` **مو** شاملة. أي مثال يمشي؟')],
-    xq: [A('سؤال ميد `2` `1446`: اكتب مثال فيه `f : A → B` شاملة و `g : B → C` متباينة، لكن `g ∘ f` **مو** شاملة.')],
-    p: { w: 'choice', xl: 0, xany: 'مثالك ممكن يختلف: لأن `f` شاملة، `g ∘ f` شاملة بالضبط لما `g` شاملة. فالمهم يكون في `C` عنصر ما يطلع من `g`.', opts: [{ e: 'A = B = {1}, C = {1, 2}, f(1) = 1, g(1) = 1' }, { e: 'A = {1, 2}, B = C = {1}, f(1) = f(2) = 1, g(1) = 1' }, { e: 'A = B = C = {1, 2}, f = g = the identity' }], ok: 0,
-      why: ['`g ∘ f = {(1, 1)}`، و `2 ∈ C` ما له أصل.', 'هنا `g ∘ f` شاملة: `C = {1}` و `(g ∘ f)(1) = 1`.', 'المحايدة تقابل، فـ `g ∘ f` شاملة.'] } },
-
   { k: 'try', h: 'تمارين على الدرس كله', items: [
-    { id: 't1', q: [E('A = {1, 2, 3, 4},  B = {a, b, c},  C = {x, y, z}\nf = {(1, c), (2, a), (3, a), (4, b)},  g = {(a, z), (b, x), (c, x)}'), A('ابنِ `g ∘ f`.')],
-      p: { w: 'fmap', A: ['1', '2', '3', '4'], B: ['x', 'y', 'z'], fn: 'g ∘ f', bn: 'C', exact: [['1', 'x'], ['2', 'z'], ['3', 'z'], ['4', 'x']] } },
-    { id: 't2', q: [A('خذ `f(x) = x² − 1` و `g(x) = 3x + 2`. احسب:')],
-      p: { w: 'num', f: [{ l: '(g ∘ f)(−2) =', ans: 11 }, { l: '(f ∘ g)(−2) =', ans: 15 }] },
-      sol: [E('(g ∘ f)(−2) = g(f(−2)) = g(3) = 11\n(f ∘ g)(−2) = f(g(−2)) = f(−4) = 15')] },
     { id: 't3', q: [A('خذ `f(x) = 2x − 1` و `g(x) = x²`. وش `(f ∘ g)(x)`؟')],
       p: { w: 'choice', opts: [{ e: '2x² − 1' }, { e: '(2x − 1)²' }, { e: '2x³ − x²' }, { e: '4x² − 1' }], ok: 0,
         why: ['`f(x²) = 2x² − 1`.', 'هذي `g ∘ f`.', 'هذا ضرب `f(x) · g(x)`.', 'ربّعت `2x` بالغلط.'] } },
-    { id: 't4', q: [E('On ℤ₅:  f([a]) = [2a + 1],  g([a]) = [3a].'), A('احسب، واكتب كل صنف بأصغر ممثل له:')],
-      p: { w: 'num', f: [{ l: '(g ∘ f)([3]) = [', r: ']', ans: 1, mod: 5 }, { l: '(f ∘ g)([3]) = [', r: ']', ans: 4, mod: 5 }] },
-      sol: [E('(g ∘ f)([3]) = g([7]) = [21] = [1]\n(f ∘ g)([3]) = f([9]) = [19] = [4]')] },
     { id: 't5', q: [E('Prove: if g ∘ f is onto, then g is onto.'), A('رتّب الأسطر. فيه سطر زيادة غلط.')],
       p: { w: 'order', steps: ['Assume that g ∘ f is onto, and let c ∈ C.', 'Since g ∘ f is onto, there exists a ∈ A such that (g ∘ f)(a) = c.', 'Let b = f(a). Then b ∈ B.', 'And g(b) = g(f(a)) = (g ∘ f)(a) = c. So g is onto.'], bad: ['Since g is onto, there exists b ∈ B such that g(b) = c.'] } },
     { id: 't6', q: [E('Let f : A → B and g : B → C. Prove: if g ∘ f is onto and g is one-to-one, then f is onto.'), A('أصعب شوي. اكتبه في ورقة، بعدين صحح نفسك.')],
@@ -126,9 +110,6 @@ window.CH10.LESSONS[5] = { steps: [
           why: ['`[21a] = [a]` لأن `21 ≡ 1 (mod 10)`. والنظرية في الدرس `6` تقول: `g ∘ f = i` و `f ∘ g = i` يعني `g = f⁻¹`.', '`f([1]) = [3]` و `g([1]) = [7]`.', 'الاثنين يطلعون `[21a] = [a]`.'] }
       ],
       sol: [E('(g ∘ f)([a]) = g([3a]) = [21a] = [a],   (f ∘ g)([a]) = f([7a]) = [21a] = [a].\nSo g ∘ f = f ∘ g = i (the identity on ℤ₁₀). Hence f and g are bijective, and g = f⁻¹.')] },
-    { id: 'k40', src: 'تمرين `10.40`', q: [E('Let A and B be nonempty sets. Prove that if f : A → B, then f ∘ i_A = f and i_B ∘ f = f.')],
-      p: { w: 'self', model: [E('Both sides are functions from A to B. For every a ∈ A:\n(f ∘ i_A)(a) = f(i_A(a)) = f(a),  and  (i_B ∘ f)(a) = i_B(f(a)) = f(a).\nSo f ∘ i_A = f and i_B ∘ f = f.')],
-        rub: [{ a: 'أخذت `a ∈ A` عام.' }, { a: 'فكّيت التركيب بالتعريف في المساواتين، ووصلت `f(a)`.' }] } },
     { id: 'k41', src: 'تمرين `10.41` · مهم للاختبار', q: [E('Let A be a nonempty set and let f : A → A be a function. Prove that if f ∘ f = i_A, then f is bijective.')],
       p: { w: 'self', model: [E('One-to-one: assume f(a) = f(b). Applying f: f(f(a)) = f(f(b)), so i_A(a) = i_A(b), that is, a = b.\nOnto: let b ∈ A. Choose x = f(b) ∈ A. Then f(x) = f(f(b)) = i_A(b) = b.\nTherefore f is bijective.')],
         rub: [{ a: 'التباين: طبّقت `f` على `f(a) = f(b)`، ووصلت `a = b`.' }, { a: 'الشمول: اخترت `x = f(b)`.' }, { a: 'عوّضت: `f(f(b)) = b`، وختمت بالتقابل.' }] } },
@@ -155,6 +136,12 @@ window.CH10.LESSONS[5] = { steps: [
         { w: 'props', a: '`(b)` و `(c)`:', pn: 'fn', ans: [1, 1], why: ['`(g ∘ f)(a, b) = (2a + b, a + b)`. لو تساوت قيمتين، طرح الخانتين يعطي `a = a′`، بعدها `b = b′`.', 'لأي `(p, q) ∈ B × B` خذ `a = p − q` (زوجي) و `b = 2q − p` (فردي).'] }
       ],
       sol: [E('(g ∘ f)(a, b) = g(a + b, a) = (2a + b, a + b).  (a) (g ∘ f)(18, 11) = (47, 29).\n(b) If (2a + b, a + b) = (2a′ + b′, a′ + b′), subtracting gives a = a′, and then b = b′. One-to-one.\n(c) For (p, q) ∈ B × B, take a = p − q (even) and b = 2q − p (odd). Then (g ∘ f)(a, b) = (p, q). Onto.')] },
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
+    { id: 'k40', src: 'تمرين `10.40`', q: [E('Let A and B be nonempty sets. Prove that if f : A → B, then f ∘ i_A = f and i_B ∘ f = f.')],
+      p: { w: 'self', model: [E('Both sides are functions from A to B. For every a ∈ A:\n(f ∘ i_A)(a) = f(i_A(a)) = f(a),  and  (i_B ∘ f)(a) = i_B(f(a)) = f(a).\nSo f ∘ i_A = f and i_B ∘ f = f.')],
+        rub: [{ a: 'أخذت `a ∈ A` عام.' }, { a: 'فكّيت التركيب بالتعريف في المساواتين، ووصلت `f(a)`.' }] } },
     { id: 'k46', src: 'تمرين `10.46`', q: [E('Let A be the set of odd integers and B the set of even integers. f : A × B → A × A is defined by f(a, b) = (3a − b, a + b), and g : A × A → B × A by g(c, d) = (c − d, 2c + d).\n(a) Determine (g ∘ f)(3, 8).  (b) Is g ∘ f : A × B → B × A one-to-one?  (c) Is g ∘ f onto?')],
       parts: [
         { w: 'num', a: '`(a)`', neg: true, f: [{ l: 'first coordinate =', ans: -10 }, { l: 'second coordinate =', ans: 13 }] },
@@ -170,9 +157,8 @@ window.CH10.LESSONS[5] = { steps: [
     { id: 'k48', src: 'تمرين `10.48`', q: [E('The composition g ∘ f : (0, 1) → ℝ is given by (g ∘ f)(x) = (4x − 1)/(2√(x − x²)), where f : (0, 1) → (−1, 1) is f(x) = 2x − 1. Determine g.')],
       p: { w: 'choice', opts: [{ e: 'g(x) = (2x + 1)/√(1 − x²)' }, { e: 'g(x) = (4x − 1)/(2√(x − x²))' }, { e: 'g(x) = (2x − 1)/√(1 − x²)' }], ok: 0,
         why: ['حط `y = 2x − 1`، يعني `x = (y + 1)/2`: البسط `2y + 1`، والمقام `√(1 − y²)`.', 'هذي `g ∘ f` نفسها، مو `g`.', 'راجع البسط: `4x − 1 = 2(y + 1) − 1 = 2y + 1`.'] },
-      sol: [E('Let y = f(x) = 2x − 1, so x = (y + 1)/2.\n4x − 1 = 2y + 1,   x − x² = x(1 − x) = ((1 + y)/2)((1 − y)/2) = (1 − y²)/4.\nSo 2√(x − x²) = √(1 − y²), and g(y) = (2y + 1)/√(1 − y²) for y ∈ (−1, 1).')] }
+      sol: [E('Let y = f(x) = 2x − 1, so x = (y + 1)/2.\n4x − 1 = 2y + 1,   x − x² = x(1 − x) = ((1 + y)/2)((1 − y)/2) = (1 − y²)/4.\nSo 2√(x − x²) = √(1 − y²), and g(y) = (2y + 1)/√(1 − y²) for y ∈ (−1, 1).')] },
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'ميد `2` · `1445` الفصل الأول', mk: 3, q: [E('Prove that the composition of two one-to-one mappings is one-to-one.')],
       p: { w: 'self', model: [E('Let f : A → B and g : B → C be one-to-one. Assume (g ∘ f)(a₁) = (g ∘ f)(a₂), where a₁, a₂ ∈ A.\nThen g(f(a₁)) = g(f(a₂)). Since g is one-to-one, f(a₁) = f(a₂).\nSince f is one-to-one, a₁ = a₂. Hence g ∘ f is one-to-one.')],

@@ -462,3 +462,57 @@ table.res { border-collapse: collapse; width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- solutions written as in the exam, with the reason for each line ---------- */
+.stl { list-style: none; margin: 10px 0; padding: 0; border: 1px solid color-mix(in srgb, var(--ink) 18%, var(--line)); border-radius: 12px; background: var(--card); overflow: hidden; }
+.stl > li { padding: 8px 12px 9px; border-top: 1px dashed var(--line); }
+.stl > li:first-child { border-top: 0; }
+.stl .en { margin: 0; padding: 0; border: 0; background: none; }
+.stl .sth { margin: 3px 0 0; padding: 2px 10px; border-radius: 8px; background: var(--soft); color: var(--mut); font-size: .93rem; line-height: 1.75; }
+.stl .en + .sth { margin-top: 4px; }
+.xsol { margin-top: 12px; }
+.xsol > .lbl { color: var(--math); }
+details.sol[open] { border-color: color-mix(in srgb, var(--math) 30%, var(--line)); }
+details.sol .stl { margin-inline: 14px; }
+
+/* ---------- exam questions stand out ---------- */
+.card.exq > .ch { margin: -14px -16px 10px; padding: 8px 16px; background: var(--examsoft); border-radius: 13px 13px 0 0; }
+.card.exq > .ch .src { background: var(--card); }
+
+/* ---------- optional extra exercises ---------- */
+.st-opt { background: var(--soft); box-shadow: none; }
+.st-opt .kind { background: var(--card); color: var(--mut); }
+.st-opt > details { background: var(--soft); border-style: dashed; }
+.st-opt > details > .card { margin-inline: 10px; }
+
+/* ---------- random practice: two right answers are enough ---------- */
+.enough { display: block; color: var(--ink); font-weight: 500; }
+
+/* ---------- past exam questions page ---------- */
+.xcard { background: var(--examsoft); border-color: color-mix(in srgb, var(--exam) 35%, var(--line)); }
+.xcard .kind { background: var(--card); color: var(--exam); }
+.xcard h2 { margin-top: 0; }
+.xtoc { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 2px 16px 8px; margin: 12px 0 4px; }
+.xtoc ol { margin: 0; padding-inline-start: 1.3em; }
+.xtoc li { margin: 0; }
+.xtoc .link { min-height: 40px; text-align: start; }
+.xg { margin: 30px 0 6px; outline: none; scroll-margin-top: 64px; }
+.xgh { border-bottom: 2px solid var(--examsoft); padding-bottom: 6px; }
+.xg .kind { background: var(--examsoft); color: var(--exam); }
+.hot { background: var(--exam); color: var(--card); border-radius: 999px; padding: 0 8px; }
+.xmeta { color: var(--mut); font-size: .93rem; margin: 0; }
+details.tpl { background: var(--soft); }
+details.tpl[open] { background: var(--card); }
+
+/* ---------- hero drawing (decoration only) ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero .in { position: relative; }
+.hart { position: absolute; inset-inline-end: 0; bottom: 0; width: 210px; height: auto; color: var(--heroink); opacity: .13; pointer-events: none; }
+@media (min-width: 1120px) { .hart { inset-inline-end: calc(50% - 620px); bottom: auto; top: 50%; transform: translateY(-50%); width: 250px; opacity: .2; } }
+
+@media (max-width: 480px) {
+  .card.exq > .ch { margin: -12px -12px 10px; padding: 8px 12px; }
+  .st-opt > details > .card { margin-inline: 6px; }
+}
+.xans.xp { background: none; padding: 0; }
+.xans.xp > .lbl { color: var(--math); }

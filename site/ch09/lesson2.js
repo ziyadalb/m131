@@ -58,18 +58,10 @@ window.CH9.LESSONS[2] = { steps: [
       { th: 'التعدي: ندور طريق من خطوتين: `1 → 2 → 3`. هل الاختصار `(1, 3)` موجود؟ لا.', wr: 'R is not transitive, since (1, 2), (2, 3) ∈ R but (1, 3) ∉ R.' }
     ] },
   { k: 'try', h: 'دورك: حدد الخواص', b: [A('كل العلاقات على `A = {1, 2, 3}`. ارسمها في ورقة لو احتجت.')], items: [
-    { id: 'p1', q: [E('R = {(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)}')], p: { w: 'props', ans: [1, 1, 1],
-      why: ['كل عنصر عليه حلقة.', 'السهم `(1, 3)` له راجع `(3, 1)`.', 'الطريق `1 → 3 → 1` اختصاره `(1, 1)` موجود، و `3 → 1 → 3` اختصاره `(3, 3)` موجود.'] } },
     { id: 'p2', q: [E('R = {(1, 2), (2, 1)}')], p: { w: 'props', ans: [0, 1, 0],
       why: ['ما فيه ولا حلقة.', 'السهمين راجعين لبعض.', '`(1, 2)` و `(2, 1)` في `R` لكن `(1, 1) ∉ R`. هذا الفخ المشهور.'] } },
-    { id: 'p3', q: [E('R = {(1, 2), (2, 3), (1, 3)}')], p: { w: 'props', ans: [0, 0, 1],
-      why: ['`(1, 1) ∉ R`.', '`(1, 2) ∈ R` لكن `(2, 1) ∉ R`.', 'الطريق الوحيد `1 → 2 → 3`، واختصاره `(1, 3)` موجود.'] } },
     { id: 'p4', q: [E('R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)}')], p: { w: 'props', ans: [1, 1, 0],
       why: ['كل الحلقات موجودة.', 'كل سهم له راجع.', '`(1, 2)` و `(2, 3)` في `R`، لكن `(1, 3) ∉ R`.'] } },
-    { id: 'p5', q: [E('R = {(1, 1), (2, 2), (1, 2), (2, 1)}')], p: { w: 'props', ans: [0, 1, 1],
-      why: ['`(3, 3) ∉ R`.', '`(1, 2)` و `(2, 1)` راجعين لبعض.', 'الطرق `1 → 2 → 1` و `2 → 1 → 2` اختصاراتها `(1, 1)` و `(2, 2)` موجودة.'] } },
-    { id: 'p6', q: [E('R = ∅')], p: { w: 'props', ans: [0, 1, 1],
-      why: ['ولا حلقة موجودة.', 'ما فيه سهم يخرب التناظر.', 'ما فيه طريق يخرب التعدي.'] } }
   ] },
   { k: 'gen', h: 'تمرن بلا حد', b: [A('علاقة جديدة كل مرة. الجواب يطلع مع السبب.')], g: 'props' },
 
@@ -88,12 +80,6 @@ window.CH9.LESSONS[2] = { steps: [
       { th: 'لازم تبقى تناظرية: كل سهم نضيف راجعه.', wr: 'Add (2, 1) and (3, 2).' },
       { th: 'نجمع ونتأكد: كل الحلقات موجودة، وكل سهم له راجع، والطريق `1 → 2 → 3` ما له اختصار.', wr: 'R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)}.\nNot transitive: (1, 2), (2, 3) ∈ R but (1, 3) ∉ R.' }
     ] },
-  { k: 'try', h: 'دورك: ابنِ الأمثلة', items: [
-    { id: 'b1', q: [A('ابنِ ثلاث علاقات على `A = {1, 2, 3}`. كل زر فوق علاقة مستقلة بخواص مختلفة.')],
-      p: { w: 'builder', set: [1, 2, 3], targets: [{ l: 'R₁', want: [1, 0, 0] }, { l: 'R₂', want: [0, 1, 1] }, { l: 'R₃', want: [1, 1, 0] }] },
-      hint: [A('`R₁`: كل الحلقات، ومعها الطريق `1 → 2 → 3` بدون `(1, 3)`. `R₂`: جرّب حلقة وحدة بس.')],
-      sol: [E('R₁ = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}\nR₂ = {(1, 1)}\nR₃ = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)}')] }
-  ] },
   { k: 'gen', h: 'ابنِ بلا حد', g: 'build' },
 
   { k: 'idea', h: 'لما تكون `A` كبيرة: برهان أو مثال مضاد', b: [
@@ -119,24 +105,9 @@ window.CH9.LESSONS[2] = { steps: [
     E('Assume R = R⁻¹. Let (x, y) ∈ R.\nBy the definition of R⁻¹, (y, x) ∈ R⁻¹.\nSince R⁻¹ = R, (y, x) ∈ R.\nTherefore R is symmetric.')
   ] },
   { k: 'book', h: 'تمارين الخطة لقسم `9.2`', b: [A('هذي تمارين الكتاب اللي في خطة المقرر لهذا القسم، بنفس أرقامها. ابدأ بـ `9.18`، لأن «ابنِ مثال بخواص محددة» يتكرر في الاختبارات.')], items: [
-    { id: 'k11', src: 'تمرين `9.11`', q: [E('Let A = {a, b, c, d} and let R = {(a, a), (a, b), (a, c), (a, d), (b, b), (b, c), (b, d), (c, c), (c, d), (d, d)} be a relation on A. Which of the properties reflexive, symmetric and transitive does the relation R possess? If R does not possess one of these properties, explain why.')],
-      p: { w: 'props', ans: [1, 0, 1], why: ['الحلقات `(a, a)` و `(b, b)` و `(c, c)` و `(d, d)` كلها موجودة.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', '`R` هي «أصغر من أو يساوي» على الترتيب `a`، `b`، `c`، `d`، وهذي متعدية.'] },
-      sol: [E('R is reflexive and transitive.\nR is not symmetric, since (a, b) ∈ R but (b, a) ∉ R.')] },
-    { id: 'k12', src: 'تمرين `9.12`', q: [E('Let S = {a, b, c}. Then R = {(a, a), (a, b), (a, c)} is a relation on S. Which of the properties reflexive, symmetric and transitive does the relation R possess? Justify your answers.')],
-      p: { w: 'props', ans: [0, 0, 1], why: ['`(b, b) ∉ R`.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', 'كل سهمين ورا بعض يبدون بـ `(a, a)`، واختصارهم موجود. مثلاً `(a, a)` و `(a, b)` اختصارهم `(a, b) ∈ R`.'] },
-      sol: [E('Not reflexive: (b, b) ∉ R.\nNot symmetric: (a, b) ∈ R but (b, a) ∉ R.\nTransitive: if (x, y), (y, z) ∈ R, then y = a, so x = a and (x, z) = (a, z) ∈ R.')] },
-    { id: 'k13', src: 'تمرين `9.13`', q: [E('Let S = {a, b, c}. Then R = {(a, b)} is a relation on S. Which of the properties reflexive, symmetric and transitive does the relation R possess?')],
-      p: { w: 'props', ans: [0, 0, 1], why: ['`(a, a) ∉ R`.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', 'ما فيه سهمين ورا بعض، لأن ما فيه سهم يطلع من `b`. فما فيه شي يخرب التعدي.'] } },
-    { id: 'k14', src: 'تمرين `9.14`', q: [E('Let A = {a, b, c, d}. Give an example (with justification) of a relation R on A that has none of the following properties: reflexive, symmetric, transitive.')],
-      p: { w: 'builder', set: ['a', 'b', 'c', 'd'], targets: [{ l: 'R', want: [0, 0, 0] }] },
-      sol: [E('R = {(a, b), (b, c)}.\nNot reflexive: (a, a) ∉ R.\nNot symmetric: (a, b) ∈ R but (b, a) ∉ R.\nNot transitive: (a, b), (b, c) ∈ R but (a, c) ∉ R.')] },
     { id: 'k15', src: 'تمرين `9.15`', q: [E('A relation R is defined on ℤ by a R b if |a − b| ≤ 2. Which of the properties reflexive, symmetric and transitive does the relation R possess? If R does not possess one of these properties, explain why.')],
       p: { w: 'props', ans: [1, 1, 0], why: ['`|a − a| = 0 ≤ 2`.', '`|b − a| = |a − b|`.', '`0 R 2` و `2 R 4`، لكن `|0 − 4| = 4 > 2`.'] },
       sol: [E('Reflexive: |a − a| = 0 ≤ 2.\nSymmetric: if |a − b| ≤ 2, then |b − a| = |a − b| ≤ 2.\nNot transitive: 0 R 2 and 2 R 4, but |0 − 4| = 4 > 2, so 0 is not related to 4.')] },
-    { id: 'k16', src: 'تمرين `9.16`', q: [E('Let A = {a, b, c, d}. How many relations defined on A are reflexive, symmetric and transitive and contain the ordered pairs (a, b), (b, c), (c, d)?')],
-      p: { w: 'num', f: [{ l: 'number of relations =', ans: 1 }] },
-      hint: [A('بالتناظر والتعدي: `a` مرتبط بـ `b`، و `b` بـ `c`، و `c` بـ `d`. فمين مرتبط بمين في الأخير؟')],
-      sol: [E('By symmetry and transitivity, every two of a, b, c, d are related, so R = A × A.\nHence exactly one such relation exists.')] },
     { id: 'k17', src: 'تمرين `9.17`', q: [E('Let R = ∅ be the empty relation on a nonempty set A. Which of the properties reflexive, symmetric and transitive does R possess?')],
       p: { w: 'props', ans: [0, 1, 1], why: ['`A` مو فاضية، فخذ `a ∈ A`: الزوج `(a, a)` مو في `∅`.', 'ما فيه زوج في `R` يخرب التناظر.', 'ما فيه زوجين في `R` يخربون التعدي.'] },
       sol: [E('Not reflexive: A ≠ ∅, so there is a ∈ A, and (a, a) ∉ R.\nSymmetric and transitive: no pair in R can break them (the conditions are vacuously true).')] },
@@ -148,11 +119,28 @@ window.CH9.LESSONS[2] = { steps: [
     { id: 'k19', src: 'تمرين `9.19`', q: [E('A relation R is defined on ℤ by x R y if x · y ≥ 0. Prove or disprove the following: (a) R is reflexive, (b) R is symmetric, (c) R is transitive.')],
       p: { w: 'props', ans: [1, 1, 0], why: ['`x · x = x² ≥ 0`.', '`y · x = x · y`.', '`1 R 0` و `0 R (−1)`، لكن `1 · (−1) = −1 < 0`.'] },
       sol: [E('(a) True: x · x = x² ≥ 0.\n(b) True: if x · y ≥ 0, then y · x = x · y ≥ 0.\n(c) False: 1 R 0 and 0 R (−1), since 1 · 0 = 0 ≥ 0 and 0 · (−1) = 0 ≥ 0,\n    but 1 · (−1) = −1 < 0.')] },
-    { id: 'k23', src: 'تمرين `9.23`', q: [E('A relation R is defined on ℕ by a R b if either a | b or b | a. Determine which of the properties reflexive, symmetric and transitive are possessed by R.')],
-      p: { w: 'props', ans: [1, 1, 0], why: ['`a | a`.', 'الشرط «`a | b` أو `b | a`» ما يتغير لو بدّلت `a` و `b`.', '`2 R 1` و `1 R 3`، لكن `2 ∤ 3` و `3 ∤ 2`.'] },
-      sol: [E('Reflexive: a | a.\nSymmetric: the condition does not change when a and b are swapped.\nNot transitive: 2 R 1 and 1 R 3 (since 1 | 2 and 1 | 3), but 2 ∤ 3 and 3 ∤ 2.')] }
   ] },
 
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
+    { id: 'k11', src: 'تمرين `9.11`', q: [E('Let A = {a, b, c, d} and let R = {(a, a), (a, b), (a, c), (a, d), (b, b), (b, c), (b, d), (c, c), (c, d), (d, d)} be a relation on A. Which of the properties reflexive, symmetric and transitive does the relation R possess? If R does not possess one of these properties, explain why.')],
+      p: { w: 'props', ans: [1, 0, 1], why: ['الحلقات `(a, a)` و `(b, b)` و `(c, c)` و `(d, d)` كلها موجودة.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', '`R` هي «أصغر من أو يساوي» على الترتيب `a`، `b`، `c`، `d`، وهذي متعدية.'] },
+      sol: [E('R is reflexive and transitive.\nR is not symmetric, since (a, b) ∈ R but (b, a) ∉ R.')] },
+    { id: 'k12', src: 'تمرين `9.12`', q: [E('Let S = {a, b, c}. Then R = {(a, a), (a, b), (a, c)} is a relation on S. Which of the properties reflexive, symmetric and transitive does the relation R possess? Justify your answers.')],
+      p: { w: 'props', ans: [0, 0, 1], why: ['`(b, b) ∉ R`.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', 'كل سهمين ورا بعض يبدون بـ `(a, a)`، واختصارهم موجود. مثلاً `(a, a)` و `(a, b)` اختصارهم `(a, b) ∈ R`.'] },
+      sol: [E('Not reflexive: (b, b) ∉ R.\nNot symmetric: (a, b) ∈ R but (b, a) ∉ R.\nTransitive: if (x, y), (y, z) ∈ R, then y = a, so x = a and (x, z) = (a, z) ∈ R.')] },
+    { id: 'k13', src: 'تمرين `9.13`', q: [E('Let S = {a, b, c}. Then R = {(a, b)} is a relation on S. Which of the properties reflexive, symmetric and transitive does the relation R possess?')],
+      p: { w: 'props', ans: [0, 0, 1], why: ['`(a, a) ∉ R`.', '`(a, b) ∈ R` لكن `(b, a) ∉ R`.', 'ما فيه سهمين ورا بعض، لأن ما فيه سهم يطلع من `b`. فما فيه شي يخرب التعدي.'] } },
+    { id: 'k14', src: 'تمرين `9.14`', q: [E('Let A = {a, b, c, d}. Give an example (with justification) of a relation R on A that has none of the following properties: reflexive, symmetric, transitive.')],
+      p: { w: 'builder', set: ['a', 'b', 'c', 'd'], targets: [{ l: 'R', want: [0, 0, 0] }] },
+      sol: [E('R = {(a, b), (b, c)}.\nNot reflexive: (a, a) ∉ R.\nNot symmetric: (a, b) ∈ R but (b, a) ∉ R.\nNot transitive: (a, b), (b, c) ∈ R but (a, c) ∉ R.')] },
+    { id: 'k16', src: 'تمرين `9.16`', q: [E('Let A = {a, b, c, d}. How many relations defined on A are reflexive, symmetric and transitive and contain the ordered pairs (a, b), (b, c), (c, d)?')],
+      p: { w: 'num', f: [{ l: 'number of relations =', ans: 1 }] },
+      hint: [A('بالتناظر والتعدي: `a` مرتبط بـ `b`، و `b` بـ `c`، و `c` بـ `d`. فمين مرتبط بمين في الأخير؟')],
+      sol: [E('By symmetry and transitivity, every two of a, b, c, d are related, so R = A × A.\nHence exactly one such relation exists.')] },
+    { id: 'k23', src: 'تمرين `9.23`', q: [E('A relation R is defined on ℕ by a R b if either a | b or b | a. Determine which of the properties reflexive, symmetric and transitive are possessed by R.')],
+      p: { w: 'props', ans: [1, 1, 0], why: ['`a | a`.', 'الشرط «`a | b` أو `b | a`» ما يتغير لو بدّلت `a` و `b`.', '`2 R 1` و `1 R 3`، لكن `2 ∤ 3` و `3 ∤ 2`.'] },
+      sol: [E('Reflexive: a | a.\nSymmetric: the condition does not change when a and b are swapped.\nNot transitive: 2 R 1 and 1 R 3 (since 1 | 2 and 1 | 3), but 2 ∤ 3 and 3 ∤ 2.')] },
+  ] },
   { k: 'exam', items: [
     { id: 'e1', src: 'نهائي `1446` الفصل الأول', mk: 1, q: [E('When is a relation R on A symmetric?')],
       p: { w: 'choice', opts: [{ e: '(x, x) ∈ R for every x ∈ A' }, { e: '(x, y) ∈ R implies (y, x) ∈ R' }, { e: '(x, y), (y, z) ∈ R implies (x, z) ∈ R' }, { e: '(x, y), (y, x) ∈ R implies x = y' }], ok: 1,

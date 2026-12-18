@@ -82,10 +82,6 @@ window.CH10.LESSONS[1] = { steps: [
     UL('**دالة:** نفس المدخل يعطي نفس المخرج. ما فيه عنصر يطلع منه سهمين.', '**متباينة** (الدرس `3`): نفس المخرج جاي من نفس المدخل. ما فيه عنصر في `B` يوصله سهمين.'),
     NOTE('لما المدخل له أكثر من كتابة، مثل `1/2 = 2/4` أو `[1] = [5]` في `ℤ₄`، لازم تتأكد إن القاعدة تعطي نفس الجواب للكتابتين. هذا معنى «معرفة جيداً»، ونرجع له في الدرس `4`.')
   ] },
-  { k: 'check', id: 'c7', q: [A('فراغ من نهائي `1445`:'), E('For a relation f with domain A to be a function:   x = y  ___  f(x) = f(y)')],
-    p: { w: 'choice', opts: [{ e: '⟹' }, { e: '⟸' }, { e: '⟺' }], ok: 0,
-      why: ['نفس المدخل لازم يعطي نفس المخرج.', 'هذا شرط **المتباينة**: `f(x) = f(y) ⟹ x = y`.', 'هذا يعني دالة **ومتباينة** مع بعض.'] } },
-
   { k: 'idea', h: 'تساوي دالتين، والدالة الثابتة', b: [
     A('هذي التعاريف جات في ميد `2` أربع مرات بدرجة لكل وحدة. اكتبها مثل ما هي:'),
     E('Two functions f : A → B and g : A → B are equal, written f = g, if f(a) = g(a) for all a ∈ A.'),
@@ -112,6 +108,16 @@ window.CH10.LESSONS[1] = { steps: [
       p: { w: 'choice', xl: 0, xany: 'مثالك ممكن يختلف: أي `R` فيها ثلاث أزواج وعنصر من `A` يطلع فيها مرتين يصلح، لأن وقتها فيه عنصر ثاني ما له صورة.', opts: [{ e: 'R = {(1, a), (2, b), (3, c)}' }, { e: 'R = {(1, a), (1, b), (2, c)}' }, { e: 'R = {(1, a), (2, a), (3, a)}' }], ok: 1,
         why: ['هذي دالة: كل عنصر له صورة وحدة.', '`1` له صورتين، و `3` ما له صورة.', 'هذي دالة ثابتة: كل عنصر له صورة وحدة.'] },
       sol: [E('R = {(1, a), (1, b), (2, c)} is not a function: 1 has two images (a and b), and 3 has no image.')] },
+    { id: 'k7', src: 'تمرين `10.7`', q: [E('Let A = {3, 17, 29, 45} and B = {4, 6, 22, 60}. A relation R from A to B is defined by a R b if a + b is a prime. Is R a function from A to B?')],
+      p: { w: 'choice', opts: YN, ok: 0, why: ['لكل `a` فيه `b` واحد بس يخلي `a + b` أولي: `3 + 4 = 7` و `17 + 6 = 23` و `29 + 60 = 89` و `45 + 22 = 67`.', 'جرّب كل `a` مع الأربعة: كل `a` له `b` واحد بس يعطي عدد أولي.'] },
+      hint: [A('لكل `a` جرّب الأربعة أعداد في `B`، وشوف كم واحد يعطي مجموع أولي.')],
+      sol: [E('3: 3 + 4 = 7 prime (9, 25, 63 are not).\n17: 17 + 6 = 23 prime (21, 39, 77 are not).\n29: 29 + 60 = 89 prime (33, 35, 51 are not).\n45: 45 + 22 = 67 prime (49, 51, 105 are not).\nR = {(3, 4), (17, 6), (29, 60), (45, 22)} is a function from A to B.')] },
+    { id: 'k9', src: 'تمرين `10.9`', q: [E('Determine which of the following five relations are functions.\n(a) R₁ on ℝ: x R₁ y if x² + y² = 1.\n(b) R₂ on ℝ: x R₂ y if 4x² + 3y² = 1.\n(c) R₃ from ℕ to ℚ: a R₃ b if 3a + 5b = 1.\n(d) R₄ on ℝ: x R₄ y if y = 4 − |x − 2|.\n(e) R₅ on ℝ: x R₅ y if |x + y| = 1.'), A('اختر **كل** اللي هي دوال.')],
+      p: { w: 'multi', opts: [{ e: '(a)' }, { e: '(b)' }, { e: '(c)' }, { e: '(d)' }, { e: '(e)' }], ok: [2, 3],
+        okWhy: '`(c)`: `b = (1 − 3a)/5` وحيد. `(d)`: قاعدة صريحة. والباقي: `x = 0` في `(a)` يعطي `y = ±1`، و `x = 2` في `(a)` و `(b)` ما له صورة، و `(e)` يعطي `y = 1 − x` أو `y = −1 − x`.' } },
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
     { id: 'k3', src: 'تمرين `10.3`', q: [E('Let A be a nonempty set. If R is a relation from A to A that is both an equivalence relation and a function, then what familiar function is R? Justify your answer.')],
       p: { w: 'choice', opts: [{ a: 'الدالة المحايدة `i_A`' }, { a: 'دالة ثابتة' }, { a: '`A × A`' }], ok: 0,
         why: ['الانعكاسية تعطي `(a, a) ∈ R`، والدالة ما تسمح بصورة ثانية، فـ `R(a) = a`.', 'الثابتة مو انعكاسية لو في `A` أكثر من عنصر.', '`A × A` مو دالة لو في `A` أكثر من عنصر.'] },
@@ -142,17 +148,10 @@ window.CH10.LESSONS[1] = { steps: [
           why: ['حل `y = x/(x − 3)` لـ `x`: `x = 3y/(y − 1)`، فـ `y = 1` ما يطلع.', 'حل `y = x/(x − 3)` لـ `x`: الممنوع `y = 1`، مو `3`.', 'الممنوع في المجال `x = 3`، مو `0`.'] }
       ],
       sol: [A('لمدى الكسر: حل `y = f(x)` لـ `x` مثل الدرس `0`، والقيمة اللي تخلي المقام صفر ما تطلع في المدى.')] },
-    { id: 'k7', src: 'تمرين `10.7`', q: [E('Let A = {3, 17, 29, 45} and B = {4, 6, 22, 60}. A relation R from A to B is defined by a R b if a + b is a prime. Is R a function from A to B?')],
-      p: { w: 'choice', opts: YN, ok: 0, why: ['لكل `a` فيه `b` واحد بس يخلي `a + b` أولي: `3 + 4 = 7` و `17 + 6 = 23` و `29 + 60 = 89` و `45 + 22 = 67`.', 'جرّب كل `a` مع الأربعة: كل `a` له `b` واحد بس يعطي عدد أولي.'] },
-      hint: [A('لكل `a` جرّب الأربعة أعداد في `B`، وشوف كم واحد يعطي مجموع أولي.')],
-      sol: [E('3: 3 + 4 = 7 prime (9, 25, 63 are not).\n17: 17 + 6 = 23 prime (21, 39, 77 are not).\n29: 29 + 60 = 89 prime (33, 35, 51 are not).\n45: 45 + 22 = 67 prime (49, 51, 105 are not).\nR = {(3, 4), (17, 6), (29, 60), (45, 22)} is a function from A to B.')] },
     { id: 'k8', src: 'تمرين `10.8`', q: [E('Let A = {5, 6}, B = {5, 7, 8} and S = {n : n ≥ 3 is an odd integer}. A relation R from A × B to S is defined as (a, b) R s if s | (a + b). Is R a function from A × B to S?')],
       p: { w: 'choice', opts: YN, ok: 0, why: ['كل مجموع له قاسم فردي واحد بس `≥ 3`.', 'جرّب الستة: كل زوج يعطي مجموع له قاسم فردي واحد بس `≥ 3`.'] },
       sol: [T(['(a, b)', '(5, 5)', '(5, 7)', '(5, 8)', '(6, 5)', '(6, 7)', '(6, 8)'], ['a + b', '10', '12', '13', '11', '13', '14'], ['odd divisors ≥ 3', '5', '3', '13', '11', '13', '7']),
         E('Each element of A × B has exactly one image in S, so R is a function.')] },
-    { id: 'k9', src: 'تمرين `10.9`', q: [E('Determine which of the following five relations are functions.\n(a) R₁ on ℝ: x R₁ y if x² + y² = 1.\n(b) R₂ on ℝ: x R₂ y if 4x² + 3y² = 1.\n(c) R₃ from ℕ to ℚ: a R₃ b if 3a + 5b = 1.\n(d) R₄ on ℝ: x R₄ y if y = 4 − |x − 2|.\n(e) R₅ on ℝ: x R₅ y if |x + y| = 1.'), A('اختر **كل** اللي هي دوال.')],
-      p: { w: 'multi', opts: [{ e: '(a)' }, { e: '(b)' }, { e: '(c)' }, { e: '(d)' }, { e: '(e)' }], ok: [2, 3],
-        okWhy: '`(c)`: `b = (1 − 3a)/5` وحيد. `(d)`: قاعدة صريحة. والباقي: `x = 0` في `(a)` يعطي `y = ±1`، و `x = 2` في `(a)` و `(b)` ما له صورة، و `(e)` يعطي `y = 1 − x` أو `y = −1 − x`.' } },
     { id: 'k14', src: 'تمرين `10.14`', q: [E('For sets A = {1, 2, 3, 4} and B = {x, y, z}, give an example of a function g ∈ B^A and a function h ∈ B^B.')],
       parts: [
         { w: 'fmap', a: 'ابنِ أي دالة `g : A → B`:', A: ['1', '2', '3', '4'], B: ['x', 'y', 'z'], fn: 'g', any: 1 },
@@ -164,9 +163,8 @@ window.CH10.LESSONS[1] = { steps: [
         { w: 'num', a: 'لو `B = {x, y}`، كم لازم يكون `|A|`؟', f: [{ l: '|A| =', ans: 3 }] },
         { w: 'fmap', a: 'خذ `A = {1, 2, 3}` و `B = {x, y}`، وابنِ أي عنصر من `B^A`:', A: ['1', '2', '3'], B: ['x', 'y'], any: 1 }
       ],
-      sol: [E('(a) A = {1, 2, 3}, B = {x, y}: |B^A| = 2³ = 8.\n(b) For example, f = {(1, x), (2, y), (3, x)}.')] }
+      sol: [E('(a) A = {1, 2, 3}, B = {x, y}: |B^A| = 2³ = 8.\n(b) For example, f = {(1, x), (2, y), (3, x)}.')] },
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'نهائي `1447` السؤال `3(i)`', mk: 2, q: [A('اكتب البرهان في ورقة، بعدين افتح النموذج وصحح نفسك.'), E('Let f : ℝ → ℝ such that f(x) = 2x. Show that f is a function.')],
       p: { w: 'self', model: [E('If x, y ∈ ℝ such that x = y, then 2x = 2y and hence f(x) = f(y).\nSo, f is a function.')],

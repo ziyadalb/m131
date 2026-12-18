@@ -44,9 +44,6 @@ window.CH9.LESSONS[1] = { steps: [
     { id: 't1', q: [E('Let A = {1, 2, 3}. List R = {(x, y) ∈ A × A : x ≤ y}.')],
       p: { w: 'builder', set: [1, 2, 3], exact: [[1, 1], [1, 2], [1, 3], [2, 2], [2, 3], [3, 3]] },
       hint: [A('`x ≤ y` يشمل المساواة، فكل `(x, x)` داخل.')], sol: [E('R = {(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)}')] },
-    { id: 't2', q: [E('Let A = {1, 2, 3}. List R = {(x, y) ∈ A × A : x + y = 4}.')],
-      p: { w: 'builder', set: [1, 2, 3], exact: [[1, 3], [2, 2], [3, 1]] },
-      sol: [E('R = {(1, 3), (2, 2), (3, 1)}')] },
     { id: 't3', q: [E('Let A = {1, 2, 3, 4}. List R = {(x, y) ∈ A × A : x | y}.')],
       p: { w: 'builder', set: [1, 2, 3, 4], exact: [[1, 1], [1, 2], [1, 3], [1, 4], [2, 2], [2, 4], [3, 3], [4, 4]] },
       hint: [A('`x | y` يعني `y` مضاعف لـ `x`. العدد `1` يقسم الكل، وكل عدد يقسم نفسه.')],
@@ -90,9 +87,6 @@ window.CH9.LESSONS[1] = { steps: [
       p: { w: 'builder', set: [1, 2, 3], exact: [[1, 1], [2, 1], [3, 1], [2, 2], [3, 2], [3, 3]] },
       hint: [A('اقلب كل زوج. الأزواج `(1, 1)` و `(2, 2)` و `(3, 3)` تبقى مثل ما هي.')],
       sol: [E('R⁻¹ = {(1, 1), (2, 1), (2, 2), (3, 1), (3, 2), (3, 3)}')] },
-    { id: 't5', src: 'تمرين `9.8`', q: [E('R = {(x, y) ∈ ℕ × ℕ : x ≤ y}. Describe R⁻¹.')],
-      p: { w: 'choice', opts: [{ e: 'R⁻¹ = {(x, y) : x ≥ y}' }, { e: 'R⁻¹ = {(x, y) : x < y}' }, { e: 'R⁻¹ = R' }], ok: 0,
-        why: ['`(x, y) ∈ R⁻¹` يعني `(y, x) ∈ R`، يعني `y ≤ x`.', '`(1, 1) ∈ R⁻¹` لأن `1 ≤ 1`، لكن `1 < 1` غلط.', '`(1, 2) ∈ R` لكن `(1, 2) ∉ R⁻¹`.'] } },
     { id: 't6', src: 'تمرين `9.7`', q: [E('R = {(x, y) ∈ ℕ × ℕ : x + 4y is odd}. Describe R⁻¹.')],
       p: { w: 'choice', opts: [{ e: 'R⁻¹ = {(x, y) : y is odd}' }, { e: 'R⁻¹ = {(x, y) : x is odd}' }, { e: 'R⁻¹ = {(x, y) : x + y is odd}' }], ok: 0,
         why: ['`4y` زوجي دايماً، فـ `x + 4y` فردي بالضبط لما `x` فردي. والعكسية تقلب الأدوار، فيصير الشرط على الثاني.', 'هذا شرط `R` نفسها، لأن `x + 4y` فردي لما `x` فردي.', '`(1, 1) ∈ R⁻¹` لأن `1 + 4 · 1 = 5` فردي، لكن `1 + 1 = 2` زوجي.'] },
@@ -100,7 +94,10 @@ window.CH9.LESSONS[1] = { steps: [
   ] },
   { k: 'gen', h: 'اقلب العلاقة', g: 'inv' },
 
-  { k: 'book', h: 'باقي تمارين الخطة لقسم `9.1`', b: [A('التمارين `9.1` و `9.5` و `9.7` و `9.8` حليتها فوق. هذي الباقية، بنفس أرقامها في الكتاب. التمرينين `9.9` و `9.10` أصعب من مستوى الاختبار، فخلّهم آخر شي.')], items: [
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
+    { id: 't5', src: 'تمرين `9.8`', q: [E('R = {(x, y) ∈ ℕ × ℕ : x ≤ y}. Describe R⁻¹.')],
+      p: { w: 'choice', opts: [{ e: 'R⁻¹ = {(x, y) : x ≥ y}' }, { e: 'R⁻¹ = {(x, y) : x < y}' }, { e: 'R⁻¹ = R' }], ok: 0,
+        why: ['`(x, y) ∈ R⁻¹` يعني `(y, x) ∈ R`، يعني `y ≤ x`.', '`(1, 1) ∈ R⁻¹` لأن `1 ≤ 1`، لكن `1 < 1` غلط.', '`(1, 2) ∈ R` لكن `(1, 2) ∉ R⁻¹`.'] } },
     { id: 'k2', src: 'تمرين `9.2`', q: [E('Let A be a nonempty set and let B be a subset of the power set P(A) of A. Define a relation R from A to B by x R Y if x ∈ Y. Give an example of two sets A and B that illustrate this. What is R for these two sets?'),
       A('خذ هذا المثال: `A = {1, 2}` و `B = {{1}, {1, 2}}`. وش هي `R`؟')],
       p: { w: 'choice', opts: [{ e: 'R = {(1, {1}), (2, {1, 2})}' }, { e: 'R = {(1, {1}), (1, {1, 2}), (2, {1, 2})}' }, { e: 'R = {(1, 1), (1, 2), (2, 2)}' }], ok: 1,
@@ -131,17 +128,13 @@ window.CH9.LESSONS[1] = { steps: [
     { id: 'k10', src: 'تمرين `9.10`', q: [E('Let A be a set with |A| = 4. What is the maximum number of elements that a relation R on A can contain so that R ∩ R⁻¹ = ∅?')],
       p: { w: 'num', f: [{ l: 'maximum |R| =', ans: 6 }] },
       hint: [A('لو `(x, y)` و `(y, x)` في `R` مع بعض، وش يصير في `R ∩ R⁻¹`؟ ووش وضع الحلقة `(x, x)`؟')],
-      sol: [E('If (x, x) ∈ R, then (x, x) ∈ R ∩ R⁻¹. So R has no pair (x, x).\nFor x ≠ y, R cannot contain both (x, y) and (y, x).\nA has C(4, 2) = 6 pairs {x, y} with x ≠ y, so |R| ≤ 6.\nExample with 6 elements: R = {(x, y) : x < y} on A = {1, 2, 3, 4}.')] }
+      sol: [E('If (x, x) ∈ R, then (x, x) ∈ R ∩ R⁻¹. So R has no pair (x, x).\nFor x ≠ y, R cannot contain both (x, y) and (y, x).\nA has C(4, 2) = 6 pairs {x, y} with x ≠ y, so |R| ≤ 6.\nExample with 6 elements: R = {(x, y) : x < y} on A = {1, 2, 3, 4}.')] },
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'ميد `2` · `1446` الفصل الأول، وتكرر في الفصل الثاني', mk: 1, q: [E('When is R a binary relation from A to B?')],
       p: { w: 'choice', opts: [{ e: 'R ⊆ A × B' }, { e: 'R ∈ A × B' }, { e: 'A × B ⊆ R' }, { e: 'R ⊆ A ∪ B' }], ok: 0,
         why: ['كل زوج في `R` أوله من `A` وثانيه من `B`.', '`R` مجموعة أزواج، مو زوج واحد. فهي **جزئية** من `A × B`، مو عنصر فيها.', 'هذا يعني إن `R` فيها كل الأزواج، وهذا مو شرط.', 'عناصر `R` أزواج، وعناصر `A ∪ B` مو أزواج.'] },
       sol: [E('R is a relation from A to B if R ⊆ A × B.')] },
-    { id: 'e2', src: 'نفس السؤال مكتوب', mk: 1, q: [A('في الاختبار تكتب الجواب بيدك. اكتبه في ورقة، بعدين افتح النموذج وصحح نفسك.'), E('Define: a relation R from a set A to a set B. Then define a relation on A.')],
-      p: { w: 'self', model: [E('A relation R from A to B is a subset of A × B, that is, R ⊆ A × B.\nA relation on A is a relation from A to A, that is, R ⊆ A × A.')],
-        rub: [{ a: 'كتبت `R ⊆ A × B`.' }, { a: 'كتبت إن العلاقة على `A` هي `R ⊆ A × A`.' }] } }
   ] },
   { k: 'sum', b: [UL(
     'العلاقة على `A` مجموعة أزواج: `R ⊆ A × A`. ومن `A` إلى `B`: `R ⊆ A × B`.',

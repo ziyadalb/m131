@@ -16,7 +16,7 @@ const CHS = [
 ].filter(c => c.D);
 const LASTKEY = 'm131-last-ch';
 let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre, SHUF = !!CH.shuf, XM = false;
-let PARTS = {}, WK = {};
+let PARTS = {}, WK = {}, IT = {};
 const H = v => '#' + PRE + v;
 const PROPN = ['انعكاسية', 'تناظرية', 'متعدية'];
 const PN = {
@@ -45,7 +45,7 @@ const DEF = () => ({
 let S = DEF();
 let view = '';
 function useCh(c) {
-  CH = c; D = c.D; PRE = c.pre; SHUF = !!c.shuf; PARTS = c.PARTS; WK = c.WK;
+  CH = c; D = c.D; PRE = c.pre; SHUF = !!c.shuf; PARTS = c.PARTS; WK = c.WK; IT = c.IT;
   XM = c.mode === 'x'; KEY = c.key + (XM ? '-x' : '');
   if (XM && !c.SX) c.SX = seedX(c);
   S = XM ? c.SX : c.SC;
@@ -126,6 +126,7 @@ const LOADED = () => D.META.map(M => LES(M.n)).filter(Boolean);
 const LISTK = new Set(['try', 'book', 'exam']);
 const stepItems = stp => (stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : []);
 function index() {
+  const SO = D.SOLS || {};
   D.LESSONS.forEach((L, n) => {
     if (!L) return;
     Object.assign(L, D.META[n]);
@@ -135,7 +136,13 @@ function index() {
       stepItems(stp).forEach(x => {
         x.uid = n + '.' + x.id;
         x.ex = stp.k === 'exam';
+        x.opt = !!stp.opt;
+        IT[x.uid] = x;
         if (!x.parts) x.parts = [x.p];
+        /* solutions written as in the exam (x9.js, x10.js): a lone self part takes it as its model, any other item as its sol */
+        const so = SO[x.uid];
+        if (so && x.parts.length === 1 && x.parts[0].w === 'self') x.parts[0].model = so;
+        else if (so) x.sol = so;
         x.parts.forEach((p, i) => { PARTS[x.uid + '.' + i] = { x, p, i, mode: 'p', k: x.uid + '.' + i }; });
       });
     });
@@ -178,7 +185,7 @@ const solOn = x => !XM || x.parts.every((_, i) => partOpen(x.uid + '.' + i));
 const revOf = L => Math.min(Math.max(S.rev[L.n] || 1, 1), L.steps.length);
 function lessonStats(L) {
   let q = 0, qd = 0, e = 0, ed = 0, r = 0;
-  L.steps.forEach(stp => stepItems(stp).forEach(x => {
+  L.steps.forEach(stp => !stp.opt && stepItems(stp).forEach(x => {
     const d = itemDone(x);
     if (!d && itemRev(x)) r++;
     if (x.ex) { e++; if (d) ed++; } else { q++; if (d) qd++; }
@@ -200,7 +207,12 @@ function block(b) {
   if (b.ol) return `<ol class="ol">${b.ol.map(x => `<li>${ar(x)}</li>`).join('')}</ol>`;
   if (b.say) return sayTable(b.say);
   if (b.pic) return figure(b.pic);
+  if (b.st) return stHTML(b.st);
   return '';
+}
+/* a solution written as in the exam: each English line you write, with the Arabic reason under it */
+function stHTML(rows) {
+  return `<ol class="stl">${rows.map(([th, wr]) => `<li>${wr ? `<div class="en paper" dir="ltr" lang="en">${en(wr)}</div>` : ''}${th ? `<p class="sth">${ar(th)}</p>` : ''}</li>`).join('')}</ol>`;
 }
 function mtable(t) {
   const head = `<tr>${t.head.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr>`;
@@ -797,8 +809,17 @@ function xwAns(P, k) {
     if (p.bad) tr = `<div class="traps"><p class="lbl">انتبه</p><p>${ar(p.bad.length > 1 ? 'هذي خطوات غلط تتكرر في الحلول، لا تكتبها:' : 'هذي خطوة غلط تتكرر في الحلول، لا تكتبها:')}</p><div class="en" dir="ltr" lang="en">${p.bad.map(en).join('\n')}</div></div>`;
   }
   if (p.xany) h += `<p class="xany">${ar(p.xany)}</p>`;
-  return `<div class="xans"><p class="lbl">الجواب</p>${h}</div>${tr}`;
+  const sl = solIn(P.x) && P.mode !== 'x';
+  /* a proof whose solution is written line by line with reasons needs no second copy above it */
+  if (sl && proofish(p) && hasSt(P.x)) return `<div class="xans xp"><p class="lbl">${ar('البرهان مثل ما تكتبه في الاختبار، وليش كل سطر')}</p>${blocks(P.x.sol)}</div>${tr}`;
+  return `<div class="xans"><p class="lbl">الجواب</p>${h}</div>${sl ? xsolHTML(P.x) : ''}${tr}`;
 }
+/* the full solution as you write it in the exam, with the reason for each line */
+const hasSt = x => (x.sol || []).some(b => b && b.st);
+const solLbl = x => (x.ex ? 'الحل النموذجي' : 'الحل') + (hasSt(x) ? ' مع الشرح' : '');
+const xsolHTML = x => `<div class="xsol"><p class="lbl">${ar(hasSt(x) ? 'كيف تكتبه في الاختبار، وليش' : 'كيف تكتبه في الاختبار')}</p>${blocks(x.sol)}</div>`;
+/* in write mode a one-part item that you compare shows its solution inside the answer box */
+const solIn = x => XM && !!x.sol && x.parts.length === 1 && CONV.has(x.parts[0].w);
 /* answers of the auto-checked widgets, for «ما عرفت، اعرض الجواب» */
 function fmapEx(p) {
   const A = p.A.map(String), B = p.B.map(String);
@@ -1404,12 +1425,13 @@ function partHTML(k) {
 const OKMARK = '<span class="okmark">تم</span>';
 const REVMARK = '<span class="revmark">راجعها</span>';
 const markOf = x => (itemDone(x) ? OKMARK : itemRev(x) ? REVMARK : '');
+const nTxt = (n, w1, w2, w3, w11) => (n === 1 ? w1 : n === 2 ? w2 : '`' + n + '` ' + (n <= 10 ? w3 : w11));
 const markTxt = n => (n === 1 ? 'درجة واحدة' : n === 2 ? 'درجتين' : '`' + n + '` درجات');
 /* in write mode the solution stays hidden until every part of the item is solved, compared or given up */
 function solBox(x) {
   if (!x.sol) return '';
-  const on = solOn(x);
-  return `<div class="solw" data-sol="${x.uid}" data-on="${on ? 1 : 0}">${on ? `<details class="sol"><summary>${x.ex ? 'الحل النموذجي' : 'الحل'}</summary>${blocks(x.sol)}</details>` : ''}</div>`;
+  const on = solOn(x), body = on && !solIn(x) ? `<details class="sol"${XM ? ' open' : ''}><summary>${ar(solLbl(x))}</summary>${blocks(x.sol)}</details>` : '';
+  return `<div class="solw" data-sol="${x.uid}" data-on="${on ? 1 : 0}">${body}</div>`;
 }
 function itemBody(x) {
   return `${blocks(XM && x.xq ? x.xq : x.q)}${x.parts.map((p, i) => partHTML(x.uid + '.' + i)).join('')}${x.hint ? `<details class="hint"><summary>تلميح</summary>${blocks(x.hint)}</details>` : ''}${solBox(x)}`;
@@ -1436,19 +1458,25 @@ function workedHTML(w) {
   } else btns += `<button type="button" class="btn ghost" data-act="hide" data-id="${id}" data-fk="hide-${id}">خبّ الحل وجرّب لحالك</button>`;
   return `<div class="wk" data-wk="${id}">${blocks(w.q)}<ol class="wsteps">${li}</ol>${shown === 0 ? `<p class="tip">${ar('فكّر في أول خطوة قبل ما تضغط.')}</p>` : ''}<div class="row">${btns}</div></div>`;
 }
+/* two right answers are enough: after that the page says so, and the next question is only offered */
+function gmetaHTML(name) {
+  const r = gst(name).right;
+  return ar('حليت صح: `' + r + '`') + (r >= 2 ? `<span class="enough">${ar((r === 2 ? 'حليته صح مرتين' : 'حليته صح `' + r + '` مرات') + '، وهذا يكفي. كمّل للي بعده.')}</span>` : '');
+}
 function genHTML(name) {
   const g = gst(name), P = genPart(name);
-  return `<div class="gen" data-gen="${name}"><p class="gmeta">${ar('حليت صح: `' + g.right + '`')}</p>${blocks(P.x.q)}${partHTML(P.k)}${solBox(P.x)}<div class="row"><button type="button" class="btn" data-act="gnew" data-g="${name}" data-fk="gnew-${name}">سؤال جديد</button></div></div>`;
+  return `<div class="gen" data-gen="${name}"><p class="gmeta">${gmetaHTML(name)}</p>${blocks(P.x.q)}${partHTML(P.k)}${solBox(P.x)}<div class="row"><button type="button" class="btn${g.right >= 2 ? ' ghost' : ''}" data-act="gnew" data-g="${name}" data-fk="gnew-${name}">سؤال جديد</button></div></div>`;
 }
 function stepHTML(stp, i) {
   const k = stp.k, check = k === 'check', done = check && itemDone(stp), rev = check && !done && itemRev(stp);
   const hh = toWrite(stp.h, stepItems(stp).flatMap(x => x.parts));
-  let h = `<section class="st st-${k}${done ? ' done' : ''}${rev ? ' rev' : ''}" data-step="${i}"${check ? ` data-ex="${stp.uid}"` : ''} tabindex="-1"><p class="kind">${KIND[k]}${check ? markOf(stp) : ''}</p>`;
+  let h = `<section class="st st-${k}${stp.opt ? ' st-opt' : ''}${done ? ' done' : ''}${rev ? ' rev' : ''}" data-step="${i}"${check ? ` data-ex="${stp.uid}"` : ''} tabindex="-1"><p class="kind">${stp.opt ? 'تمارين زيادة، اختيارية' : KIND[k]}${check ? markOf(stp) : ''}</p>`;
   if (hh) h += `<h2>${ar(hh)}</h2>`;
   if (k === 'idea' || k === 'sum') h += blocks(stp.b);
   else if (check) h += itemBody(stp);
   else if (k === 'method') h += methodHTML(stp);
   else if (k === 'worked') h += workedHTML(stp);
+  else if (LISTK.has(k) && stp.opt) h += `<details class="opt"><summary>${ar('اعرض ' + nTxt(stp.items.length, 'تمرين واحد', 'تمرينين', 'تمارين', 'تمرين'))}</summary>${blocks(stp.b)}${stp.items.map(itemHTML).join('')}</details>`;
   else if (LISTK.has(k)) h += blocks(stp.b) + stp.items.map(itemHTML).join('');
   else if (k === 'gen') h += blocks(stp.b) + genHTML(stp.g);
   return h + '</section>';
@@ -1494,18 +1522,33 @@ function planRow(o) {
   const s = lessonStats(L);
   return `<li class="tli${s.fin ? ' done' : ''}">${time}<div class="tb">${tn}${s.fin ? OKMARK : ''}</p><h3><a href="${H('lesson-' + M.n)}">${ar(M.t)}</a></h3><p>${ar(M.sub)}</p>${b.star ? `<p class="flag">${ar(b.star)}</p>` : ''}<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('قريت `' + s.rev + '` من `' + s.tot + '` خطوة.')}</p></div></li>`;
 }
+/* a faint drawing of the chapter's idea behind the plan's title: a partition (9), a function's arrows (10) */
+function heroArt() {
+  const sw = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"';
+  const dots = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="currentColor"/>`).join('');
+  let g;
+  if (CH.n === 10) {
+    const id = 'ha' + (++UID);
+    const ar1 = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${sw} marker-end="url(#${id})"/>`;
+    g = `<defs>${marker(id)}</defs><ellipse cx="52" cy="90" rx="40" ry="74" ${sw}/><ellipse cx="190" cy="90" rx="40" ry="74" ${sw}/>${dots([[52, 45], [52, 90], [52, 135], [190, 38], [190, 74], [190, 110], [190, 146]])}${ar1(62, 45, 176, 72)}${ar1(62, 90, 176, 40)}${ar1(62, 135, 176, 110)}`;
+  } else {
+    g = `<rect x="6" y="6" width="230" height="168" rx="26" ${sw}/><path d="M92 6 C 78 66, 112 112, 84 174" ${sw}/><path d="M92 92 C 134 74, 186 106, 236 86" ${sw}/>${dots([[38, 52], [54, 120], [34, 150], [140, 40], [196, 52], [162, 130], [208, 140]])}`;
+  }
+  return `<svg class="hart" viewBox="0 0 242 180" aria-hidden="true" focusable="false">${g}</svg>`;
+}
 function viewPlan() {
   const T = planTimes(), t0 = S.plan.t0, last = T[T.length - 1], end = last.start + last.mins * 60000;
   const nx = LOADED().find(L => !lessonStats(L).fin);
   const I = INFO();
-  let h = `<section class="hero"><div class="in"><p class="eyebrow">${ar(I.eyebrow)}</p><h1>${ar(I.h1)}</h1>`;
+  let h = `<section class="hero">${heroArt()}<div class="in"><p class="eyebrow">${ar(I.eyebrow)}</p><h1>${ar(I.h1)}</h1>`;
   h += `<p class="lead">${ar(I.lead)}</p>`;
   if (t0) h += `<p class="started">${ar('بديت الساعة')} ${clock(t0)}${ar('، والخطة تخلص تقريباً')} ${clock(end)}.</p>`;
   h += '<div class="row">';
   if (!t0) h += `<button type="button" class="btn big on" data-act="plan" data-fk="plan">ابدأ الخطة الحين</button>`;
   if (nx) h += `<a class="btn big ${t0 ? 'on' : 'line'}" href="${H('lesson-' + nx.n)}">${ar((revOf(nx) > 1 ? 'كمّل' : 'افتح') + ' الدرس `' + nx.n + '`')}</a>`;
+  if ((D.EXAMS || []).length) h += `<a class="btn big line" href="${H('exams')}">أسئلة الاختبارات</a>`;
   h += `</div>${countdown()}</div></section>`;
-  h += modeCard();
+  h += exCard() + modeCard();
   h += `<section class="wrap"><h2>${t0 ? ar(I.mine) : 'الخطة لو بديت الحين'}</h2><ol class="tl">${T.map(planRow).join('')}</ol>`;
   if (t0) h += `<p class="sub">${ar('تأخرت أو تقدمت؟')} <button type="button" class="link" data-act="plan" data-fk="plan">احسب الأوقات من الحين</button></p>`;
   h += `</section><section class="wrap more2"><div class="card"><h3>اختبار تجريبي</h3><p>${ar(I.testCard)}</p><a class="btn" href="${H('test')}">افتح الاختبار</a></div>`;
@@ -1547,6 +1590,37 @@ function viewReview() {
     h += itemHTML(x);
   }
   return h + `<div class="row"><a class="btn pri" href="${H('plan')}">ارجع للخطة</a></div></div>`;
+}
+/* past exam questions of the chapter, grouped by type (D.EXAMS), most frequent first; the items are the lessons' own */
+function exStats() {
+  let n = 0, d = 0;
+  (D.EXAMS || []).forEach(g => g.ids.forEach(u => { const x = IT[u]; if (x) { n++; if (itemDone(x)) d++; } }));
+  return { n, d, pct: n ? Math.round(100 * d / n) : 0 };
+}
+function exProgHTML() {
+  const s = exStats();
+  return `<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('حليت `' + s.d + '` من `' + s.n + '` سؤال اختبار.')}</p>`;
+}
+function exCard() {
+  const G = D.EXAMS || [];
+  if (!G.length) return '';
+  const s = exStats();
+  return `<section class="wrap"><div class="card xcard"><p class="kind">المسار السريع</p><h2>أسئلة الاختبارات السابقة</h2><p>${ar('كل أسئلة الفصل في الاختبارات السابقة: ' + nTxt(s.n, 'سؤال واحد', 'سؤالين', 'أسئلة', 'سؤال') + ' في ' + nTxt(G.length, 'نوع واحد', 'نوعين', 'أنواع', 'نوع') + '، الأكثر تكراراً أول، وكل جواب مكتوب مثل ما تكتبه في الاختبار مع شرحه. لو وقتك ضيق ابدأ هنا، وارجع للدرس بس في النوع اللي تغلط فيه.')}</p><div data-xprog>${exProgHTML()}</div><div class="row"><a class="btn pri" href="${H('exams')}">افتح أسئلة الاختبارات</a></div></div></section>`;
+}
+function viewExams() {
+  const G = D.EXAMS || [];
+  if (!G.length) return viewEmpty('أسئلة الاختبارات');
+  let h = `<header class="lhead"><div class="in"><p class="crumb"><a href="${H('plan')}">${ar(INFO().crumb)}</a></p><h1>أسئلة الاختبارات السابقة</h1>`;
+  h += `<p class="lead">${ar('كل سؤال جا من هذا الفصل في اختبار سابق، مجمّع حسب نوعه. الأنواع مرتبة: الأكثر تكراراً والأقرب للنهائي أول. لكل نوع: اقرأ القالب، حل أسئلته في ورقتك، وإذا ضاع عليك شي افتح درسه.')}</p>`;
+  h += `${modeHTML()}<div data-xprog>${exProgHTML()}</div></div></header><div class="wrap">`;
+  h += `<nav class="xtoc" aria-label="أنواع الأسئلة"><p class="lbl">الأنواع</p><ol>${G.map((g, i) => `<li><button type="button" class="link" data-act="jump" data-id="xg-${i}" data-fk="jump-${i}">${ar(g.t)}</button> <span class="sub">${ar(nTxt(g.ids.length, 'سؤال واحد', 'سؤالين', 'أسئلة', 'سؤال'))}</span></li>`).join('')}</ol></nav>`;
+  G.forEach((g, i) => {
+    h += `<section class="xg" id="xg-${i}" tabindex="-1"><header class="xgh"><p class="kind">${ar('النوع `' + (i + 1) + '`')}${g.hot ? ` <span class="hot">${ar(g.hot)}</span>` : ''}</p><h2>${ar(g.t)}</h2><p class="xmeta">${ar(g.fr)}</p></header>`;
+    if (g.tpl) h += `<details class="tpl"><summary>${ar('القالب: كيف يُكتب جواب هذا النوع')}</summary>${blocks(g.tpl)}</details>`;
+    h += g.ids.map(u => IT[u]).filter(Boolean).map(itemHTML).join('');
+    h += `<p class="sub"><a href="${H('lesson-' + g.L)}">${ar('شرح هذا النوع في الدرس `' + g.L + '`')}</a></p></section>`;
+  });
+  return h + `<div class="row"><a class="btn pri" href="${H('test')}">بعدها: الاختبار التجريبي</a><a class="btn" href="${H('plan')}">${ar(INFO().crumb)}</a></div></div>`;
 }
 function moreHTML(L) {
   const s = lessonStats(L);
@@ -1607,7 +1681,7 @@ function viewTest() {
   if (sub) h += `<section class="card result" data-res>${resultHTML()}</section>`;
   h += D.TEST.map((x, qi) => {
     const mk = x.parts.reduce((a, p) => a + p.mk, 0);
-    return `<article class="card ex exq" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="mk">${ar(markTxt(mk))}</span></header>${blocks(XM && x.xq ? x.xq : x.q)}${x.parts.map((p, i) => partHTML(x.id + '.' + i)).join('')}${sub && x.sol ? `<details class="sol"><summary>الحل النموذجي</summary>${blocks(x.sol)}</details>` : ''}</article>`;
+    return `<article class="card ex exq" data-ex="${x.id}"><header class="ch"><h3>${ar('السؤال `' + (qi + 1) + '`')}</h3><span class="mk">${ar(markTxt(mk))}</span></header>${blocks(XM && x.xq ? x.xq : x.q)}${x.parts.map((p, i) => partHTML(x.id + '.' + i)).join('')}${sub && x.sol ? `<details class="sol"><summary>${hasSt(x) ? 'الحل النموذجي مع الشرح' : 'الحل النموذجي'}</summary>${blocks(x.sol)}</details>` : ''}</article>`;
   }).join('');
   h += `<div class="row">${sub ? '<button type="button" class="btn pri big" data-act="retest" data-fk="retest">أعد الاختبار من جديد</button>' : '<button type="button" class="btn pri big" data-act="sub" data-fk="sub">سلّم الاختبار</button>'}</div></div>`;
   return h;
@@ -1625,7 +1699,7 @@ function renderTop() {
   const cur = view.startsWith('lesson-') || view === 'review' ? 'plan' : view;
   const tab = (v, lab) => `<a href="${H(v)}"${v === cur ? ' aria-current="page"' : ''}>${lab}</a>`;
   const chs = CHS.map(c => `<a class="chb" href="#${c.pre}plan"${c === CH ? ' aria-current="true"' : ''} aria-label="الفصل ${c.n}">${m(c.n)}</a>`).join('');
-  top.innerHTML = `<div class="chs" role="group" aria-label="اختر الفصل"><span class="chl">الفصل</span>${chs}</div><div class="tabs">${tab('plan', 'الخطة')}${tab('test', 'اختبار<span class="xw"> تجريبي</span>')}${tab('sheet', 'الملخص')}</div>`;
+  top.innerHTML = `<div class="chs" role="group" aria-label="اختر الفصل"><span class="chl">الفصل</span>${chs}</div><div class="tabs">${tab('plan', 'الخطة')}${(D.EXAMS || []).length ? tab('exams', '<span class="xw">أسئلة </span>الاختبارات') : ''}${tab('test', '<span class="xw">اختبار </span>تجريبي')}${tab('sheet', 'الملخص')}</div>`;
   const t = INFO().title;
   if (t) document.title = plain(t);
 }
@@ -1635,6 +1709,7 @@ function render() {
   else if (view.startsWith('lesson-')) { const n = +view.slice(7), L = LES(n); main.innerHTML = L ? viewLesson(L) : viewSoon(n); }
   else if (view === 'test') main.innerHTML = viewTest();
   else if (view === 'review') main.innerHTML = viewReview();
+  else if (view === 'exams') main.innerHTML = viewExams();
   else main.innerHTML = viewSheet();
   renderTop();
   bars(main);
@@ -1677,6 +1752,7 @@ function focusFk(fk, k) {
   if (el) el.focus({ preventScroll: true });
 }
 function refreshProg() {
+  document.querySelectorAll('[data-xprog]').forEach(el => { el.innerHTML = exProgHTML(); bars(el); });
   document.querySelectorAll('[data-prog]').forEach(el => { const L = LES(+el.dataset.prog); if (L) { el.innerHTML = progHTML(L); bars(el); } });
 }
 /* an item's «تم» / «راجعها» mark can change both ways in write mode (grades change, «جرّب مرة ثانية») */
@@ -1705,7 +1781,7 @@ function rerenderPart(k, fk) {
     refreshProg();
   } else if (P.mode === 'g') {
     const gm = document.querySelector(`[data-gen="${P.x.gen}"] .gmeta`);
-    if (gm) gm.innerHTML = ar('حليت صح: `' + gst(P.x.gen).right + '`');
+    if (gm) gm.innerHTML = gmetaHTML(P.x.gen);
     updSol(P.x);
   } else if (S.test.sub) {
     const res = document.querySelector('[data-res]');
@@ -1746,6 +1822,11 @@ function onClick(e) {
   if (locked) return;
   const s = k ? st(k) : null;
   switch (a) {
+    case 'jump': {
+      const el = document.getElementById(t.dataset.id);
+      if (el) { el.scrollIntoView({ behavior: smooth(), block: 'start' }); el.focus({ preventScroll: true }); }
+      break;
+    }
     case 'more': {
       const L = LES(+t.dataset.l);
       if (!L) break;
@@ -1920,10 +2001,10 @@ function start(data) {
     const sx = SX[c.n] || load(c.key + '-x');
     c.SX = sx ? restore(sx) : null;
     c.mode = MD[c.n] === 'x' || MD[c.n] === 'c' ? MD[c.n] : loadMode(c);
-    c.PARTS = {}; c.WK = {};
+    c.PARTS = {}; c.WK = {}; c.IT = {};
     useCh(c);
     index();
-    c.views = ['plan', ...D.META.map(M => 'lesson-' + M.n), 'test', 'sheet', 'review'];
+    c.views = ['plan', ...D.META.map(M => 'lesson-' + M.n), 'exams', 'test', 'sheet', 'review'];
   }
   useCh(CHS[0]);
   if (window.__ch9off) window.__ch9off();

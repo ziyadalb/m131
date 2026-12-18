@@ -101,14 +101,6 @@ window.CH10.LESSONS[6] = { steps: [
   ] },
 
   { k: 'try', h: 'تمارين على الدرس كله', items: [
-    { id: 't1', q: [A('ابنِ دالة `f` من `A = {1, 2, 3}` إلى `A` تكون `f⁻¹` لها دالة.')],
-      p: { w: 'fmap', A: ['1', '2', '3'], B: ['1', '2', '3'], bn: 'A', want: [1, 1] } },
-    { id: 't2', q: [E('f : ℝ − {−2} → ℝ − {1}, f(x) = (x − 3)/(x + 2) is bijective. Find f⁻¹(x).')],
-      p: { w: 'choice', opts: [{ e: '(2x + 3)/(1 − x)' }, { e: '(2x − 3)/(x − 1)' }, { e: '(x + 2)/(x − 3)' }, { e: '(3 − 2x)/(x − 1)' }], ok: 0,
-        why: ['`y(x + 2) = x − 3` يعطي `x(y − 1) = −2y − 3`، يعني `x = (2y + 3)/(1 − y)`.', 'راجع الإشارات: `x(y − 1) = −2y − 3`.', 'هذا مقلوب `f`، مو معكوسها.', 'البسط `−2y − 3`، مو `3 − 2y`.'] } },
-    { id: 't3', q: [A('`f : ℝ → ℝ` بالقاعدة `f(x) = 5x + 2`. احسب:')],
-      p: { w: 'num', neg: true, f: [{ l: 'f⁻¹(12) =', ans: 2 }, { l: 'f⁻¹(−3) =', ans: -1 }] },
-      sol: [E('f⁻¹(x) = (x − 2)/5.  f⁻¹(12) = 10/5 = 2,  f⁻¹(−3) = −5/5 = −1.\nCheck: f(2) = 12 and f(−1) = −3.')] },
     { id: 't4', q: [T(['x', '1', '2', '3', '4'], P('α(x)', 4, 1, 3, 2)), A('احسب `α⁻¹`.')],
       p: { w: 'num', f: [{ l: 'α⁻¹(1) =', ans: 2 }, { l: 'α⁻¹(2) =', ans: 4 }, { l: 'α⁻¹(3) =', ans: 3 }, { l: 'α⁻¹(4) =', ans: 1 }] },
       sol: [E('α(2) = 1, α(4) = 2, α(3) = 3, α(1) = 4.  So α⁻¹(1) = 2, α⁻¹(2) = 4, α⁻¹(3) = 3, α⁻¹(4) = 1.')] },
@@ -132,13 +124,6 @@ window.CH10.LESSONS[6] = { steps: [
       p: { w: 'choice', opts: [{ e: 'f⁻¹(x) = 3x/(x − 5)' }, { e: 'f⁻¹(x) = 5x/(x − 3)' }, { e: 'f⁻¹(x) = (x − 3)/(5x)' }, { e: 'f⁻¹(x) = 3x/(x + 5)' }], ok: 0,
         why: ['`y(x − 3) = 5x` يعطي `x(y − 5) = 3y`.', 'هذي `f` نفسها.', 'هذا مقلوب `f`.', 'راجع الإشارة: `x(y − 5) = 3y`.'] },
       sol: [E('One-to-one: 5a/(a − 3) = 5b/(b − 3) gives 5ab − 15a = 5ab − 15b, so a = b.\nOnto: let y ∈ ℝ − {5}, x = 3y/(y − 5). If x = 3, then 3y = 3y − 15, impossible. So x ∈ ℝ − {3}, and f(x) = 15y/(3y − 3(y − 5)) = 15y/15 = y.\nSo f is bijective, and f⁻¹(x) = 3x/(x − 5).')] },
-    { id: 'k52', src: 'تمرين `10.52`', q: [E('The functions f : ℝ → ℝ and g : ℝ → ℝ defined by f(x) = 2x + 1 and g(x) = 3x − 5 are bijective. Determine the inverse function of g ∘ f⁻¹.')],
-      p: { w: 'choice', opts: [{ e: '(2x + 13)/3' }, { e: '(3x − 13)/2' }, { e: '(2x − 13)/3' }], ok: 0,
-        why: ['`(g ∘ f⁻¹)⁻¹ = f ∘ g⁻¹`، و `f((x + 5)/3) = (2x + 13)/3`.', 'هذي `g ∘ f⁻¹` نفسها.', 'راجع الإشارة: `2(x + 5)/3 + 1 = (2x + 13)/3`.'] },
-      sol: [E('f⁻¹(x) = (x − 1)/2, so (g ∘ f⁻¹)(x) = 3(x − 1)/2 − 5 = (3x − 13)/2.\nIts inverse: y = (3x − 13)/2 gives x = (2y + 13)/3. So (g ∘ f⁻¹)⁻¹(x) = (2x + 13)/3 = (f ∘ g⁻¹)(x).')] },
-    { id: 'k53', src: 'تمرين `10.53`', q: [E('Let A and B be sets with |A| = |B| = 3. How many functions from A to B have inverse functions?')],
-      p: { w: 'num', f: [{ l: 'number =', ans: 6 }] },
-      sol: [E('f has an inverse function exactly when f is bijective, and there are 3! = 6 bijections.')] },
     { id: 'k54', src: 'تمرين `10.54` · مهم للاختبار', q: [E('Let f, g : ℝ → ℝ be defined by f(x) = 2x + 3 and g(x) = −3x + 5.\n(a), (b) Show that f and g are one-to-one and onto.\n(c) Determine g ∘ f.  (d) Determine f⁻¹ and g⁻¹.  (e) Determine (g ∘ f)⁻¹ and f⁻¹ ∘ g⁻¹.')],
       parts: [
         { w: 'choice', a: '`(c)` `(g ∘ f)(x) =`', opts: [{ e: '−6x − 4' }, { e: '−6x + 8' }, { e: '−6x + 13' }], ok: 0,
@@ -149,6 +134,26 @@ window.CH10.LESSONS[6] = { steps: [
           why: ['`y = −6x − 4` يعطي `x = (−y − 4)/6`. ويطلع نفس `f⁻¹ ∘ g⁻¹`.', 'الإشارة غلط: `6x = −y − 4`.', 'هذي تساوي `(4 − x)/6`، وهذا غلط.'] }
       ],
       sol: [E('(a) 2a + 3 = 2b + 3 ⟹ a = b; for y, x = (y − 3)/2 gives f(x) = y.  (b) similarly with x = (5 − y)/3.\n(c) (g ∘ f)(x) = −6x − 4.  (d) f⁻¹(x) = (x − 3)/2, g⁻¹(x) = (5 − x)/3.\n(e) (g ∘ f)⁻¹(x) = (−x − 4)/6, and (f⁻¹ ∘ g⁻¹)(x) = ((5 − x)/3 − 3)/2 = (−x − 4)/6. They are equal.')] },
+    { id: 'k59', src: 'تمرين `10.59` · مهم للاختبار', q: [E('Let f : A → B, g : B → C and h : B → C be functions where f is a bijection. Prove that if g ∘ f = h ∘ f, then g = h.')],
+      p: { w: 'self', model: [E('Let b ∈ B. Since f is onto, b = f(a) for some a ∈ A.\nThen g(b) = g(f(a)) = (g ∘ f)(a) = (h ∘ f)(a) = h(f(a)) = h(b).\nSo g(b) = h(b) for every b ∈ B, and g = h.')],
+        rub: [{ a: 'أخذت `b ∈ B` عام، وكتبته `b = f(a)` من الشمول.' }, { a: 'وصلت `g(b) = h(b)` من `g ∘ f = h ∘ f`، وختمت بـ `g = h`.' }] },
+      sol: [A('لاحظ إنك استخدمت الشمول بس. لهذا تمرين `10.56(b)` غلط: التباين لحاله ما يكفي.')] },
+    { id: 'k60', src: 'تمرين `10.60`', q: [E('Let α and β be the permutations in S₅ below. Determine α ∘ β and β⁻¹.'), T(['x', '1', '2', '3', '4', '5'], P('α(x)', 2, 3, 4, 5, 1), P('β(x)', 3, 5, 2, 4, 1))],
+      parts: [
+        { w: 'num', a: '`α ∘ β`:', f: [1, 2, 3, 4, 5].map((x, i) => ({ l: '(α ∘ β)(' + x + ') =', ans: [4, 1, 3, 5, 2][i] })) },
+        { w: 'num', a: '`β⁻¹`:', f: [1, 2, 3, 4, 5].map((x, i) => ({ l: 'β⁻¹(' + x + ') =', ans: [5, 3, 1, 4, 2][i] })) }
+      ],
+      sol: [T(['x', '1', '2', '3', '4', '5'], P('(α ∘ β)(x)', 4, 1, 3, 5, 2), P('β⁻¹(x)', 5, 3, 1, 4, 2))] },
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
+    { id: 'k52', src: 'تمرين `10.52`', q: [E('The functions f : ℝ → ℝ and g : ℝ → ℝ defined by f(x) = 2x + 1 and g(x) = 3x − 5 are bijective. Determine the inverse function of g ∘ f⁻¹.')],
+      p: { w: 'choice', opts: [{ e: '(2x + 13)/3' }, { e: '(3x − 13)/2' }, { e: '(2x − 13)/3' }], ok: 0,
+        why: ['`(g ∘ f⁻¹)⁻¹ = f ∘ g⁻¹`، و `f((x + 5)/3) = (2x + 13)/3`.', 'هذي `g ∘ f⁻¹` نفسها.', 'راجع الإشارة: `2(x + 5)/3 + 1 = (2x + 13)/3`.'] },
+      sol: [E('f⁻¹(x) = (x − 1)/2, so (g ∘ f⁻¹)(x) = 3(x − 1)/2 − 5 = (3x − 13)/2.\nIts inverse: y = (3x − 13)/2 gives x = (2y + 13)/3. So (g ∘ f⁻¹)⁻¹(x) = (2x + 13)/3 = (f ∘ g⁻¹)(x).')] },
+    { id: 'k53', src: 'تمرين `10.53`', q: [E('Let A and B be sets with |A| = |B| = 3. How many functions from A to B have inverse functions?')],
+      p: { w: 'num', f: [{ l: 'number =', ans: 6 }] },
+      sol: [E('f has an inverse function exactly when f is bijective, and there are 3! = 6 bijections.')] },
     { id: 'k55', src: 'تمرين `10.55`', q: [E('Let A = ℝ − {1} and define f : A → A by f(x) = x/(x − 1) for all x ∈ A.\n(a) Prove that f is bijective.  (b) Determine f⁻¹.  (c) Determine f ∘ f ∘ f.')],
       parts: [
         { w: 'choice', a: '`(f ∘ f)(x) =`', opts: [{ e: 'x' }, { e: 'x/(x − 1)' }, { e: 'x²/(x − 1)²' }], ok: 0,
@@ -170,24 +175,13 @@ window.CH10.LESSONS[6] = { steps: [
     { id: 'k58', src: 'تمرين `10.58`', q: [E('Suppose, for a function f : A → B, that there is a function g : B → A such that f ∘ g = i_B. Prove that if g is surjective, then g ∘ f = i_A.')],
       p: { w: 'self', model: [E('Let a ∈ A. Since g is surjective, a = g(b) for some b ∈ B.\nThen (g ∘ f)(a) = g(f(g(b))) = g((f ∘ g)(b)) = g(b) = a. Hence g ∘ f = i_A.')],
         rub: [{ a: 'من شمول `g` كتبت `a = g(b)`.' }, { a: 'استخدمت `f ∘ g = i_B` ووصلت `(g ∘ f)(a) = a`.' }] } },
-    { id: 'k59', src: 'تمرين `10.59` · مهم للاختبار', q: [E('Let f : A → B, g : B → C and h : B → C be functions where f is a bijection. Prove that if g ∘ f = h ∘ f, then g = h.')],
-      p: { w: 'self', model: [E('Let b ∈ B. Since f is onto, b = f(a) for some a ∈ A.\nThen g(b) = g(f(a)) = (g ∘ f)(a) = (h ∘ f)(a) = h(f(a)) = h(b).\nSo g(b) = h(b) for every b ∈ B, and g = h.')],
-        rub: [{ a: 'أخذت `b ∈ B` عام، وكتبته `b = f(a)` من الشمول.' }, { a: 'وصلت `g(b) = h(b)` من `g ∘ f = h ∘ f`، وختمت بـ `g = h`.' }] },
-      sol: [A('لاحظ إنك استخدمت الشمول بس. لهذا تمرين `10.56(b)` غلط: التباين لحاله ما يكفي.')] },
-    { id: 'k60', src: 'تمرين `10.60`', q: [E('Let α and β be the permutations in S₅ below. Determine α ∘ β and β⁻¹.'), T(['x', '1', '2', '3', '4', '5'], P('α(x)', 2, 3, 4, 5, 1), P('β(x)', 3, 5, 2, 4, 1))],
-      parts: [
-        { w: 'num', a: '`α ∘ β`:', f: [1, 2, 3, 4, 5].map((x, i) => ({ l: '(α ∘ β)(' + x + ') =', ans: [4, 1, 3, 5, 2][i] })) },
-        { w: 'num', a: '`β⁻¹`:', f: [1, 2, 3, 4, 5].map((x, i) => ({ l: 'β⁻¹(' + x + ') =', ans: [5, 3, 1, 4, 2][i] })) }
-      ],
-      sol: [T(['x', '1', '2', '3', '4', '5'], P('(α ∘ β)(x)', 4, 1, 3, 5, 2), P('β⁻¹(x)', 5, 3, 1, 4, 2))] },
     { id: 'k61', src: 'تمرين `10.61`', q: [E('Let α and β be the elements of S₆ below. (a) Determine α⁻¹ and β⁻¹. (b) Determine α ∘ β and β ∘ α.'), T(['x', '1', '2', '3', '4', '5', '6'], P('α(x)', 2, 6, 4, 1, 5, 3), P('β(x)', 5, 3, 6, 2, 1, 4)), A('احسب `α⁻¹` و `α ∘ β` هنا، والباقي في الحل.')],
       parts: [
         { w: 'num', a: '`α⁻¹`:', f: [1, 2, 3, 4, 5, 6].map((x, i) => ({ l: 'α⁻¹(' + x + ') =', ans: [4, 1, 6, 3, 5, 2][i] })) },
         { w: 'num', a: '`α ∘ β`:', f: [1, 2, 3, 4, 5, 6].map((x, i) => ({ l: '(α ∘ β)(' + x + ') =', ans: [5, 4, 3, 6, 2, 1][i] })) }
       ],
-      sol: [T(['x', '1', '2', '3', '4', '5', '6'], P('α⁻¹(x)', 4, 1, 6, 3, 5, 2), P('β⁻¹(x)', 5, 4, 2, 6, 1, 3), P('(α ∘ β)(x)', 5, 4, 3, 6, 2, 1), P('(β ∘ α)(x)', 3, 4, 2, 5, 1, 6)), A('و `α ∘ β ≠ β ∘ α`.')] }
+      sol: [T(['x', '1', '2', '3', '4', '5', '6'], P('α⁻¹(x)', 4, 1, 6, 3, 5, 2), P('β⁻¹(x)', 5, 4, 2, 6, 1, 3), P('(α ∘ β)(x)', 5, 4, 3, 6, 2, 1), P('(β ∘ α)(x)', 3, 4, 2, 5, 1, 6)), A('و `α ∘ β ≠ β ∘ α`.')] },
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'نهائي `1447` السؤال `3(ii)`', mk: 3, q: [E('Let f : ℝ → ℝ such that f(x) = 2x. Show that f⁻¹ is a function.')],
       p: { w: 'self', model: [E('f⁻¹ is a function iff f is bijective.\nOne-to-one: if f(x) = f(y), then 2x = 2y, so x = y.\nOnto: let y ∈ ℝ. Then x = (1/2)y ∈ ℝ and f(x) = 2 · (1/2)y = y.\nSo f is bijective, and hence f⁻¹ is a function.')],

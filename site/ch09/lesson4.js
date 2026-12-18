@@ -44,11 +44,7 @@ window.CH9.LESSONS[4] = { steps: [
       { th: 'الشروط الثلاثة تحققت.', wr: 'Therefore P is a partition of ℝ.' }
     ] },
   { k: 'try', h: 'دورك: تجزئة أو لا؟', items: [
-    { id: 't1', q: [E('A = {1, 2, 3, 4, 5, 6},   P = {{1, 3, 5}, {2, 4, 6}}')], p: PQ(0, 'القطعتين مو فاضية، وما بينهم عنصر مشترك، ومع بعض فيهم كل العناصر.') },
-    { id: 't2', q: [E('Is P = {(−∞, 0), [0, 5], [5, ∞)} a partition of ℝ?')], p: PQ(2, 'العدد `5` في `[0, 5]` وفي `[5, ∞)`.') },
-    { id: 't3', q: [E('Is P = {(−∞, 2], (2, 3), (3, ∞)} a partition of ℝ?')], p: PQ(1, 'العدد `3` مو في `(2, 3)` ولا في `(3, ∞)`.') },
     { id: 't4', q: [E('A = {1, 2, 3},   P = {{1}, {2, 3}, ∅}')], p: PQ(3, 'فيها `∅`، والتجزئة ما تقبل مجموعة فاضية.') },
-    { id: 't5', q: [E('Is P = {E, O} a partition of ℤ, where E is the set of even integers and O is the set of odd integers?')], p: PQ(0, 'كل عدد صحيح يا زوجي يا فردي، وما فيه عدد زوجي وفردي مع بعض.') }
   ] },
   { k: 'gen', h: 'تمرن بلا حد', g: 'part' },
 
@@ -75,19 +71,10 @@ window.CH9.LESSONS[4] = { steps: [
       { th: 'نحول `a ∈ [b]` لكلام عن العلاقة بالأداة `(2)`.', wr: 'So a R b.' },
       { th: 'وبالأداة `(3)` نرجع للأصناف.', wr: 'By the theorem, a R b implies [a] = [b].' }
     ] },
-  { k: 'check', id: 'c5', h: 'كمّل البرهان', q: [E('Let R be an equivalence relation on A. Prove: if a R b and b R c, then [a] = [c].')],
-    p: { w: 'fill', lines: ['Assume a R b and b R c.', 'By the theorem, a R b gives [a] = {0}, and b R c gives [b] = {1}.', 'Therefore [a] = {2}.'],
-      b: [{ o: ['[c]', '[b]', '{a}'], ok: 1 }, { o: ['[a]', '[c]', '∅'], ok: 1 }, { o: ['[b] ∩ [c]', '∅', '[c]'], ok: 2 }] } },
-
   { k: 'book', h: 'تمارين الخطة لقسم `9.4`', b: [
     A('هذي تمارين الكتاب اللي في خطة المقرر، بنفس أرقامها. ابدأ باللي مكتوب عليها «مهم للاختبار».'),
     A('التمارين `9.37` و `9.39` و `9.40` نفس نوع سؤال النهائي: أثبت إنها علاقة تكافؤ وطلّع الأصناف. اكتب البرهان كامل في ورقة، بعدين كمّل الفراغات هنا وقارن بالحل.')
   ], items: [
-    { id: 'k36', src: 'تمرين `9.36`', q: [E('Give an example of an equivalence relation R on the set A = {v, w, x, y, z} such that there are exactly three distinct equivalence classes. What are the equivalence classes for your example?'),
-      A('وزّع العناصر على ثلاث أصناف بالطريقة اللي تبيها. أي توزيع على ثلاث مجموعات غير فاضية يعطي مثال صحيح.')],
-      p: { w: 'groups', k: 3, any: true, els: ['v', 'w', 'x', 'y', 'z'] },
-      sol: [E('For example, take the classes {v, w}, {x, y} and {z}. Then\nR = {(v, v), (w, w), (x, x), (y, y), (z, z), (v, w), (w, v), (x, y), (y, x)},\n[v] = [w] = {v, w},   [x] = [y] = {x, y},   [z] = {z}.'),
-        A('هنا عدد أزواج `R` يساوي `2² + 2² + 1² = 9`. ولو أخذت الأصناف `{v, w, x}` و `{y}` و `{z}` يصير العدد `3² + 1² + 1² = 11`.')] },
     { id: 'k37', src: 'تمرين `9.37` · مهم للاختبار', q: [E('A relation R is defined on ℕ by a R b if a² + b² is even. Prove that R is an equivalence relation. Determine the distinct equivalence classes.')],
       parts: [
         { w: 'fill', a: 'كمّل التعدي:', lines: ['Transitive: assume a² + b² = 2k', '  and b² + c² = 2ℓ for some k, ℓ ∈ ℤ.', '  Adding: a² + 2b² + c² = 2k + 2ℓ.', '  So a² + c² = {0}', '             = 2({1}).', 'Hence a² + c² is even, and a R c.'],
@@ -117,6 +104,14 @@ window.CH9.LESSONS[4] = { steps: [
           why: ['`3x − 7y` زوجي بالضبط لما `x` و `y` نفس الزوجية.', '`3 · 2 − 7 · 0 = 6` زوجي، فـ `2 ∈ [0]`. الأصناف هنا ما لها دخل بـ `7`.', '`3 · 1 − 7 · 0 = 3` فردي، فـ `1 ∉ [0]`.'] }
       ],
       sol: [E('Reflexive: 3x − 7x = −4x = 2(−2x).\nSymmetric: 3y − 7x = (3x − 7y) − 10x + 10y = 2(k − 5x + 5y).\nTransitive: 3x − 7z = 2k + 2ℓ + 4y = 2(k + ℓ + 2y).\n[0] = {x ∈ ℤ : 3x is even} = {2k : k ∈ ℤ},   [1] = {2k + 1 : k ∈ ℤ}.')] },
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
+    { id: 'k36', src: 'تمرين `9.36`', q: [E('Give an example of an equivalence relation R on the set A = {v, w, x, y, z} such that there are exactly three distinct equivalence classes. What are the equivalence classes for your example?'),
+      A('وزّع العناصر على ثلاث أصناف بالطريقة اللي تبيها. أي توزيع على ثلاث مجموعات غير فاضية يعطي مثال صحيح.')],
+      p: { w: 'groups', k: 3, any: true, els: ['v', 'w', 'x', 'y', 'z'] },
+      sol: [E('For example, take the classes {v, w}, {x, y} and {z}. Then\nR = {(v, v), (w, w), (x, x), (y, y), (z, z), (v, w), (w, v), (x, y), (y, x)},\n[v] = [w] = {v, w},   [x] = [y] = {x, y},   [z] = {z}.'),
+        A('هنا عدد أزواج `R` يساوي `2² + 2² + 1² = 9`. ولو أخذت الأصناف `{v, w, x}` و `{y}` و `{z}` يصير العدد `3² + 1² + 1² = 11`.')] },
     { id: 'k41', src: 'تمرين `9.41`', q: [E('(a) Prove that the intersection of two equivalence relations on a nonempty set is an equivalence relation.\n(b) Consider the equivalence relations R₂ and R₃ defined on ℤ by a R₂ b if a ≡ b (mod 2) and a R₃ b if a ≡ b (mod 3). By (a), R₁ = R₂ ∩ R₃ is an equivalence relation on ℤ. Determine the distinct equivalence classes in R₁.')],
       parts: [
         { w: 'order', a: '`(a)` رتّب البرهان:', steps: ['Let R and S be equivalence relations on A, and let T = R ∩ S.', 'Reflexive: for every a ∈ A, (a, a) ∈ R and (a, a) ∈ S, so (a, a) ∈ T.', 'Symmetric: if (a, b) ∈ T, then (a, b) ∈ R and (a, b) ∈ S. So (b, a) ∈ R and (b, a) ∈ S, that is, (b, a) ∈ T.', 'Transitive: if (a, b), (b, c) ∈ T, then both pairs are in R and in S. So (a, c) ∈ R and (a, c) ∈ S, that is, (a, c) ∈ T.'],
@@ -138,9 +133,8 @@ window.CH9.LESSONS[4] = { steps: [
           { e: 'R₁ = {(1, 1), (2, 2), (3, 3)},  R₂ = A × A' }], ok: 0,
           why: ['الاتحاد فيه `(1, 2)` و `(2, 3)` بدون `(1, 3)`، فهو مو متعدي.', 'اتحادهم `{(1, 1), (2, 2), (3, 3)}`، وهذي علاقة تكافؤ.', 'اتحادهم `A × A`، وهذي علاقة تكافؤ.'] }
       ],
-      sol: [E('False. Let A = {1, 2, 3},\nR₁ = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)} and R₂ = {(1, 1), (2, 2), (3, 3), (2, 3), (3, 2)}.\nBoth are equivalence relations on A. But (1, 2), (2, 3) ∈ R₁ ∪ R₂ while (1, 3) ∉ R₁ ∪ R₂,\nso R₁ ∪ R₂ is not transitive. Hence R₁ ∪ R₂ is not an equivalence relation.')] }
+      sol: [E('False. Let A = {1, 2, 3},\nR₁ = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)} and R₂ = {(1, 1), (2, 2), (3, 3), (2, 3), (3, 2)}.\nBoth are equivalence relations on A. But (1, 2), (2, 3) ∈ R₁ ∪ R₂ while (1, 3) ∉ R₁ ∪ R₂,\nso R₁ ∪ R₂ is not transitive. Hence R₁ ∪ R₂ is not an equivalence relation.')] },
   ] },
-
   { k: 'exam', b: [A('هذا القسم أكثر شي تكرر في الاختبارات السابقة، فحله كله.')], items: [
     { id: 'e1', src: 'ميد `2` · `1445` الفصل الثاني، وتكرر في `1446`', mk: 2, q: [E('When is P = {A₁, A₂, …, Aₙ} a partition of a set A?')],
       p: { w: 'self', model: [E('P is a partition of A if\n(1) Aᵢ ≠ ∅ for every i,\n(2) Aᵢ ∩ Aⱼ = ∅ for i ≠ j, and\n(3) A₁ ∪ A₂ ∪ … ∪ Aₙ = A.')],

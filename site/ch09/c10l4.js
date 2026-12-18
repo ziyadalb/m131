@@ -97,12 +97,6 @@ window.CH10.LESSONS[4] = { steps: [
     E('g : ℤ₄ → ℤ₆, g([a]) = [a].\nIn ℤ₄, [0] = [4]. But g([0]) = [0] and g([4]) = [4], and [0] ≠ [4] in ℤ₆.\nSo the same class gets two images, and g is not well-defined.'),
     HL('بعدها تحسب الصور واحدة واحدة. ولأن `ℤₙ` منتهية، إذا طلعت الصور كلها مختلفة فهي تقابل.')
   ] },
-  { k: 'check', id: 'c6', q: [E('f : ℤ₄ → ℤ₄, f([a]) = [3a].'), A('احسب الصور، واكتب كل صنف بأصغر ممثل له.')],
-    parts: [
-      { w: 'num', f: [{ l: 'f([0]) = [', r: ']', ans: 0, mod: 4 }, { l: 'f([1]) = [', r: ']', ans: 3, mod: 4 }, { l: 'f([2]) = [', r: ']', ans: 2, mod: 4 }, { l: 'f([3]) = [', r: ']', ans: 1, mod: 4 }] },
-      { w: 'choice', a: 'إذن `f`:', opts: BIJ, ok: 0, why: ['الصور `[0]` و `[3]` و `[2]` و `[1]` كلها مختلفة، وتغطي `ℤ₄`.', 'الصور الأربع مختلفة.', 'كل صنف في `ℤ₄` طلع صورة.'] }
-    ] },
-
   { k: 'idea', h: 'أسئلة الفصل `11` هي نفس البرهان', b: [
     A('في الفصل `11`: «`|A| = |B|`» أو «`A` و `B` متكافئتين» معناها فيه تقابل من `A` إلى `B`. فالسؤال يصير: اختر دالة، وبرهن إنها تقابل. جات كذا في نهائي `1447` بدرجتين:'),
     E('Show that |E| = |ℤ|, where E is the set of even integers.\nDefine f : ℤ → E by f(n) = 2n.\nOne-to-one: if f(a) = f(b), then 2a = 2b, so a = b.\nOnto: let m ∈ E. Then m = 2k for some k ∈ ℤ. Choose n = k. Then n ∈ ℤ and f(n) = 2k = m.\nSo f is bijective, and |E| = |ℤ|.'),
@@ -112,26 +106,12 @@ window.CH10.LESSONS[4] = { steps: [
   { k: 'try', h: 'تمارين على الدرس كله', items: [
     { id: 't1', q: [E('Let f : ℝ − {0} → ℝ, f(x) = 1/x.')], p: { w: 'props', pn: 'fn', ans: [1, 0],
       why: ['`1/a = 1/b` يعطي `a = b`.', '`1/x = 0` ما له حل، فـ `0` ما له أصل. ولو كان المجال المقابل `ℝ − {0}` كانت تقابل.'] } },
-    { id: 't2', q: [E('Let f : ℤ → ℤ, f(n) = −n.')], p: { w: 'props', pn: 'fn', ans: [1, 1],
-      why: ['`−a = −b` يعطي `a = b`.', 'لأي `m ∈ ℤ` خذ `n = −m ∈ ℤ`، و `f(n) = m`.'] } },
-    { id: 't3', q: [A('ابنِ تقابل من `A = {1, 2, 3, 4}` إلى `B = {a, b, c, d}`.')],
-      p: { w: 'fmap', A: ['1', '2', '3', '4'], B: ['a', 'b', 'c', 'd'], want: [1, 1] } },
     { id: 't4', q: [A('خذ `A = {1, 2, 3, 4, 5}`. كم تقابل من `A` إلى `A`؟ وكم واحد منهم يحقق `f(1) = 1`؟')],
       p: { w: 'num', f: [{ l: 'bijections =', ans: 120 }, { l: 'with f(1) = 1:', ans: 24 }] },
       sol: [E('5! = 120. If f(1) = 1 is fixed, the other 4 elements are matched in 4! = 24 ways.')] },
-    { id: 't5', q: [A('خذ `f : ℝ − {1} → ℝ − {3}` بالقاعدة `f(x) = 3x/(x − 1)`.')],
-      parts: [
-        { w: 'choice', a: 'في برهان الشمول، `x =`', opts: [{ e: 'y/(y − 3)' }, { e: '3y/(y − 1)' }, { e: 'y/(3 − y)' }], ok: 0,
-          why: ['`y(x − 1) = 3x` يعطي `x(y − 3) = y`.', 'هذي نفس القاعدة بحرف `y`، مو الحل.', 'انتبه للإشارة: `x(y − 3) = y`.'] },
-        { w: 'choice', a: 'وليش `x ≠ 1`؟', opts: [{ a: 'لو `y/(y − 3) = 1` فـ `0 = −3`' }, { a: 'لأن `y ≠ 3`' }, { a: 'ما يحتاج نبيّنها' }], ok: 0,
-          why: ['`y = y − 3` يعطي `0 = −3`، وهذا مستحيل.', '`y ≠ 3` تضمن إن المقام مو صفر بس.', 'لازم: `x` لازم يكون في المجال `ℝ − {1}`.'] }
-      ] },
     { id: 't6', q: [E('g : ℤ₄ → ℤ₆, g([a]) = [a]. Is g well-defined?')],
       p: { w: 'choice', opts: [{ a: 'لا' }, { a: 'نعم' }], ok: 0,
         why: ['في `ℤ₄` عندنا `[1] = [5]`، لكن `[1] ≠ [5]` في `ℤ₆`.', 'جرّب `[1] = [5]` في `ℤ₄`: صورهم في `ℤ₆` مختلفة.'] } },
-    { id: 't7', q: [E('Prove that f : ℝ → ℝ, f(x) = 2 − 5x is bijective.'), A('اكتب البرهان في ورقة، بعدين صحح نفسك.')],
-      p: { w: 'self', model: [E('One-to-one: assume f(a) = f(b), where a, b ∈ ℝ. Then 2 − 5a = 2 − 5b, so −5a = −5b and a = b.\nOnto: let y ∈ ℝ. Choose x = (2 − y)/5. Then x ∈ ℝ and f(x) = 2 − 5 · (2 − y)/5 = 2 − (2 − y) = y.\nTherefore f is bijective.')],
-        rub: [{ a: 'برهنت التباين: `f(a) = f(b)` لين `a = b`.' }, { a: 'اخترت `x = (2 − y)/5` لـ `y` عام، وكتبت إنه في `ℝ`.' }, { a: 'عوّضت وطلع `f(x) = y`، وختمت بالتقابل.' }] } }
   ] },
 
   { k: 'book', h: 'تمارين الخطة: `10.30` إلى `10.33`', b: [A('`10.30` و `10.32` نفس سؤال النهائي بالضبط. اكتبهم كاملين في ورقة.')], items: [
@@ -158,12 +138,14 @@ window.CH10.LESSONS[4] = { steps: [
         { w: 'self', a: 'اكتب البرهان كامل، بعدين صحح نفسك:', model: [E('One-to-one: assume f(a) = f(b), where a, b ∈ ℝ − {2}. Then (5a + 1)/(a − 2) = (5b + 1)/(b − 2).\nSo (5a + 1)(b − 2) = (5b + 1)(a − 2), that is, 5ab − 10a + b − 2 = 5ab − 10b + a − 2.\nHence −11a = −11b, and a = b.\nOnto: let y ∈ ℝ − {5}. Choose x = (2y + 1)/(y − 5), defined since y ≠ 5.\nIf x = 2, then 2y + 1 = 2y − 10, so 1 = −10, impossible. So x ∈ ℝ − {2}, and\nf(x) = (5(2y + 1) + (y − 5)) / ((2y + 1) − 2(y − 5)) = 11y/11 = y.\nTherefore f is bijective.')],
           rub: [{ a: 'التباين: ضربت في المقامين، ووصلت `a = b`.' }, { a: 'الشمول: اخترت `x = (2y + 1)/(y − 5)`، وذكرت إن `y ≠ 5`.' }, { a: 'بيّنت إن `x ≠ 2` بالتناقض.' }, { a: 'عوّضت وطلع `f(x) = y`، وختمت بالتقابل.' }] }
       ] },
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
     { id: 'k33', src: 'تمرين `10.33`', q: [E('Let A = [0, 1]. Give an example of two different bijective functions f₁ and f₂ from A to A, neither of which is the identity function.'), A('اختر كل دالة من هذي تكون تقابل من `[0, 1]` إلى `[0, 1]`.')],
       p: { w: 'multi', opts: [{ e: 'f(x) = 1 − x' }, { e: 'f(x) = x²' }, { e: 'f(x) = x/2' }, { e: 'f(x) = 2x' }, { e: 'f(x) = √x' }], ok: [0, 1, 4],
         okWhy: '`1 − x` تقلب الفترة، و `x²` و `√x` متزايدة وتاخذ `0` لـ `0` و `1` لـ `1`. أما `x/2` فما توصل لـ `(1/2, 1]`، و `2x` تطلع برا `[0, 1]`.' },
-      sol: [E('f₁(x) = 1 − x: if 1 − a = 1 − b then a = b; for y ∈ [0, 1], x = 1 − y ∈ [0, 1] and f₁(x) = y.\nf₂(x) = x²: if a² = b² with a, b ≥ 0 then a = b; for y ∈ [0, 1], x = √y ∈ [0, 1] and f₂(x) = y.')] }
+      sol: [E('f₁(x) = 1 − x: if 1 − a = 1 − b then a = b; for y ∈ [0, 1], x = 1 − y ∈ [0, 1] and f₁(x) = y.\nf₂(x) = x²: if a² = b² with a, b ≥ 0 then a = b; for y ∈ [0, 1], x = √y ∈ [0, 1] and f₂(x) = y.')] },
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'ميد `2` · `1446` الفصل الأول', mk: 4, q: [E('Prove that f : ℝ → ℝ, f(x) = x + 1 is a bijection.')],
       p: { w: 'self', model: [E('One-to-one: assume f(a) = f(b), where a, b ∈ ℝ. Then a + 1 = b + 1, so a = b.\nOnto: let y ∈ ℝ. Choose x = y − 1. Then x ∈ ℝ and f(x) = (y − 1) + 1 = y.\nTherefore f is a bijection.')],

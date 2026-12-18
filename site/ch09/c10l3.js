@@ -72,12 +72,6 @@ window.CH10.LESSONS[3] = { steps: [
   ] },
   { k: 'check', id: 'c5', q: [A('ابنِ دالة **شاملة** من `A = {1, 2, 3, 4}` إلى `B = {x, y, z}`.')],
     p: { w: 'fmap', A: ['1', '2', '3', '4'], B: ['x', 'y', 'z'], want: [null, 1] } },
-  { k: 'check', id: 'c6', q: [A('مثل تمرين `10.19` في الكتاب: ابنِ الدالتين.')],
-    parts: [
-      { w: 'fmap', a: '`f : A → B` متباينة ومو شاملة:', A: ['1', '2'], B: ['a', 'b', 'c'], want: [1, 0] },
-      { w: 'fmap', a: '`g : B → A` شاملة ومو متباينة:', A: ['a', 'b', 'c'], B: ['1', '2'], fn: 'g', an: 'B', bn: 'A', want: [0, 1] }
-    ] },
-
   { k: 'idea', h: 'على مجموعات منتهية: عدد العناصر يعطيك فكرة', b: [
     UL('متباينة `⟹` `|A| ≤ |B|`: كل عنصر في `A` يحتاج عنصر خاص فيه في `B`.',
       'شاملة `⟹` `|A| ≥ |B|`: كل عنصر في `B` يحتاج سهم، ومن كل عنصر في `A` يطلع سهم واحد بس.',
@@ -148,28 +142,35 @@ window.CH10.LESSONS[3] = { steps: [
     ] },
 
   { k: 'try', h: 'تمارين على الدرس كله', items: [
-    { id: 't1', q: [E('Let f : ℝ → ℝ, f(x) = 4 − 3x.')], p: { w: 'props', pn: 'fn', ans: [1, 1],
-      why: ['`4 − 3a = 4 − 3b` يعطي `a = b`.', 'لأي `y` خذ `x = (4 − y)/3 ∈ ℝ`، و `f(x) = y`.'] } },
-    { id: 't2', q: [E('Let f : ℤ → ℤ, f(n) = 4n.')], p: { w: 'props', pn: 'fn', ans: [1, 0],
-      why: ['`4a = 4b` يعطي `a = b`.', '`4n = 1` يعطي `n = 1/4 ∉ ℤ`، فـ `1` ما له أصل.'] } },
-    { id: 't3', q: [E('Let f : ℝ → ℝ, f(x) = |x − 1|.')], p: { w: 'props', pn: 'fn', ans: [0, 0],
-      why: ['`f(0) = f(2) = 1` مع إن `0 ≠ 2`.', '`|x − 1| ≥ 0`، فـ `−1` ما له أصل.'] } },
-    { id: 't4', q: [E('Let f : ℝ → [0, ∞), f(x) = x².')], p: { w: 'props', pn: 'fn', ans: [0, 1],
-      why: ['`f(1) = f(−1) = 1`.', 'لأي `y ≥ 0` خذ `x = √y`، و `f(x) = y`. المجال المقابل هنا ما فيه سالب.'] } },
     { id: 't5', src: 'تمرين `10.18`', q: [E('Let A = {w, x, y, z} and B = {r, s, t}. Give an example of a function f : A → B that is neither one-to-one nor onto.')],
       p: { w: 'fmap', A: ['w', 'x', 'y', 'z'], B: ['r', 's', 't'], want: [0, 0] },
       sol: [E('For example f = {(w, r), (x, r), (y, s), (z, s)}.\nNot one-to-one: f(w) = f(x) = r but w ≠ x. Not onto: t is not the image of any element.')] },
     { id: 't6', q: [E('Prove that f : ℝ − {0} → ℝ − {0}, f(x) = 1/x is onto.'), A('رتّب الأسطر. فيه سطر زيادة غلط.')],
       p: { w: 'order', steps: ['Let y ∈ ℝ − {0}.', 'Choose x = 1/y.', 'Then x ∈ ℝ − {0}, since 1/y ≠ 0.', 'f(x) = 1/(1/y) = y.', 'So f is onto.'], bad: ['Choose y = 1/x.'] } },
-    { id: 't7', q: [E('Prove that f : ℤ → ℤ, f(n) = n + 5 is onto.'), A('اكتب البرهان في ورقة، بعدين صحح نفسك.')],
-      p: { w: 'self', model: [E('Let m ∈ ℤ. Choose n = m − 5. Then n ∈ ℤ and\nf(n) = (m − 5) + 5 = m.\nSo f is onto.')],
-        rub: [{ a: 'بديت بـ `Let m ∈ ℤ` بعنصر عام.' }, { a: 'اخترت `n = m − 5`، وكتبت إنه عدد صحيح.' }, { a: 'عوّضت وطلع `f(n) = m`، وختمت.' }] } }
   ] },
 
   { k: 'book', h: 'تمارين الخطة: `10.20` إلى `10.29`', b: [A('اللي عليها «مهم للاختبار» نفس أسلوب أسئلة النهائي. بعد ما تجاوب، اكتب البرهان في ورقة وقارنه بالحل.')], items: [
     { id: 'k20', src: 'تمرين `10.20` · مهم للاختبار', q: [E('A function f : ℤ → ℤ is defined by f(n) = 2n + 1. Determine whether f is (a) injective, (b) surjective.')],
       p: { w: 'props', pn: 'fn', ans: [1, 0], why: ['`2a + 1 = 2b + 1` يعطي `a = b`.', '`2n + 1 = 2` يعطي `n = 1/2 ∉ ℤ`، فـ `2` ما له أصل.'] },
       sol: [E('(a) Assume f(a) = f(b), where a, b ∈ ℤ. Then 2a + 1 = 2b + 1, so 2a = 2b and a = b. Hence f is injective.\n(b) f is not surjective: 2 ∈ ℤ, but if 2n + 1 = 2, then n = 1/2 ∉ ℤ. (Every image 2n + 1 is odd.)')] },
+    { id: 'k24', src: 'تمرين `10.24` · مهم للاختبار', q: [E('Determine whether the function f : ℝ → ℝ defined by f(x) = x² + 4x + 9 is (a) one-to-one, (b) onto.')],
+      p: { w: 'props', pn: 'fn', ans: [0, 0], why: ['`f(0) = f(−4) = 9` مع إن `0 ≠ −4`.', '`f(x) = (x + 2)² + 5 ≥ 5`، فـ `0` ما له أصل.'] },
+      sol: [E('(a) f(0) = 9 and f(−4) = 16 − 16 + 9 = 9, but 0 ≠ −4. So f is not one-to-one.\n(b) f(x) = (x + 2)² + 5 ≥ 5 for all x ∈ ℝ. So 0 ∈ ℝ has no preimage, and f is not onto.')] },
+    { id: 'k26', src: 'تمرين `10.26`', q: [E('Give an example of a function f : ℕ → ℕ that is\n(a) one-to-one and onto        (b) one-to-one but not onto\n(c) onto but not one-to-one    (d) neither one-to-one nor onto.')],
+      parts: [
+        { w: 'choice', a: '`(a)` متباينة وشاملة:', opts: N26, ok: 0, why: W26 },
+        { w: 'choice', a: '`(b)` متباينة ومو شاملة:', opts: N26, ok: 1, why: W26 },
+        { w: 'choice', a: '`(c)` شاملة ومو متباينة:', opts: N26, ok: 2, why: W26 },
+        { w: 'choice', a: '`(d)` لا متباينة ولا شاملة:', opts: N26, ok: 3, why: W26 }
+      ],
+      sol: [E('(a) f(n) = n   (b) f(n) = n + 1   (c) f(n) = ⌈n/2⌉, which gives 1, 1, 2, 2, 3, 3, …   (d) f(n) = 1')] },
+    { id: 'k29', src: 'تمرين `10.29` · مهم للاختبار', q: [E('Let f be a function with dom(f) = A, and let C and D be subsets of A. Prove that if f is one-to-one, then f(C ∩ D) = f(C) ∩ f(D).'), A('اكتب البرهان في ورقة، بعدين صحح نفسك.')],
+      p: { w: 'self', model: [E('f(C ∩ D) ⊆ f(C) ∩ f(D) holds for every function (Exercise 10.12(b)).\nFor ⊇: let y ∈ f(C) ∩ f(D). Then y = f(c) for some c ∈ C, and y = f(d) for some d ∈ D.\nSo f(c) = f(d). Since f is one-to-one, c = d. So c ∈ C ∩ D,\nand y = f(c) ∈ f(C ∩ D). Hence f(C ∩ D) = f(C) ∩ f(D).')],
+        rub: [{ a: 'ذكرت إن `⊆` تتحقق لأي دالة، أو برهنتها.' }, { a: 'للاتجاه الثاني كتبت `y = f(c)` و `y = f(d)` بحرفين مختلفين.' }, { a: 'استخدمت التباين: `f(c) = f(d) ⟹ c = d`، فـ `c ∈ C ∩ D`.' }] },
+      sol: [A('ليش حرفين مختلفين؟ لأنك ما تعرف من البداية إن العنصر اللي في `C` هو نفسه اللي في `D`. التباين هو اللي يثبت إنهم واحد. وبدون التباين المساواة ممكن تخرب، مثل المثال المضاد في الدرس `2`.')] }
+  ] },
+
+  { k: 'book', opt: 1, h: 'تمارين مكررة أو ما جت في الاختبارات', b: [A('مهاراتها تدربت عليها فوق مرتين، أو ما جت في أي اختبار سابق. ما تحتاجها إلا لو عندك وقت زيادة، وما تنحسب في تقدمك.')], items: [
     { id: 'k21', src: 'تمرين `10.21`', q: [E('A function f : ℤ → ℤ is defined by f(n) = n − 3. Determine whether f is (a) injective, (b) surjective.')],
       p: { w: 'props', pn: 'fn', ans: [1, 1], why: ['`a − 3 = b − 3` يعطي `a = b`.', 'لأي `m ∈ ℤ` خذ `n = m + 3 ∈ ℤ`، و `f(n) = m`.'] },
       sol: [E('(a) If f(a) = f(b), then a − 3 = b − 3, so a = b. Hence f is injective.\n(b) Let m ∈ ℤ. Choose n = m + 3. Then n ∈ ℤ and f(n) = (m + 3) − 3 = m. Hence f is surjective.')] },
@@ -180,22 +181,11 @@ window.CH10.LESSONS[3] = { steps: [
       p: { w: 'choice', opts: [{ a: 'صحيحة: خذ `f(a) = {a}`' }, { a: 'صحيحة: خذ `f(a) = A`' }, { a: 'غلط: `P(A)` أكبر من `A`' }], ok: 0,
         why: ['لو `{a} = {b}` فـ `a = b`.', 'هذي دالة ثابتة، فمو متباينة لما يكون في `A` عنصرين أو أكثر.', 'كبر `P(A)` يساعد التباين، ما يمنعه.'] },
       sol: [E('True. Define f : A → P(A) by f(a) = {a}. This is a function into P(A), since {a} ⊆ A.\nIf f(a) = f(b), then {a} = {b}. Since a ∈ {a} = {b}, a = b. Hence f is injective.'), A('نفس الدالة جات في نهائي `1446` الفصل الثاني، داخل برهان `|S| < |P(S)|` من الفصل `11`.')] },
-    { id: 'k24', src: 'تمرين `10.24` · مهم للاختبار', q: [E('Determine whether the function f : ℝ → ℝ defined by f(x) = x² + 4x + 9 is (a) one-to-one, (b) onto.')],
-      p: { w: 'props', pn: 'fn', ans: [0, 0], why: ['`f(0) = f(−4) = 9` مع إن `0 ≠ −4`.', '`f(x) = (x + 2)² + 5 ≥ 5`، فـ `0` ما له أصل.'] },
-      sol: [E('(a) f(0) = 9 and f(−4) = 16 − 16 + 9 = 9, but 0 ≠ −4. So f is not one-to-one.\n(b) f(x) = (x + 2)² + 5 ≥ 5 for all x ∈ ℝ. So 0 ∈ ℝ has no preimage, and f is not onto.')] },
     { id: 'k25', src: 'تمرين `10.25`', q: [E('Is there a function f : ℝ → ℝ that is onto but not one-to-one? Explain your answer.')],
       p: { w: 'choice', opts: [{ e: 'f(x) = x³ − x' }, { e: 'f(x) = x²' }, { e: 'f(x) = 2x + 1' }, { e: 'f(x) = eˣ' }], ok: 0,
         why: ['`f(0) = f(1) = 0`، وتاخذ كل القيم الحقيقية.', 'مو شاملة: ما تعطي سالب.', 'هذي متباينة، والمطلوب مو متباينة.', 'متباينة، ومو شاملة بعد: `eˣ > 0`.'] },
       sol: [E('Yes. f(x) = x³ − x is onto: it is a polynomial of odd degree, so it takes every real value.\nIt is not one-to-one: f(0) = f(1) = 0.'),
         A('ولو تبي مثال ما يحتاج تفاضل: `f(x) = x` لما `x ≤ 0`، و `f(x) = x − 1` لما `x > 0`. هنا `f(0) = f(1) = 0`، وكل `y` له أصل: `x = y` لما `y ≤ 0`، و `x = y + 1` لما `y > 0`.')] },
-    { id: 'k26', src: 'تمرين `10.26`', q: [E('Give an example of a function f : ℕ → ℕ that is\n(a) one-to-one and onto        (b) one-to-one but not onto\n(c) onto but not one-to-one    (d) neither one-to-one nor onto.')],
-      parts: [
-        { w: 'choice', a: '`(a)` متباينة وشاملة:', opts: N26, ok: 0, why: W26 },
-        { w: 'choice', a: '`(b)` متباينة ومو شاملة:', opts: N26, ok: 1, why: W26 },
-        { w: 'choice', a: '`(c)` شاملة ومو متباينة:', opts: N26, ok: 2, why: W26 },
-        { w: 'choice', a: '`(d)` لا متباينة ولا شاملة:', opts: N26, ok: 3, why: W26 }
-      ],
-      sol: [E('(a) f(n) = n   (b) f(n) = n + 1   (c) f(n) = ⌈n/2⌉, which gives 1, 1, 2, 2, 3, 3, …   (d) f(n) = 1')] },
     { id: 'k28', src: 'تمرين `10.28`', q: [E('Let A = {2, 4, 6} and B = {1, 3, 4, 7, 9}. A relation f is defined from A to B by a f b if 5 | ab + 1. Is f a one-to-one function?')],
       parts: [
         { w: 'multi', a: 'أول شي: `6` مرتبط بمين؟ اختر كل `b` يحقق `5 | 6b + 1`.', opts: [{ e: '1' }, { e: '3' }, { e: '4' }, { e: '7' }, { e: '9' }], ok: [2, 4], okWhy: '`6 · 4 + 1 = 25` و `6 · 9 + 1 = 55`، والاثنين يقبلون القسمة على `5`.' },
@@ -203,12 +193,7 @@ window.CH10.LESSONS[3] = { steps: [
           why: ['`6` له صورتين `4` و `9`، فهي مو دالة، والسؤال عن التباين ما يوصل له.', '`6` له صورتين، فهي مو دالة.', 'قبل التباين: `6` له صورتين، فهي مو دالة.'] }
       ],
       sol: [E('2 f 7 (15),  4 f 1 (5),  6 f 4 (25),  6 f 9 (55).\nSo f = {(2, 7), (4, 1), (6, 4), (6, 9)}. Since 6 has two images, f is not a function. So f is not a one-to-one function.')] },
-    { id: 'k29', src: 'تمرين `10.29` · مهم للاختبار', q: [E('Let f be a function with dom(f) = A, and let C and D be subsets of A. Prove that if f is one-to-one, then f(C ∩ D) = f(C) ∩ f(D).'), A('اكتب البرهان في ورقة، بعدين صحح نفسك.')],
-      p: { w: 'self', model: [E('f(C ∩ D) ⊆ f(C) ∩ f(D) holds for every function (Exercise 10.12(b)).\nFor ⊇: let y ∈ f(C) ∩ f(D). Then y = f(c) for some c ∈ C, and y = f(d) for some d ∈ D.\nSo f(c) = f(d). Since f is one-to-one, c = d. So c ∈ C ∩ D,\nand y = f(c) ∈ f(C ∩ D). Hence f(C ∩ D) = f(C) ∩ f(D).')],
-        rub: [{ a: 'ذكرت إن `⊆` تتحقق لأي دالة، أو برهنتها.' }, { a: 'للاتجاه الثاني كتبت `y = f(c)` و `y = f(d)` بحرفين مختلفين.' }, { a: 'استخدمت التباين: `f(c) = f(d) ⟹ c = d`، فـ `c ∈ C ∩ D`.' }] },
-      sol: [A('ليش حرفين مختلفين؟ لأنك ما تعرف من البداية إن العنصر اللي في `C` هو نفسه اللي في `D`. التباين هو اللي يثبت إنهم واحد. وبدون التباين المساواة ممكن تخرب، مثل المثال المضاد في الدرس `2`.')] }
   ] },
-
   { k: 'exam', items: [
     { id: 'e1', src: 'نهائي `1443` السؤال `4(a)`، والسؤال `4` كله `5` درجات', mk: 2, q: [E('Let f : ℝ → ℝ be defined by f(x) = 2x + 7. Show that f is one-to-one.')],
       p: { w: 'self', model: [E('Assume that f(a) = f(b), where a, b ∈ ℝ. Then 2a + 7 = 2b + 7.\nSo 2a = 2b, and a = b. Hence f is one-to-one.')],
