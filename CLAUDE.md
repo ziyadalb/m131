@@ -63,7 +63,7 @@ The user chose this format (v2). One page holds both chapters; the «الفصل�
 - v1's design notes are in `analysis/ch09/ch09_site_design.md`.
 - Artifact «علاقات التكافؤ والدوال من الصفر»: https://claude.ai/artifact/UMavBQVvFm4qrx6kscmx9n (slug `dd868570-3682-4e2b-a53b-d1a248d7a049`). To update it: get the live version with `get_artifact`, call `list_files`, then `publish_files` with the changed files.
 - Bidi rule for content: Arabic strings wrap every number, Latin letter and math symbol in backticks (rendered as LTR `<bdi>`); English and proofs go in `E()` blocks. Short feedback must not start with «صح», since the engine already adds it. A `fill` line must not contain a literal `{digit}` other than its blanks (the engine splits on `{n}`), so write a set like `ℝ − {1}` as «y ≠ 1». A key holding Latin text must not be one the test checks as Arabic (the function name is `fn`, because `f` is the num widget's fields).
-- Tests: `node site/ch09/test_site.js [screenshot-dir]`. It uses Playwright and runs about 88,700 checks (both chapters, both modes); run it after every content change. For each chapter it checks:
+- Tests: `node site/ch09/test_site.js [screenshot-dir]`. It uses Playwright and runs about 90,200 checks (both chapters, both modes); run it after every content change. For each chapter it checks:
   - static bidi rules on all content and on 200 seeds of each random generator, unique ids, and that each generator's choices are valid;
   - every lesson stepped through with «كمّل», every worked example opened, every exercise answered wrong then right, and random practice solved for 3 rounds;
   - 100% progress per lesson, progress kept after a reload, and the plan view;
