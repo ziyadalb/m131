@@ -1,9 +1,9 @@
-// End-to-end check of the study site (chapters 9 and 10) in Chromium (Playwright).
+// End-to-end check of the study site (chapters 9, 10 and 11) in Chromium (Playwright).
 // Run from anywhere: node site/ch09/test_site.js [screenshot-dir]
 // Checks, for every chapter: content bidi rules (static, and on 200 seeds of every random generator), unique ids,
 // no console errors, plan view, every lesson stepped through with «كمّل», every worked example opened, every exercise
 // answered wrong (not ok) then right (ok), random practice solved several rounds, 100% per lesson, mock test 0 empty
-// and full marks when complete, DOM bidi scan, no sideways scroll at 360/390 px, top bar fit at 360/1280 px,
+// and full marks when complete, DOM bidi scan, no sideways scroll at 360/390 px, top bar fit at 360/390/600/1280 px,
 // chapter switch, separate saved progress per chapter. All of that runs in choice mode; then a write-mode pass
 // («اكتب بيدك») per chapter: no options before «قارن», give up / retry / half grade, auto widgets' «اعرض الجواب»,
 // solutions hidden until you try, progress, the review page, the mock test graded by hand, mode kept on reload.
@@ -25,11 +25,17 @@ const flags = {};
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const SCRIPTS = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m => m[1]);
 ok(SCRIPTS[0] === 'content.js' && SCRIPTS[SCRIPTS.length - 1] === 'app.js', 'index.html loads content.js first and app.js last');
-ok(SCRIPTS.indexOf('c10.js') > 0 && SCRIPTS.filter(f => /^c10l\d\.js$/.test(f)).every(f => SCRIPTS.indexOf(f) > SCRIPTS.indexOf('c10.js')), 'chapter 10 content loads before its lessons');
+/* each chapter: its data file before its lessons, its exam track (x file) after them */
+for (const [dat, les, xf, n] of [['content.js', /^lesson\d\.js$/, 'x9.js', 9], ['c10.js', /^c10l\d\.js$/, 'x10.js', 10], ['c11.js', /^c11l\d\.js$/, 'x11.js', 11]]) {
+  const L = SCRIPTS.filter(f => les.test(f)), i0 = SCRIPTS.indexOf(dat), ix = SCRIPTS.indexOf(xf);
+  ok(i0 >= 0 && L.length && L.every(f => SCRIPTS.indexOf(f) > i0 && SCRIPTS.indexOf(f) < ix), `chapter ${n}: ${dat} loads before its lessons, ${xf} after them`);
+}
 const ctx = { window: {} };
 vm.createContext(ctx);
 for (const f of SCRIPTS.slice(0, -1)) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-const CHAPS = [{ n: 9, name: 'CH9', pre: '', key: 'm131-ch09-v2' }, { n: 10, name: 'CH10', pre: 'c10-', key: 'm131-ch10-v1' }]
+/* xm: the chapter starts in write mode */
+const CHAPS = [{ n: 9, name: 'CH9', pre: '', key: 'm131-ch09-v2', xm: 1 }, { n: 10, name: 'CH10', pre: 'c10-', key: 'm131-ch10-v1' },
+  { n: 11, name: 'CH11', pre: 'c11-', key: 'm131-ch11-v1', xm: 1 }]
   .map(c => ({ ...c, D: ctx.window[c.name] })).filter(c => c.D);
 for (const c of CHAPS) {
   c.LOADED = c.D.META.map(M => c.D.LESSONS[M.n]).filter(Boolean);
@@ -118,14 +124,14 @@ for (const c of CHAPS) {
 /* the solution an item shows (SOLS replaces sol, or the model of a lone self part), and where it shows */
 const soloSelf = x => { const ps = x.parts || [x.p]; return ps.length === 1 && ps[0].w === 'self'; };
 const hasSol = (c, uid, x) => (c.SO[uid] ? !soloSelf(x) : !!x.sol);
-/* write mode: in chapter 9 every choice part worded as a pick from the options («أي …»، "which of …") says how write
-   mode shows it (xl), and every list (xl: 1, multi) is reworded to judge each one (xq on the item or xa on the part) */
+/* write mode: in a chapter that starts in it (9, 11) every choice part worded as a pick from the options («أي …»، "which
+   of …") says how write mode shows it (xl), and every list (xl: 1, multi) is reworded to judge each one (xq or xa) */
 const LISTRE = /(^|[\s(«*])أي(\s|$)|\b[Ww]hich (of|one|ones|set|sets|is|are)\b/;
 const btxt = bl => (bl || []).map(b => (b && (b.a || b.e)) || '').join(' ');
-for (const c of CHAPS.filter(c => c.n === 9)) c.D.LESSONS.forEach((L, n) => L && L.steps.forEach(stp => {
+for (const c of CHAPS.filter(c => c.xm)) c.D.LESSONS.forEach((L, n) => L && L.steps.forEach(stp => {
   const items = stp.k === 'check' ? [stp] : LISTK.has(stp.k) ? stp.items : [];
   items.forEach(x => (x.parts || [x.p]).forEach((p, i) => {
-    const where = `ch 9 lesson ${n} ${x.id}.${i}`;
+    const where = `ch ${c.n} lesson ${n} ${x.id}.${i}`;
     if (p.w === 'choice' && LISTRE.test(btxt(x.q) + ' ' + (p.a || '') + ' ' + btxt(p.q))) ok(p.xl === 0 || p.xl === 1, `${where}: worded as a pick, needs xl`);
     if (p.xl === 1 || p.w === 'multi') ok(!!(x.xq || p.xa), `${where}: list needs xq or xa wording`);
     if (p.xv) ok(p.xv.length === p.opts.length, `${where}: xv length`);
@@ -395,12 +401,12 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
   /* no hash: the newest chapter opens first */
   ok((await page.evaluate(() => location.hash)) === '' && (await page.$eval('.chs [aria-current="true"]', a => a.getAttribute('href'))) === '#' + CHAPS[CHAPS.length - 1].pre + 'plan', 'first visit opens the newest chapter');
 
-  /* chapter 9 starts in write mode, chapter 10 in choice mode; the checks below run in choice mode first */
+  /* chapters 9 and 11 start in write mode, chapter 10 in choice mode; the checks below run in choice mode first */
   const pressed = v => page.getAttribute(`[data-act="mode"][data-v="${v}"]`, 'aria-pressed');
   for (const c of CHAPS) {
     await go(c.pre + 'plan');
-    ok((await pressed(c.n === 9 ? 'x' : 'c')) === 'true', `ch ${c.n} starts in ${c.n === 9 ? 'write' : 'choice'} mode`);
-    if (c.n === 9) { await tap('[data-act="mode"][data-v="c"]'); ok((await pressed('c')) === 'true', 'ch 9: switch to choice mode'); }
+    ok((await pressed(c.xm ? 'x' : 'c')) === 'true', `ch ${c.n} starts in ${c.xm ? 'write' : 'choice'} mode`);
+    if (c.xm) { await tap('[data-act="mode"][data-v="c"]'); ok((await pressed('c')) === 'true', `ch ${c.n}: switch to choice mode`); }
   }
 
   async function solveGen(c, name, rounds) {
@@ -549,12 +555,13 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
     await overflow(`${tag} sheet`);
 
     /* top bar fits and marks the current page */
-    for (const w of [360, 1280]) {
+    for (const w of [360, 390, 600, 1280]) {
       await page.setViewportSize({ width: w, height: 900 });
       for (const v of ['plan', 'exams', 'test', 'sheet']) {
         await go(pre + v);
-        const r = await page.$eval('.top', el => ({ over: el.scrollWidth - el.clientWidth, h: el.getBoundingClientRect().height }));
-        ok(r.over <= 1 && r.h <= 60, `${tag}: top bar at ${w}px on ${v}: overflow ${r.over}, height ${r.h}`);
+        const r = await page.$eval('.top', el => ({ over: el.scrollWidth - el.clientWidth, h: el.getBoundingClientRect().height,
+          squeezed: [...el.querySelectorAll('.chl, .chs a, .tabs a')].filter(k => getComputedStyle(k).display !== 'none' && k.scrollWidth > k.clientWidth + 1).map(k => k.textContent.trim()) }));
+        ok(r.over <= 1 && r.h <= 60 && !r.squeezed.length, `${tag}: top bar at ${w}px on ${v}: overflow ${r.over}, height ${r.h}, squeezed: ${r.squeezed.join(', ')}`);
         ok((await page.$eval('.tabs [aria-current="page"]', a => a.getAttribute('href'))) === '#' + pre + v, `${tag}: current tab on ${v}`);
       }
     }
@@ -753,7 +760,7 @@ const solFor = (want, set) => SOL[want.join('')].filter(([a, b]) => a <= set.len
     const cm = ((await page.textContent('[data-prog] .pmeta')).match(/\d+/g) || []).map(Number);
     ok(cm[2] === cm[3], `${tag}: choice-mode progress kept (${cm.join(' ')})`);
     ok(await page.$$eval('[data-act="opt"]', b => b.length > 0), `${tag}: options back in choice mode`);
-    if (c.n === 9) { await go(pre + 'plan'); await tap('[data-act="mode"][data-v="x"]'); }
+    if (c.xm) { await go(pre + 'plan'); await tap('[data-act="mode"][data-v="x"]'); }
   }
 
   /* desktop and dark screenshots */

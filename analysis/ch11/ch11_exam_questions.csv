@@ -23,4 +23,4 @@ Mid2,1445 s2,Q1.2,2,11.3,definition: uncountable,yes,"When is a set called uncou
 Mid2,1445 s2,Q2.2,1,11.1,example: equivalent sets with reason,yes,"Give two equivalent sets and say why. D = {2}, B = {1}: f(2) = 1 is a bijection."
 Mid2,1445 s2,Q2.5,1,11.3,example: infinite and not equivalent,yes,"Give two infinite sets that are not equivalent. N and R."
 Mid2,1445 s2,Q3(هـ),2,11.1,numerical equivalence is an equivalence relation,yes,"≈ is an equivalence relation on P(A): identity, inverse of a bijection, composition of bijections. (Also in the site's Ch10 lesson 6.)"
-Mid2,1445 s1,Q2.2,1,11.1,example: a bijection D -> B with reasons,yes,"D = {2}, B = {1}, f(2) = 1: a mapping (one image each) and a bijection. (Also in the site's Ch10 lesson 4.)"
+Mid2,1445 s1,Q2.2,2,11.1,example: a bijection D -> B with reasons,yes,"D = {2}, B = {1}, f(2) = 1: a mapping (one image each) and a bijection. (Also in the site's Ch10 lesson 4.)"

@@ -1,18 +1,21 @@
 'use strict';
 {
-/* Engine for the study site: chapter 9 (equivalence relations) and chapter 10 (functions).
-   Each chapter has a content file (content.js sets window.CH9, c10.js sets window.CH10: META, PLAN, TEST, SHEET, INFO)
-   and one file per lesson (lesson0.js ... lesson6.js, c10l0.js ... c10l6.js) that sets LESSONS[n] = { steps: [...] }.
-   Chapter 9 keeps its old links (#plan, #lesson-3) and its saved progress; chapter 10 uses #c10-plan, #c10-lesson-3.
+/* Engine for the study site: chapter 9 (equivalence relations), chapter 10 (functions) and chapter 11 (cardinalities).
+   Each chapter has a content file (content.js sets window.CH9, c10.js window.CH10, c11.js window.CH11: META, PLAN, TEST,
+   SHEET, INFO) and one file per lesson (lesson0.js ... lesson6.js, c10l0.js ... c10l6.js, c11l0.js ... c11l5.js) that
+   sets LESSONS[n] = { steps: [...] }; x9.js, x10.js and x11.js add each chapter's exam track (SOLS, EXAMS).
+   Chapter 9 keeps its old links (#plan, #lesson-3) and its saved progress; chapter 10 uses #c10-plan, #c10-lesson-3,
+   chapter 11 #c11-plan, #c11-lesson-3.
    Bidi rule: Arabic strings mark every number, English word or symbol with backticks;
    ar() turns each marked piece into an isolated LTR <bdi>. English blocks are separate LTR boxes.
    Two ways to practise, chosen per chapter («التمارين: اكتب بيدك / اختر من خيارات»):
    choice mode (c) is the original; write mode (x) hides the options of choice, multi, props, fill and order parts:
    you write the answer on paper, press «قارن», then grade yourself (صح / ناقص / غلط). Each mode keeps its own progress:
-   the choice store stays under key, the write store under key + '-x'. Chapter 9 starts in write mode (xm). */
+   the choice store stays under key, the write store under key + '-x'. Chapters 9 and 11 start in write mode (xm). */
 const CHS = [
   { n: 9, D: window.CH9, key: 'm131-ch09-v2', pre: '', xm: 1 },
-  { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-', shuf: 1 }
+  { n: 10, D: window.CH10, key: 'm131-ch10-v1', pre: 'c10-', shuf: 1 },
+  { n: 11, D: window.CH11, key: 'm131-ch11-v1', pre: 'c11-', xm: 1, shuf: 1 }
 ].filter(c => c.D);
 const LASTKEY = 'm131-last-ch';
 let CH = CHS[0], D = CH.D, KEY = CH.key, PRE = CH.pre, SHUF = !!CH.shuf, XM = false;
@@ -562,7 +565,7 @@ W.builder = {
 W.choice = {
   init: () => ({ v: null }),
   html(p, s, c) {
-    return `<div class="opts">${ordOf(p.opts.length, c.k).map(i => {
+    return `<div class="opts">${ordOf(p.opts.length, c.k, p.fix).map(i => {
       const o = p.opts[i];
       let cls = '';
       if (c.fbOn && s.v === i) cls = i === p.ok ? ' ok' : ' no';
@@ -658,11 +661,12 @@ function shuffle(arr, seed) {
   if (a.length > 1 && a.every((v, i) => v === arr[i])) a.push(a.shift());
   return a;
 }
-/* display order of a part's options: chapters with shuf (Ch10, whose answers were mostly written first) show 3+ options
-   in a fixed order shuffled by the part's key; data-i and option values keep the original index, so checking is unchanged */
-function ordOf(n, seed) {
+/* display order of a part's options: chapters with shuf (Ch10 and Ch11, whose answers were mostly written first) show 3+
+   options in a fixed order shuffled by the part's key; data-i and option values keep the original index, so checking is
+   unchanged. A part with fix keeps its own order (a scale such as finite, denumerable, uncountable). */
+function ordOf(n, seed, fix) {
   const a = [...Array(n).keys()];
-  return SHUF && n > 2 ? shuffle(a, String(seed)) : a;
+  return SHUF && n > 2 && !fix ? shuffle(a, String(seed)) : a;
 }
 W.order = {
   init: () => ({ seq: [] }),
@@ -779,7 +783,7 @@ function xwTip(P) {
 function xwPre(P, k) {
   const p = P.p;
   if (p.w === 'props') return `<ul class="xlist">${pnOf(p).map(([nm, e]) => `<li>${nm} ${m(e)}</li>`).join('')}</ul>`;
-  if (isList(P)) return `<ul class="xlist">${ordOf(p.opts.length, k).map(i => `<li>${olab(p.opts[i])}</li>`).join('')}</ul>`;
+  if (isList(P)) return `<ul class="xlist">${ordOf(p.opts.length, k, p.fix).map(i => `<li>${olab(p.opts[i])}</li>`).join('')}</ul>`;
   return '';
 }
 /* the model answer; the reasons written for the wrong options become «أخطاء شائعة» */
@@ -787,7 +791,7 @@ function xwAns(P, k) {
   const p = P.p;
   let h = '', tr = '';
   if (p.w === 'choice' || p.w === 'multi') {
-    const why = p.why || [], ord = ordOf(p.opts.length, k);
+    const why = p.why || [], ord = ordOf(p.opts.length, k, p.fix);
     if (isList(P)) {
       const yes = i => (p.xv ? !!p.xv[i] : p.w === 'multi' ? p.ok.includes(i) : i === p.ok);
       h = `<ul class="xv">${ord.map(i => vrow(yes(i), olab(p.opts[i]), why[i])).join('')}</ul>${p.okWhy ? `<p>${ar(p.okWhy)}</p>` : ''}`;
@@ -1372,6 +1376,135 @@ G.perm = { make(r) {
   };
 } };
 
+/* ===== chapter 11: cardinalities of sets ===== */
+const SUPD = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const supN = n => String(n).split('').map(d => SUPD[+d]).join('');
+
+/* lesson 0: the line from one interval onto another */
+G.ilin = { make(r) {
+  const [a, b] = pk(r, [[0, 1], [0, 1], [0, 2], [1, 2], [1, 3], [0, 3], [2, 4]]);
+  const m = ri(r, 2, 5), k = ri(r, -6, 6), c = m * a + k, d = m * b + k;
+  const [lc, rc] = pk(r, [[0, 0], [0, 0], [1, 1], [1, 0]]);
+  const I1 = ivl(a, b, lc, rc), I2 = ivl(fmtN(c), fmtN(d), lc, rc);
+  return {
+    q: [QA('الخط من `' + I1 + '` إلى `' + I2 + '` هو `f(x) = mx + k`. وش `m` و `k`؟')],
+    p: { w: 'num', neg: true, f: [{ l: 'm =', ans: m }, { l: 'k =', ans: k }] },
+    sol: [QE('m = (' + fmtN(d) + ' − ' + par(c) + ')/(' + b + ' − ' + a + ') = ' + (d - c) + '/' + (b - a) + ' = ' + m + '.\n' +
+      'f(' + a + ') = ' + fmtN(c) + ':   ' + m + ' · ' + a + ' + k = ' + fmtN(c) + ',  so k = ' + fmtN(k) + '.\n' +
+      'f(x) = ' + lin([[m, 'x'], [k, '']]) + ', and f(' + b + ') = ' + fmtN(d) + '.'),
+    QA('الطرف اليسار يروح لليسار، واليمين لليمين، والأقواس نفسها.')]
+  };
+} };
+
+/* lesson 2: the zigzag list of ℤ */
+const zf = n => (n % 2 ? (1 - n) / 2 : n / 2);
+G.zig = { make(r) {
+  const n = ri(r, 2, 30), z = ri(r, -12, 12), nz = z > 0 ? 2 * z : 1 - 2 * z;
+  return {
+    q: [QE('f : ℕ → ℤ,   f(n) = n/2 if n is even,   f(n) = (1 − n)/2 if n is odd.\nf(1), f(2), f(3), … = 0, 1, −1, 2, −2, 3, …'), QA('وش `f(' + n + ')`؟ ووش `n` اللي يعطي `f(n) = ' + fmtN(z) + '`؟')],
+    p: { w: 'num', neg: true, f: [{ l: 'f(' + n + ') =', ans: zf(n) }, { l: 'n =', ans: nz }] },
+    sol: [QE((n % 2 ? n + ' is odd:  f(' + n + ') = (1 − ' + n + ')/2 = ' + fmtN(zf(n)) : n + ' is even:  f(' + n + ') = ' + n + '/2 = ' + zf(n)) + '.\n' +
+      (z > 0 ? z + ' > 0:  n = 2 · ' + z + ' = ' + nz + ',  and f(' + nz + ') = ' + nz + '/2 = ' + z
+        : fmtN(z) + ' ≤ 0:  n = 1 − 2 · ' + par(z) + ' = ' + nz + ',  and f(' + nz + ') = (1 − ' + nz + ')/2 = ' + fmtN(z)) + '.'),
+    QA('الموجب `z` مكانه `2z`، والصفر أو السالب مكانه `1 − 2z`.')]
+  };
+} };
+
+/* lesson 3: f(m, n) = 2ᵐ⁻¹(2n − 1), both ways */
+G.pmn = { make(r) {
+  const m = ri(r, 1, 4), n = ri(r, 1, 6), v = 2 ** (m - 1) * (2 * n - 1);
+  let k = ri(r, 2, 96);
+  if (k === v) k += 1;
+  let e = 0, q = k;
+  while (q % 2 === 0) { q /= 2; e++; }
+  const M = e + 1, N = (q + 1) / 2;
+  return {
+    q: [QE('f : ℕ × ℕ → ℕ,   f(m, n) = 2ᵐ⁻¹(2n − 1).'), QA('احسب `f(' + m + ', ' + n + ')`، وطلّع `(m, n)` اللي يعطي `' + k + '`.')],
+    p: { w: 'num', f: [{ l: 'f(' + m + ', ' + n + ') =', ans: v }, { l: k + ':   m =', ans: M }, { l: k + ':   n =', ans: N }] },
+    sol: [QE('f(' + m + ', ' + n + ') = 2' + supN(m - 1) + ' · (2 · ' + n + ' − 1) = ' + 2 ** (m - 1) + ' · ' + (2 * n - 1) + ' = ' + v + '.\n' +
+      k + ' = 2' + supN(e) + ' · ' + q + ':   m − 1 = ' + e + ' and 2n − 1 = ' + q + ',  so m = ' + M + ' and n = ' + N + '.'),
+    QA('العكس: اقسم على `2` لين يطلع عدد فردي. عدد القسمات `m − 1`، والفردي اللي بقى `2n − 1`.')]
+  };
+} };
+
+/* lesson 4: the digits of b in the diagonal proof */
+G.diag = { make(r) {
+  const five = [0, 1, 2, 3].map(() => r() < 0.45);
+  if (five.every(Boolean) || !five.some(Boolean)) { const j = ri(r, 0, 3); five[j] = !five[j]; }
+  const rows = five.map((f5, i) => {
+    const d = [0, 1, 2, 3, 4].map(() => ri(r, 0, 9));
+    d[i] = f5 ? 5 : pk(r, [0, 1, 2, 3, 4, 6, 7, 8, 9]);
+    if (d[4] === 9) d[4] = ri(r, 0, 8);
+    if (d.every(x => !x)) d[4] = ri(r, 1, 8);
+    return d;
+  });
+  const b = five.map(f5 => (f5 ? 4 : 5)), I = i => subN(i + 1);
+  return {
+    q: [QE('In the diagonal proof, suppose\n' + rows.map((d, i) => 'f(' + (i + 1) + ') = 0.' + d.join('') + '…').join('\n') + '\nbᵢ = 4 if aᵢᵢ = 5, and bᵢ = 5 if aᵢᵢ ≠ 5.'), QA('اكتب أول أربع خانات من `b`.')],
+    p: { w: 'num', f: b.map((x, i) => ({ l: 'b' + I(i) + ' =', ans: x })) },
+    sol: [QE(rows.map((d, i) => 'a' + I(i) + I(i) + ' = ' + d[i] + (d[i] === 5 ? ',  so b' : ' ≠ 5,  so b') + I(i) + ' = ' + b[i] + '.').join('\n') +
+      '\nb = 0.' + b.join('') + '…  differs from f(n) in the n-th digit, for every n.'),
+    QA('`aᵢᵢ` هي الخانة رقم `i` من العدد رقم `i`: تمشي على القطر.')]
+  };
+} };
+
+/* lesson 4: finite, denumerable or uncountable */
+const CARD = [
+  ['{x ∈ ℤ : x² < 10}', 0, 'فيها `7` عناصر، من `−3` إلى `3`.'],
+  ['{n ∈ ℕ : n divides 12}', 0, 'فيها `6` عناصر: `1, 2, 3, 4, 6, 12`.'],
+  ['P({1, 2, 3})', 0, 'فيها `2³ = 8` مجموعات.'],
+  ['{x ∈ ℝ : x² = 4}', 0, 'فيها عنصرين بس: `−2` و `2`.'],
+  ['{n ∈ ℕ : n < 1}', 0, 'خالية، لأن `ℕ` يبدأ من `1`. والخالية منتهية.'],
+  ['ℤ', 1, 'الترقيم المتعرج `0, 1, −1, 2, −2, …`.'],
+  ['ℚ', 1, 'معدودة مع إنها كثيفة: `0, q₁, −q₁, q₂, −q₂, …`.'],
+  ['E = {…, −2, 0, 2, 4, …}', 1, 'التقابل `n ↦ 2n` من `ℤ`، و `ℤ` `denumerable`.'],
+  ['{n² : n ∈ ℕ}', 1, 'التقابل `n ↦ n²` من `ℕ`.'],
+  ['ℕ × ℕ', 1, 'الأقطار، أو التقابل `2ᵐ⁻¹(2n − 1)`.'],
+  ['{1/n : n ∈ ℕ}', 1, 'التقابل `1/n ↦ n` مع `ℕ`.'],
+  ['the set of prime numbers', 1, 'مجموعة جزئية لا نهائية من `ℕ`.'],
+  ['ℤ⁻ = {−1, −2, −3, …}', 1, 'التقابل `z ↦ −z` مع `ℕ`.'],
+  ['ℚ ∩ (0, 1)', 1, 'مجموعة جزئية لا نهائية من `ℚ`.'],
+  ['ℝ', 2, 'فيها `(0, 1)`، و `(0, 1)` غير معدودة.'],
+  ['(0, 1)', 2, 'البرهان القطري.'],
+  ['[2, 3]', 2, 'فيها `(2, 3)`، وكل فترة مفتوحة بحجم `ℝ`.'],
+  ['the set I of irrational numbers', 2, 'لو كانت معدودة صارت `ℝ = ℚ ∪ I` معدودة.'],
+  ['ℝ − ℤ', 2, 'لو كانت معدودة صارت `ℝ = (ℝ − ℤ) ∪ ℤ` معدودة.'],
+  ['P(ℕ)', 2, 'لا نهائية، وكانتور يعطي `|ℕ| < |P(ℕ)|`، فما هي `denumerable`.'],
+  ['(0, 0.001)', 2, 'فترة مفتوحة، وكل فترة مفتوحة بحجم `ℝ` مهما كانت قصيرة.']
+];
+const CARDO = [{ a: 'منتهية' }, { a: '`denumerable`: معدودة لا نهائية' }, { a: 'غير معدودة' }];
+const cardWhy = (i, kind) => [
+  'مو منتهية: عناصرها ما تخلص.',
+  kind === 0 ? 'مو `denumerable`: هي منتهية، و `denumerable` لازم تكون لا نهائية.' : 'مو `denumerable`: أكبر من `ℕ`، فما تنرقّم.',
+  kind === 0 ? 'مو غير معدودة: المنتهية معدودة.' : 'مو غير معدودة: تقدر ترقّمها، فهي معدودة.'
+][i];
+G.card = { make(r) {
+  const [set, kind, why] = pk(r, CARD);
+  return {
+    q: [QE(set), QA('وش نوع هالمجموعة؟')],
+    p: { w: 'choice', fix: 1, opts: CARDO, ok: kind, why: CARDO.map((_, i) => (i === kind ? why : cardWhy(i, kind) + ' ' + why)) },
+    sol: [QA('المنتهية والـ `denumerable` كلها معدودة. وغير المعدودة: `ℝ` وفتراتها، والأعداد غير النسبية، و `P(ℕ)`.')]
+  };
+} };
+
+/* lesson 5: the set B = {x ∈ A : x ∉ g(x)} of Cantor's proof */
+G.cant = { make(r) {
+  const n = r() < 0.7 ? 3 : 4, A = range(1, n);
+  const g = A.map(() => A.filter(() => r() < 0.45));
+  const S = s => (s.length ? setStr(s) : '∅');
+  const B = A.filter(x => !g[x - 1].includes(x)), In = A.filter(x => g[x - 1].includes(x));
+  const plus = A.find(x => !B.includes(x));
+  const wrong = [S(In), S(A), '∅', S(g[0]), plus ? S(B.concat(plus).sort((x, y) => x - y)) : S(A.slice(1))];
+  const p = choiceOf(r, S(B), wrong, ok => (ok ? 'تمشي على كل عنصر: يدخل `B` بس لو هو **مو** داخل صورته.' : 'هذي مو `B`. شيك كل عنصر: يدخل `B` بس لو هو **مو** داخل صورته.'));
+  p.a = '`B =`';
+  return {
+    q: [QE('Let A = ' + setStr(A) + ' and g : A → P(A) with\n' + A.map(x => 'g(' + x + ') = ' + S(g[x - 1])).join(',   ') + '.\nFind B = {x ∈ A : x ∉ g(x)}.')],
+    p,
+    sol: [QE(A.map(x => (B.includes(x) ? x + ' ∉ g(' + x + ') = ' + S(g[x - 1]) + ',  so ' + x + ' ∈ B.' : x + ' ∈ g(' + x + ') = ' + S(g[x - 1]) + ',  so ' + x + ' ∉ B.')).join('\n') +
+      '\nHence B = ' + S(B) + ', and B ≠ g(x) for every x ∈ A: they differ at x itself.')]
+  };
+} };
+
 function gst(name) {
   let g = S.gen[name];
   if (!isObj(g) || !(g.seed > 0)) g = S.gen[name] = { seed: 1 + Math.floor(Math.random() * 999983), right: 0, solved: 0 };
@@ -1522,7 +1655,8 @@ function planRow(o) {
   const s = lessonStats(L);
   return `<li class="tli${s.fin ? ' done' : ''}">${time}<div class="tb">${tn}${s.fin ? OKMARK : ''}</p><h3><a href="${H('lesson-' + M.n)}">${ar(M.t)}</a></h3><p>${ar(M.sub)}</p>${b.star ? `<p class="flag">${ar(b.star)}</p>` : ''}<div class="bar" aria-hidden="true"><i data-pct="${s.pct}"></i></div><p class="pmeta">${ar('قريت `' + s.rev + '` من `' + s.tot + '` خطوة.')}</p></div></li>`;
 }
-/* a faint drawing of the chapter's idea behind the plan's title: a partition (9), a function's arrows (10) */
+/* a faint drawing of the chapter's idea behind the plan's title: a partition (9), a function's arrows (10),
+   the diagonal through the list of a diagonal proof (11) */
 function heroArt() {
   const sw = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"';
   const dots = pts => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="currentColor"/>`).join('');
@@ -1531,6 +1665,10 @@ function heroArt() {
     const id = 'ha' + (++UID);
     const ar1 = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${sw} marker-end="url(#${id})"/>`;
     g = `<defs>${marker(id)}</defs><ellipse cx="52" cy="90" rx="40" ry="74" ${sw}/><ellipse cx="190" cy="90" rx="40" ry="74" ${sw}/>${dots([[52, 45], [52, 90], [52, 135], [190, 38], [190, 74], [190, 110], [190, 146]])}${ar1(62, 45, 176, 72)}${ar1(62, 90, 176, 40)}${ar1(62, 135, 176, 110)}`;
+  } else if (CH.n === 11) {
+    const P = [];
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) P.push([40 + 52 * j, 30 + 40 * i]);
+    g = dots(P) + [0, 1, 2, 3].map(i => `<circle cx="${40 + 52 * i}" cy="${30 + 40 * i}" r="15" ${sw}/>`).join('') + `<line x1="20" y1="15" x2="214" y2="166" ${sw} stroke-dasharray="2 12"/>`;
   } else {
     g = `<rect x="6" y="6" width="230" height="168" rx="26" ${sw}/><path d="M92 6 C 78 66, 112 112, 84 174" ${sw}/><path d="M92 92 C 134 74, 186 106, 236 86" ${sw}/>${dots([[38, 52], [54, 120], [34, 150], [140, 40], [196, 52], [162, 130], [208, 140]])}`;
   }

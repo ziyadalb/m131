@@ -61,6 +61,7 @@ main { outline: none; min-height: 60vh; }
   color: var(--mut); text-decoration: none; font-size: .95rem; font-weight: 500; white-space: nowrap;
 }
 .tabs a:hover { color: var(--ink); }
+.tabs .xw { margin-inline-end: .3em; } /* the tab is a flex box, which drops the span's trailing space */
 .chs { display: flex; align-items: center; gap: 4px; margin-inline-end: auto; }
 .chl { font-weight: 700; margin-inline-end: 2px; white-space: nowrap; }
 .chs a {
@@ -442,15 +443,22 @@ table.res { border-collapse: collapse; width: 100%; }
 .foot { max-width: 760px; margin: 0 auto; padding: 14px 18px 28px; color: var(--mut); font-size: .88rem; border-top: 1px solid var(--line); }
 .foot p { margin: .2em 0; }
 
+/* top bar: three chapter chips and four tabs; shorter tab names below 640px, and no «الفصل» label on phones */
+@media (max-width: 640px) {
+  .tabs a { padding: 0 8px; }
+  .xw { display: none; }
+  .top { gap: 4px; padding: 4px 8px; }
+}
+@media (max-width: 480px) { .chl { display: none; } }
+@media (max-width: 440px) { .tabs a { padding: 0 6px; } }
+@media (max-width: 380px) { .tabs a { padding: 0 4px; } .chs a { min-width: 40px; } }
+@media (max-width: 340px) { .top { gap: 2px; } .tabs a { padding: 0 3px; font-size: .88rem; } .chs a { min-width: 34px; padding: 0 4px; } }
 @media (max-width: 480px) {
   .wrap, .in { padding: 0 14px; }
   .wrap { padding-bottom: 28px; }
   .st { padding: 12px 14px 14px; }
   .card { padding: 12px; }
   .en { padding: 8px 10px; font-size: .97rem; }
-  .tabs a { padding: 0 8px; }
-  .xw { display: none; }
-  .top { gap: 4px; padding: 4px 8px; }
   .tli { grid-template-columns: 64px 1fr; gap: 8px; }
   .tli::before { inset-inline-start: 31px; }
   .tb { padding: 10px 12px; }

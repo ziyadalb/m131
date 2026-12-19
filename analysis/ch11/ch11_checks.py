@@ -269,4 +269,67 @@ check(Bm == frozenset({2}) and Bm not in g.values(), 'mock Q6: B = {2}, not an i
 check(len([x for x in range(-10, 11) if x * x < 5]) == 5, 'mock Q8: |{x in Z : x^2 < 5}| = 5')
 check({1} <= {1, 2, 3} and len({1}) == 1, 'mock Q7(a): A = {1} subset of N is finite, not denumerable')
 
+# ---------------- site, lesson items and x11.js answers added while building the pages ----------------
+# lesson 0: sizes, the line between intervals, 2n - 1
+check(len([n for n in range(1, 100) if n < 4]) == 3 and len([z for z in range(-100, 0) if z > -3]) == 2, 'L0 c2: 3 and 2')
+check(6 * 0 + 1 == 1 and 6 * 1 + 1 == 7, 'L0 c4: (0, 1) -> (1, 7) is 6x + 1')
+check(2 * 8 - 1 == 15 and 2 * 1 - 1 == 1, 'L0 t1: n = 8, f(1) = 1')
+check(3 * 0 + 3 == 3 and 3 * 2 + 3 == 9, 'L0 t2: (0, 2) -> (3, 9) is 3x + 3')
+# lesson 1: D ~ B, |B| = 4, |D u B| = 6
+check(4 + 4 - 6 == 2, 'L1 c3: |D n B| = 2')
+# lesson 2: zigzag f(8) = 4, and -4 sits at n = 9
+zz = lambda n: n // 2 if n % 2 == 0 else (1 - n) // 2
+check(zz(8) == 4 and zz(9) == -4, 'L2 c2: f(8) = 4, f(9) = -4')
+# lesson 4: (0, 1) -> (3, 7) by 4x + 3; mock test Q5(a) digits
+for x in fracs:
+    if 0 < x < 1:
+        check(3 < 4 * x + 3 < 7, 'L4 w2 into (3, 7)')
+for y in fracs:
+    if 3 < y < 7:
+        check(0 < (y - 3) / 4 < 1 and 4 * ((y - 3) / 4) + 3 == y, 'L4 w2 onto')
+mk = ['2513', '7550', '3651', '9128']
+check([4 if int(mk[i][i]) == 5 else 5 for i in range(4)] == [5, 4, 4, 5], 'mock Q5(a): b = 0.5445...')
+# lesson 5: the worked example of Cantor's set, and (x + 1)/3 from [0, 1] into (0, 1)
+gw = {1: {2, 3}, 2: {2}, 3: set()}
+Bw = {x for x in gw if x not in gw[x]}
+check(Bw == {1, 3} and all(Bw != v for v in gw.values()), 'L5 w1: B = {1, 3}, not an image')
+for x in fracs:
+    if 0 <= x <= 1:
+        check(Fr(1, 3) <= (x + 1) / 3 <= Fr(2, 3), 'L5 c3: (x + 1)/3 lies in [1/3, 2/3]')
+# 11.6: x = y/(y - 2) is the preimage, and never 1
+for y in fracs:
+    if y != 2:
+        x = y / (y - 2)
+        check(x != 1 and 2 * x / (x - 1) == y, '11.6 onto: x = y/(y - 2)')
+# 11.23 (c): g(x) = a + (b - a)x and its inverse (y - a)/(b - a)
+for a, b in [(Fr(-3), Fr(5)), (Fr(1, 2), Fr(2)), (Fr(-7, 3), Fr(-1))]:
+    for y in fracs:
+        if a < y < b:
+            x = (y - a) / (b - a)
+            check(0 < x < 1 and a + (b - a) * x == y, '11.23 (c) onto')
+# 11.25 (a): the root x = (-1 + sqrt(1 + 4r^2))/(2r) lies in (-1, 1) and g(x) = r
+for r in [rnd.uniform(-1000, 1000) for _ in range(2000)] + [1e-6, -1e-6, 0.5, -3.0]:
+    x = (-1 + math.sqrt(1 + 4 * r * r)) / (2 * r)
+    check(abs(x) < 1 and abs(x / (1 - x * x) - r) <= 1e-6 * max(1, abs(r)), '11.25 onto')
+# generators: ilin, zig, pmn, card (their formulas, over every value they can draw)
+for a, b in [(0, 1), (0, 2), (1, 2), (1, 3), (0, 3), (2, 4)]:
+    for m in range(2, 6):
+        for k in range(-6, 7):
+            c, d = m * a + k, m * b + k
+            check(Fr(d - c, b - a) == m and c - m * a == k, 'gen ilin: slope and intercept from the endpoints')
+for n in range(2, 31):
+    check(zz(n) == (n // 2 if n % 2 == 0 else (1 - n) // 2), 'gen zig f(n)')
+for z in range(-12, 13):
+    nz = 2 * z if z > 0 else 1 - 2 * z
+    check(zz(nz) == z, 'gen zig: the place of z')
+for k in range(2, 98):
+    e, q = 0, k
+    while q % 2 == 0:
+        q //= 2
+        e += 1
+    check(f18(e + 1, (q + 1) // 2) == k and hits[k] == (e + 1, (q + 1) // 2), 'gen pmn: (m, n) from k')
+check(len([x for x in range(-20, 21) if x * x < 10]) == 7, 'gen card: {x in Z : x^2 < 10} has 7 elements')
+check(len([n for n in range(1, 13) if 12 % n == 0]) == 6 and len(subsets([1, 2, 3])) == 8, 'gen card: divisors of 12, P({1, 2, 3})')
+check([x for x in range(-10, 11) if x * x == 4] == [-2, 2] and [n for n in range(1, 10) if n < 1] == [], 'gen card: {x : x^2 = 4}, {n in N : n < 1}')
+
 print(f'{N} checks passed')
