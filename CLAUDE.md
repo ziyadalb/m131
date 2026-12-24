@@ -15,6 +15,7 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - `IMG_3832.jpeg` … `IMG_3838.jpeg`: textbook exercise pages for Chapter 10: `IMG_3832` 10.1–10.17, `IMG_3833` 10.18–10.29, `IMG_3834.png` page 262 (Result 10.10) and 10.30–10.36, `IMG_3835` 10.30–10.36, `IMG_3837` 10.37–10.48, `IMG_3838` 10.49–10.62.
 - `IMG_3864.jpeg` … `IMG_3868.jpeg`: textbook exercise pages for Chapter 11, one per section: `IMG_3864` 11.1 (11.1–11.2), `IMG_3865` 11.2 (11.3–11.19), `IMG_3866` 11.3 (11.20–11.25), `IMG_3867` 11.4 (11.26–11.31), `IMG_3868` 11.5 (11.32–11.37).
 - `IMG_3296.jpeg`: this semester's Midterm 2 (Nov 2026; proofs and induction, no Chapter 9).
+- `Final_1448_photo1.jpeg` (Q1–Q3(a)) and `Final_1448_photo2.jpeg` (Q3(b)–Q6): a complete 1448 final, 40 marks, sent by the user on 24 Dec 2026 ("a week ago"). The header is not in the photos, so its exact date and section are unknown.
 - Past exams. Term codes in the file names: 452 = 1445 sem 2, 461 = 1446 sem 1, 462 = 1446 sem 2, 471 = 1447 sem 1. The Arabic-named files are 1445 sem 1. `Final 443` is from 1443.
   - Duplicates: `*_461_5567.pdf` are identical to `*_461_3834.pdf`.
   - Exams up to 1446 are in Arabic and follow an older syllabus (orders, antisymmetry, rings/fields, ℤₙ with ⊕/⊙). From 1447 they are in English and follow Chartrand, the current plan.
@@ -24,7 +25,10 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - Arabic file names don't glob reliably in bash; use Python `os.listdir`.
 
 ## Analyses
-- Final exam plan: `analysis/final/final_plan.md`, written Thu 17 Dec 2026 after the user finished Chapter 9.
+- The 1448 final: `analysis/final/final_1448_analysis.md`, written Thu 24 Dec 2026 when the user asked how its questions are chosen. **Read it before predicting or planning for an exam.** It holds the source of every question, the selection pattern (with evidence from the 1447 final and both Midterm 2s), the marks by chapter against 1447, a scorecard of the earlier predictions, a study order, full model answers with reasons in Arabic, and a 40-mark practice version made the same way, with answers. `analysis/final/final_1448_questions.csv` lists its 22 parts (they are only there, not in the per-chapter CSVs), and `analysis/final/final_1448_checks.py` checks every answer (34,721 checks; run `python3 final_1448_checks.py`).
+  - 33.5 of the 40 marks are plan exercises (5.3, 6.5, 9.51, 10.43(a), 11.6(a)), slide examples or 1447 final questions, word for word (18) or with one change (15.5).
+  - Marks: Ch1–2 7, Ch3–5 9, Ch6 6, Ch9 7, Ch10 4.5, Ch11 2.5, Ch15 4, limits 0. The sources repeat from year to year; the weights do not.
+- Final exam plan: `analysis/final/final_plan.md`, written Thu 17 Dec 2026 after the user finished Chapter 9. Its weights came from the 1447 final alone and turned out wrong for 1448 (it gave Ch6 0 and limits 5); a note at its top says so.
   - Maps the 40 marks of the 1447 final by chapter. Ch10, Ch11, Ch15 and limits carry 22 of them; Ch6 carries 0.
   - Records that questions recur: this semester's Midterm 2 repeated two Midterm 2 1447 questions word for word.
   - Scans the older finals.

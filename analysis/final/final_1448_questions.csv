@@ -1,0 +1,23 @@
+question,marks,marks_note,chapter,section,type,statement,answer,match,source,change
+Q1(a),1.5,printed,1,1.2,true/false on sets,"A = {∅, {1}, {1,2}}. True or False: (i) {1} ∈ A, (ii) {1} ⊆ A, (iii) {∅, {1}} ⊆ A","True, False (1 ∉ A), True",standard type,"plan 2.3 (true/false with ∈, ⊆, ∅); Mid1 1446 s2 Q1.5",
+Q1(b),2,printed,2,2.7,truth table,"Is (P ⇒ Q) ⇒ (~Q ⇒ ~P) a tautology, a contradiction, or neither?",tautology,small change,"slides Ch3: truth table of P ⇒ Q ≡ (~Q) ⇒ (~P); Final 1447 Q1(i) asks for a truth table too",one more column for the outer ⇒
+Q1(c),2,printed,2,2.10,negate quantifiers,"Negate: ∀ε > 0, ∃δ > 0, ∀x ∈ R, (|x| < δ ⇒ x² < ε)","∃ε > 0, ∀δ > 0, ∃x ∈ R, (|x| < δ ∧ x² ≥ ε)",small change,Final 1447 Q1(ii),the function and the point changed
+Q1(d),1.5,printed,1,1.4,indexed family,"A_n = [−1/n, 2 + 1/n]. Find the union and the intersection over n ∈ N","union [−1, 3], intersection [0, 2]",standard type,"plan 1.36, 1.40, 1.45 (section 1.4)",
+Q2(a),3,printed,3,3.3,iff parity,"x ∈ Z. Prove that 7x + 4 is even iff x is even",proof,small change,"plan 3.18 (5x − 11 even iff x odd); slides Ch3 Example 7 (11x − 7 even iff x odd)",the numbers changed
+Q2(b),2,by difference,4,4.2,congruence,"n ≥ 2. Prove that if a ≡ b (mod n), then a² ≡ b² (mod n)",proof,standard type,section 4.2 of the plan (the page is not in the repo),
+Q2(c),2,printed,5,5.2,contradiction,There is no smallest positive rational number,proof with r/2,small change,"slides Ch5 Example 5; Mid2 1447 Q1.4; Mid2 1448 Q1.2 (all: real number)",real became rational
+Q2(d),2,printed,5,5.1,counterexample,"Disprove: if n ∈ {1,2,3,4,5}, then 3 | (2n² + 1)",n = 3 gives 19,verbatim,plan 5.3,printed as 2n2 + 1 (typo)
+Q3(a),3,printed,6,6.1,induction: sum,1 + 5 + 9 + ⋯ + (4n − 3) = 2n² − n,proof,verbatim,"plan 6.5 (6.4 came in Mid2 1448)",
+Q3(b),3,printed,6,6.1,induction: divisibility,6 | (n³ − n) for every positive integer n,proof,verbatim,slides Ch6 Example 9,proof technique: induction instead of minimum counterexample
+Q4(a)i,3,printed,9,9.5,prove equivalence,"aRb if 2a + 3b ≡ 0 (mod 5). Prove that R is an equivalence relation",proof,verbatim,plan 9.51,
+Q4(a)ii,1,printed,9,9.5,find a class,Determine [3],{5k + 3 : k ∈ Z},verbatim,plan 9.51,one class instead of all of them
+Q4(b)i,0.75,1.5 for (b),9,9.6,arithmetic in Z_6,[4] + [5] and [4] · [5],"[3], [2]",small change,slides Ch9: the two tables of Z_6,
+Q4(b)ii,0.75,1.5 for (b),9,9.6,inverse in Z_6,Is there [x] with [2] · [x] = [1]? Explain,"no: 2x − 1 is odd, so 6 ∤ (2x − 1)",small change,slides Ch9: row [2] of the multiplication table of Z_6,
+Q4(c),1.5,by difference,9,9.2,example of a relation,"A relation on {1,2,3} that is symmetric and transitive but not reflexive. Explain","{(1,1)}",verbatim,Final 1447 Q1(iv),the word Explain added
+Q5(a),3,printed,10,10.3/10.5,bijective and inverse,"f : R∖{1} → R∖{2}, f(x) = 2x/(x − 1). Prove that f is bijective and find its inverse",f⁻¹(x) = x/(x − 2),verbatim,"plan 11.6(a); slides Ch10 Examples 12 and 15 do 3x/(x − 2)",find the inverse added
+Q5(b),1.5,printed,10,10.4,composition,"If g ∘ f is one-to-one, then f is one-to-one",proof,verbatim,plan 10.43(a),
+Q5(c),1,printed,11,11.2,denumerable by a bijection,S = {3n : n ∈ N} is denumerable,"f : N → S, f(n) = 3n",small change,"slides Ch11: the definition of kN, and Example 3 (2Z is denumerable)",2Z became 3N
+Q5(d),1.5,printed,11,11.2-11.4,classify,"P({1,2,3}), Z, Q, N × N, (0,1), P(N): finite, denumerable or uncountable","finite, denumerable, denumerable, denumerable, uncountable, uncountable",standard type,"slides Ch11 results: Z (Example 2), A × B (Example 4), Q (Example 5), (0,1) and P(N) (theorems); Final 1447 Q1(v) asked for one example of each",
+Q6(a),1.5,printed,15,15.1,associative and commutative,a ∗ b = a + b + 3 on Z,both sides are a + b + c + 6,small change,slides Ch15 Example 3 (a ∗ b = a + b − 1),−1 became +3
+Q6(b),1.5,printed,15,15.1,identity and inverses,Find the identity and the inverse of each a ∈ Z,"e = −3, inverse −a − 6",small change,slides Ch15 Example 3,−1 became +3
+Q6(c),1,printed,15,15.2,abelian group,"Is (Z, ∗), … (the sentence is cut in the paper)",most likely: is it an (abelian) group? Yes,small change,slides Ch15 Example 3 (satisfies G1–G4),−1 became +3
