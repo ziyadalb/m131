@@ -57,7 +57,7 @@ section { margin: 34px 0; }
 
 /* math and English */
 .m { font-family: var(--fm); font-weight: 500; }
-.m.nw, th.nw { white-space: nowrap; }
+.nw { white-space: nowrap; }
 h1 .m, h2 .m, h3 .m, b .m, strong .m, summary .m, .btn .m { font-weight: inherit; }
 .en { direction: ltr; text-align: left; font-family: var(--fm); line-height: 1.75; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 8px 0; white-space: pre-wrap; overflow-wrap: break-word; }
 .en.ask { background: var(--examsoft); border-color: color-mix(in srgb, var(--exam) 26%, var(--line)); font-weight: 500; }

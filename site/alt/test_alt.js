@@ -84,6 +84,13 @@ function domScan() {
 /* sideways scroll, small targets, small text, low contrast */
 function layout(theme) {
   const out = [], W = window.innerWidth;
+  // a formula kept on one line must not stick out of its box
+  document.querySelectorAll('.en .nw, bdi.nw').forEach(e => {
+    const box = e.closest('.en, p, li, h1, h2, h3, summary, a, button, th, td');
+    if (!box || box.closest('.scroll')) return;
+    const a = e.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.width && (a.right > b.right + 1 || a.left < b.left - 1) && out.length < 6) out.push('sticks out: ' + e.textContent);
+  });
   const over = document.documentElement.scrollWidth - W;
   if (over > 0) {
     out.push('sideways ' + over);
@@ -236,6 +243,17 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     await p.reload(); await p.waitForSelector('.map');
     ok(await p.$eval('#pre', e => e.value === '37'), 'the total before the final is kept');
     await p.context().close();
+    // the published page may carry a starting total in <main data-pre>; what the student types replaces it
+    const c = await browser.newContext({ viewport: { width: 390, height: 844 }, ignoreHTTPSErrors: true });
+    await c.route('**/index.html*', r => r.fulfill({ contentType: 'text/html; charset=utf-8', body: fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace('<main id="main"', '<main id="main" data-pre="36"') }));
+    const w = await c.newPage();
+    await w.goto(base); await w.waitForSelector('.map');
+    ok(await w.$eval('#pre', e => e.value === '36') && (await w.$$('.need li')).length === 4, 'a starting total carried by the page');
+    await w.fill('#pre', '');
+    ok(/اكتب مجموعك/.test(await txt(w, '#need')), 'the starting total can be cleared');
+    await w.reload(); await w.waitForSelector('.map');
+    ok(await w.$eval('#pre', e => e.value === ''), 'a cleared total stays cleared');
+    await c.close();
   }
 
   /* 3. a full paper */
@@ -307,6 +325,12 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       await p.$$eval('details', d => d.forEach(x => { x.open = true; }));
       const bad = await p.evaluate(domScan);
       ok(!bad.length, `${v} bidi: ${bad.slice(0, 4).join(' | ')}`);
+      if (/^r-/.test(v) || v === 'train') {                                                // the page shows each English line whole
+        const shown = new Set(await p.$$eval('.en', l => l.map(e => e.textContent.replace(/\u00a0/g, ' '))));
+        const qs = v === 'train' ? X : (s => [s.orig, ...s.tw])(B.find(s => 'r-' + s.id === v));
+        const lost = qs.flatMap(t => [t.q, ...t.sol.flatMap(b => (b.st || []).map(l => l[1]))]).filter(l => l && !shown.has(l));
+        ok(!lost.length, `${v}: lines shown as written: ${lost.slice(0, 3).join(' | ')}`);
+      }
       for (const w of [320, 360, 390, 768, 1280]) {
         await p.setViewportSize({ width: w, height: 844 });
         const r = await p.evaluate(layout, theme);

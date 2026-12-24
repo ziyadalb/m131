@@ -22,14 +22,48 @@ const SHORT = {
 
 /* ---------- text ---------- */
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const chip = h => `<bdi class="m${h.length <= 18 ? ' nw' : ''}" dir="ltr">${h}</bdi>`;
+const chip = h => `<bdi class="m${h.length <= 24 ? ' nw' : ''}" dir="ltr">${h}</bdi>`;
 const ar = s => esc(s).replace(/`([^`]+)`/g, (_, x) => chip(x)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const n = x => chip(esc(String(x)));
 const plain = s => String(s).replace(/[`*]/g, '');
-/* English line: keep short pieces such as (1, 2), (a + b − k), a R b, k ∈ Z and 5 | 5a on one line */
-const NB = '\u00a0', WJ = '\u2060', glue = x => x.replace(/ /g, NB);
-const en = s => esc(s).replace(/[(\[][^()[\]\n]{1,16}[)\]]/g, x => (/[a-z]{4}/i.test(x) ? x : glue(x)))
-  .replace(/\b([a-z0-9]) R (?=[a-z0-9]\b)/g, `$1${NB}R${NB}`).replace(/ ∈ (?=[A-Z]\b)/g, `${NB}∈${NB}`).replace(/(^|[\s(])(\w{1,2}) ([|∤]) /g, `$1$2${NB}$3${WJ}${NB}`);
+/* English line: a formula of up to LIM characters stays on one line. A longer one breaks only before =, ≤, … and,
+   when a piece is still too long, before + or −. A last word such as "n." stays with the word before it. */
+const LIM = 24, NB = '\u00a0';
+const WORD = /^\(?(?:[a-z’'-]*[a-z]{3,}[a-z’'-]*|is|so|if|in|of|or|to|we|by|as|at|be|an|on|it|no|do)[)\].,;:?!]*$/i;
+const REL = /^[=≡≢≠≤≥<>⇒⇔]$/, OP = /^[=≡≢≠≤≥<>⇒⇔+−·×∘∗∩∪∖∈∉⊆⊈|∤∧∨:→R]$/;
+const deep = (d, w) => Math.max(0, [...w].reduce((k, c) => k + ('([{'.includes(c) ? 1 : ')]}'.includes(c) ? -1 : 0), d));
+const nw = x => `<span class="nw">${x}</span>`;
+function cut(toks, sign) {                                  // pieces that start at a sign outside brackets
+  const P = [[]];
+  let d = 0;
+  toks.forEach((w, i) => { if (i && !d && sign.test(w)) P.push([]); P[P.length - 1].push(w); d = deep(d, w); });
+  if (P.length > 1 && P[0].join(' ').length <= 6) P.splice(0, 2, [...P[0], ...P[1]]);
+  return P;
+}
+function formula(toks) {
+  const fit = (p, big) => { const x = p.join(' '); return x.length > LIM ? big(p, x) : /[ /|]|\)\(/.test(x) ? nw(esc(x)) : esc(x); };
+  const soft = (p, x) => esc(x.replace(/^(\S{1,6}) (\S) /, `$1${NB}$2${NB}`).replace(/^(\S) /, `$1${NB}`).replace(/[(\[][^()[\]]{1,16}[)\]]/g, y => y.replace(/ /g, NB)));
+  return fit(toks, () => cut(toks, REL).map(p => fit(p, () => cut(p, OP).map(u => fit(u, soft)).join(' '))).join(' '));
+}
+function enLine(s) {
+  const t = s.split(' '), out = [];
+  let run = [], d = 0;
+  const end = () => { if (run.length) out.push({ w: run.join(' '), h: formula(run), one: run.length === 1 }); run = []; d = 0; };
+  t.forEach((w, i) => {
+    const a = t[i - 1] || '', z = t[i + 1] || '';
+    if (!w || (w === 'a' ? !(OP.test(a) || OP.test(z)) : w !== '(mod' && WORD.test(w))) { end(); out.push({ w, h: esc(w) }); return; }
+    run.push(w);
+    d = deep(d, w);
+    if (!d && w !== ':' && /[.,;:?!]$/.test(w) && !(/^[a-z],$/i.test(w) && /^[a-z],?$/i.test(z))) end();
+  });
+  end();
+  return out.reduce((L, x, i) => {
+    const tail = x.one && x.w.length <= 3 && (i === out.length - 1 || /[.,;:]$/.test(x.w)) && i && out[i - 1].w && out[i - 1].w.length <= 12;
+    if (tail) L.push(nw(`${L.pop()} ${x.h}`)); else L.push(x.h);
+    return L;
+  }, []).join(' ');
+}
+const en = s => String(s).split('\n').map(enLine).join('\n');
 const E = (s, c = '') => `<div class="en ${c}" dir="ltr" lang="en">${en(s)}</div>`;
 const r1 = v => Math.round(v * 100) / 100;
 const marks = v => (v === 1 ? 'درجة' : v === 1.5 ? `${n(v)} درجة` : v === 2 ? 'درجتين' : `${n(v)} درجات`);
