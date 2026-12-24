@@ -44,7 +44,7 @@ for q, m in {'Q1': 7, 'Q2': 9, 'Q3': 6, 'Q4': 7, 'Q5': 7, 'Q6': 4}.items():
     check(by_q[q] == m, 'marks of ' + q)
 for c, m in {'1': 3, '2': 4, '3': 3, '4': 2, '5': 4, '6': 6, '9': 7, '10': 4.5, '11': 2.5, '15': 4}.items():
     check(by_ch[c] == m, 'marks of chapter ' + c)
-check(dict(by_m) == {'verbatim': 18, 'small change': 15.5, 'standard type': 6.5}, 'marks by kind of source')
+check(dict(by_m) == {'verbatim': 18, 'small change': 20.5, 'standard type': 1.5}, 'marks by kind of source')
 proofs = {'Q2(a)', 'Q2(b)', 'Q2(c)', 'Q3(a)', 'Q3(b)', 'Q4(a)i', 'Q5(a)', 'Q5(b)', 'Q5(c)', 'Q6(a)'}
 check(sum(float(r['marks']) for r in rows if r['question'] in proofs) == 23, 'marks on proofs')
 

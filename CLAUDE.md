@@ -7,6 +7,7 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 ## Working with the user
 - The user writes in Saudi Arabic. Reply in Arabic; keep math notation and proof text in English, since the exams have been in English since 1447.
 - Store any analysis in `analysis/<chapter>/` and keep this file's index current.
+- The GitHub repo is public. Keep the user's marks and other personal details out of every file here.
 
 ## Repo contents
 - `Math 131 syllabus.pdf`, `Foundations of Mathematics(List of Exersices).pdf`: syllabus and the recommended exercise list.
@@ -16,6 +17,7 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 - `IMG_3864.jpeg` … `IMG_3868.jpeg`: textbook exercise pages for Chapter 11, one per section: `IMG_3864` 11.1 (11.1–11.2), `IMG_3865` 11.2 (11.3–11.19), `IMG_3866` 11.3 (11.20–11.25), `IMG_3867` 11.4 (11.26–11.31), `IMG_3868` 11.5 (11.32–11.37).
 - `IMG_3296.jpeg`: this semester's Midterm 2 (Nov 2026; proofs and induction, no Chapter 9).
 - `Final_1448_photo1.jpeg` (Q1–Q3(a)) and `Final_1448_photo2.jpeg` (Q3(b)–Q6): a complete 1448 final, 40 marks, sent by the user on 24 Dec 2026 ("a week ago"). The header is not in the photos, so its exact date and section are unknown.
+- The user says their course professor wrote that Midterm 2 and that final; the earlier exams had other authors. A make-up final is planned for with `site/alt/`.
 - Past exams. Term codes in the file names: 452 = 1445 sem 2, 461 = 1446 sem 1, 462 = 1446 sem 2, 471 = 1447 sem 1. The Arabic-named files are 1445 sem 1. `Final 443` is from 1443.
   - Duplicates: `*_461_5567.pdf` are identical to `*_461_3834.pdf`.
   - Exams up to 1446 are in Arabic and follow an older syllabus (orders, antisymmetry, rings/fields, ℤₙ with ⊕/⊙). From 1447 they are in English and follow Chartrand, the current plan.
@@ -23,11 +25,14 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
 ## Tooling notes
 - `pdftotext -layout` extracts every exam except `131-m1alternative-s1-1447.pdf`, which is a scan: render it with `pdftoppm` and read the image.
 - Arabic file names don't glob reliably in bash; use Python `os.listdir`.
+- Slides of the chapters not in the repo, under `https://faculty.ksu.edu.sa/sites/default/files/`: `ch01_sets.pdf`, `ch02_logic.pdf`, `ch03_proof_1.pdf`, `ch04_proof_2.pdf`, `ch14_slides_0.pdf`, `ch15_slides_0.pdf`.
 
 ## Analyses
 - The 1448 final: `analysis/final/final_1448_analysis.md`, written Thu 24 Dec 2026 when the user asked how its questions are chosen. **Read it before predicting or planning for an exam.** It holds the source of every question, the selection pattern (with evidence from the 1447 final and both Midterm 2s), the marks by chapter against 1447, a scorecard of the earlier predictions, a study order, full model answers with reasons in Arabic, and a 40-mark practice version made the same way, with answers. `analysis/final/final_1448_questions.csv` lists its 22 parts (they are only there, not in the per-chapter CSVs), and `analysis/final/final_1448_checks.py` checks every answer (34,721 checks; run `python3 final_1448_checks.py`).
-  - 33.5 of the 40 marks are plan exercises (5.3, 6.5, 9.51, 10.43(a), 11.6(a)), slide examples or 1447 final questions, word for word (18) or with one change (15.5).
+  - 38.5 of the 40 marks are plan exercises (5.3, 6.5, 9.51, 10.43(a), 11.6(a)), slide examples or 1447 final questions, word for word (18) or with one change (20.5). The other 1.5 is a table made from slide results. (The first version said 33.5, before the slides of chapters 1, 2 and 4 were found.)
   - Marks: Ch1–2 7, Ch3–5 9, Ch6 6, Ch9 7, Ch10 4.5, Ch11 2.5, Ch15 4, limits 0. The sources repeat from year to year; the weights do not.
+- The professor's two papers and the make-up final: `analysis/final/prof_1448_forecast.md`, written Thu 24 Dec 2026. Read it with the analysis above before predicting. It holds how both papers were built (marks by source and by kind of change, his habits with evidence), how the 1447 Midterm 1 alternative was made from its original (same 10 questions, order and marks; 8 with one small change), three scenarios, the 18 slots with the two closest guesses each, the types he left out, and what is not verified.
+  - `analysis/final/prof_1448_checks.py` checks the question bank `site/alt/bank.js` (50,807 checks, about 1 second; run `python3 prof_1448_checks.py`, needs node): one computed check per question, an audit that evaluates every equation written in an answer, and the totals of the source tables. A question without a check fails the run.
 - Final exam plan: `analysis/final/final_plan.md`, written Thu 17 Dec 2026 after the user finished Chapter 9. Its weights came from the 1447 final alone and turned out wrong for 1448 (it gave Ch6 0 and limits 5); a note at its top says so.
   - Maps the 40 marks of the 1447 final by chapter. Ch10, Ch11, Ch15 and limits carry 22 of them; Ch6 carries 0.
   - Records that questions recur: this semester's Midterm 2 repeated two Midterm 2 1447 questions word for word.
@@ -41,6 +46,13 @@ Final exam: Sunday 11/7/1448 = 20 Dec 2026.
   - Exam mode: `analysis/ch09/ch09_exam_mode.md`, two rounds written after the user asked to practise Ch9 without choices (write on paper, then reveal the answer). Round 1 diagnoses the 187 Ch9 parts: 130 of them showed the answer as options. Round 2 designs the write mode the site now has, and how to use it on Saturday.
 - Chapter 10 (Functions): `analysis/ch10/ch10_rounds.md`, three rounds in Arabic written before the Ch10 lessons: (1) chapter map, the exam items and predictions for the 1448 final; (2) proof templates T1–T10 in English, traps, and verified solutions to every plan exercise; (3) lesson design, new site widgets, the mock test, and how Ch10 joins the site. `analysis/ch10/ch10_exam_questions.csv` (45 exam items), `analysis/ch10/ch10_checks.py` (9,853 checks: the plan exercises, lesson 6's own items and every mock test answer; run `python3 ch10_checks.py`). The last section of `ch10_rounds.md` records what changed from the plan while building.
 - Chapter 11 (Cardinalities of Sets): `analysis/ch11/ch11_rounds.md`, two rounds in Arabic written before the Ch11 lessons: (1) chapter map, the 28 plan exercises, what came in the exams (13 different questions, 3–6 marks in every final) and predictions for the 1448 final; (2) the teaching design: what makes the chapter hard, the lesson plan, templates C1–C7 in English, traps, and verified solutions to every plan exercise. Its last section records what changed while building. `analysis/ch11/ch11_exam_questions.csv` (25 exam items), `analysis/ch11/ch11_checks.py` (27,353 checks: the plan exercises, the lessons' items, the generators' formulas and the mock test; run `python3 ch11_checks.py`).
+
+## Make-up final page: `site/alt/`
+A separate page for the make-up final (24 Dec 2026), with the look of the chapter site.
+- `bank.js` (content): `BANK` has 18 slots, one per part of the 1448 final, 40 marks; each has the source and the change, the idea, steps, traps, the original solved (`orig`) and 4 to 7 twins (`tw`; exactly two have `top: 1`, the closest guesses). `five: 1` marks the six slots of the five recipes that carry 20 marks. `EXTRA` has 10 types he did not use in the final, `RELS` the eight relations on {1, 2, 3}, `PROF` the source tables of both papers. 127 questions in all, with answers written as in the exam: `st([Arabic reason, English line], …)`.
+- `app.js` (views): `#home` (the map of the 40 marks, green after two twins graded right; the marks needed), `#prof`, `#train`, `#r-<slot>` (one slot), `#x1` … `#x10` (one extra type), `#paper` (a timed 40-mark paper, graded by the student). Progress is in localStorage under `m131-alt-v1`.
+- `test_alt.js`: `node site/alt/test_alt.js [screenshot-dir]` (about 4,400 checks, 10 seconds): bidi rules, every slot and extra type, the full paper, storage failures, 320 to 1280 px in both themes, tap targets, text size, contrast. After changing `bank.js` run `prof_1448_checks.py` too.
+- Artifact «توقع الاختبار البديل»: https://claude.ai/artifact/4CcyFo5jbFoxZVD4NqAJwi (slug `19eac3c3-3be5-4b53-a06f-c8703050e911`). Its `index.html` differs from the repo's: `<main>` carries the user's own total before the final in `data-pre`, which is kept out of this public repo. So update `app.js`, `bank.js` and `style.css` with `publish_files`, and change `index.html` only with `edit_version`.
 
 ## Interactive site: `site/ch09/` (Chapters 9, 10 and 11)
 The user chose this format (v2). One page holds all three chapters; the chapter chips in the top bar (with the label «الفصل» above 480 px) pick one.

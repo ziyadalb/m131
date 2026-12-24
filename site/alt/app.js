@@ -1,0 +1,345 @@
+'use strict';
+{
+/* Make-up final page. bank.js holds the content (BANK: 18 slots, EXTRA, RELS, PROF); this file draws the views:
+   #home (the 40-mark map and what to do), #prof (how the two papers were made), #train (all slots), #r-3a (one slot),
+   #paper (a full timed practice paper, graded by the student). Progress is kept in localStorage under KEY.
+   Bidi rule, as on the chapter site: Arabic strings wrap numbers, Latin letters and symbols in backticks; ar() turns
+   them into isolated LTR pieces. English lives in its own LTR boxes. */
+const B = window.BANK, X = window.EXTRA, RELS = window.RELS, PROF = window.PROF;
+const KEY = 'm131-alt-v1';
+const SLOT = Object.fromEntries(B.map(s => [s.id, s]));
+const TWIN = Object.fromEntries(B.flatMap(s => s.tw.map(t => [t.id, s])));
+const FIRST = ['3a', '3b', '6', '4a', '5a', '2a'];
+const REST = B.filter(s => !s.five).sort((p, q) => q.m - p.m).map(s => s.id);
+const ORDER = [...FIRST, ...REST];
+const QM = [1, 2, 3, 4, 5, 6].map(q => [q, B.filter(s => s.q === q)]);
+const SCALE = [[60, 'D'], [65, 'D+'], [70, 'C'], [75, 'C+'], [80, 'B'], [85, 'B+'], [90, 'A'], [95, 'A+']];
+const SHORT = {
+  '1a': '`∈` و`⊆`', '1b': 'جدول صدق', '1c': 'نفي', '1d': '`⋃` و`⋂`', '2a': 'إذا وفقط إذا', '2b': 'تطابق', '2c': 'تناقض', '2d': 'مثال مضاد',
+  '3a': 'استقراء: مجموع', '3b': 'استقراء: قسمة', '4a': 'علاقة تكافؤ وصنف', '4b': '`Zₙ`', '4c': 'مثال علاقة', '5a': 'دالة ومعكوسها', '5b': '`g ∘ f`',
+  '5c': '`f : N → S`', '5d': 'تصنيف', '6': 'عملية `∗`: محايد ونظير وزمرة'
+};
+
+/* ---------- text ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chip = h => `<bdi class="m${h.length <= 18 ? ' nw' : ''}" dir="ltr">${h}</bdi>`;
+const ar = s => esc(s).replace(/`([^`]+)`/g, (_, x) => chip(x)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const n = x => chip(esc(String(x)));
+const plain = s => String(s).replace(/[`*]/g, '');
+/* English line: keep short pieces such as (1, 2), (a + b − k), a R b, k ∈ Z and 5 | 5a on one line */
+const NB = '\u00a0', WJ = '\u2060', glue = x => x.replace(/ /g, NB);
+const en = s => esc(s).replace(/[(\[][^()[\]\n]{1,16}[)\]]/g, x => (/[a-z]{4}/i.test(x) ? x : glue(x)))
+  .replace(/\b([a-z0-9]) R (?=[a-z0-9]\b)/g, `$1${NB}R${NB}`).replace(/ ∈ (?=[A-Z]\b)/g, `${NB}∈${NB}`).replace(/(^|[\s(])(\w{1,2}) ([|∤]) /g, `$1$2${NB}$3${WJ}${NB}`);
+const E = (s, c = '') => `<div class="en ${c}" dir="ltr" lang="en">${en(s)}</div>`;
+const r1 = v => Math.round(v * 100) / 100;
+const marks = v => (v === 1 ? 'درجة' : v === 1.5 ? `${n(v)} درجة` : v === 2 ? 'درجتين' : `${n(v)} درجات`);
+
+/* ---------- saved state ---------- */
+/* pre: the marks out of 60 before the final. The page may carry a starting value in <main data-pre> */
+const DEF = () => ({ v: 1, g: {}, sh: {}, pre: document.querySelector('#main').dataset.pre || '', paper: null, hist: [] });
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+let S = DEF(), view = '', tick = 0;
+function clean(o) {
+  const s = DEF();
+  if (!isObj(o) || o.v !== 1) return s;
+  if (isObj(o.g)) s.g = o.g;
+  if (isObj(o.sh)) s.sh = o.sh;
+  if (typeof o.pre === 'string') s.pre = o.pre.slice(0, 5);
+  const p = o.paper;
+  if (isObj(p) && isObj(p.ids) && B.every(b => b.tw.some(t => t.id === p.ids[b.id]))) s.paper = { ids: p.ids, t0: +p.t0 || Date.now(), t1: +p.t1 || 0, gr: isObj(p.gr) ? p.gr : {} };
+  if (Array.isArray(o.hist)) s.hist = o.hist.filter(h => isObj(h) && Number.isFinite(h.s)).slice(-6);
+  return s;
+}
+function load() { try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return DEF(); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked: keep going */ } }
+
+/* a slot is mastered after two questions graded right */
+const right = s => s.tw.filter(t => S.g[t.id] === 1).length;
+const mastered = s => right(s) >= 2;
+const secured = () => B.filter(mastered).reduce((a, s) => a + s.m, 0);
+const pre = () => { const v = parseFloat(String(S.pre).replace(',', '.')); return v >= 0 && v <= 60 ? v : null; };
+
+/* ---------- answers ---------- */
+function block(b) {
+  if (b.st) return `<ol class="stl">${b.st.map(([th, wr]) => `<li>${wr ? E(wr, 'paper') : ''}${th ? `<p class="why">${ar(th)}</p>` : ''}</li>`).join('')}</ol>`;
+  if (b.tt) return table(b.tt.h, b.tt.r);
+  return `<p>${ar(b.a)}</p>`;
+}
+function table(h, rows) {
+  const cls = h[0] === 'Set' ? 'cls' : 'truth';
+  return `<div class="scroll" dir="ltr" lang="en"><table class="${cls}"><thead><tr>${h.map(x => `<th scope="col"${x.length < 9 ? ' class="nw"' : ''}>${en(x)}</th>`).join('')}</tr></thead><tbody>${
+    rows.map(r => `<tr>${[...r].map(c => `<td>${en(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const answer = t => t.sol.map(block).join('');
+
+const GRADES = [[1, 'صح', 'ok'], [.5, 'ناقص', 'mid'], [0, 'غلط', 'no']];
+function gradeRow(act, id, val, names = GRADES) {
+  return `<div class="grade" role="group" aria-label="قيّم جوابك">${names.map(([v, t, c]) =>
+    `<button type="button" class="gb ${c}" id="${act}-${id}-${String(v).replace('.', '')}" data-act="${act}" data-id="${id}" data-g="${v}" aria-pressed="${val === v}">${t}</button>`).join('')}</div>`;
+}
+/* one practice question: write it on paper, compare, grade yourself */
+function card(t) {
+  const open = !!S.sh[t.id], g = S.g[t.id];
+  const done = g === 1 ? '<span class="okm">✓ صح</span>' : g != null ? '<span class="rev">راجعها</span>' : '';
+  return `<article class="card q${g === 1 ? ' done' : ''}" id="q-${t.id}">
+    <p class="src">${ar(t.src || t.from)} ${done}</p>${E(t.q, 'ask')}
+    ${open
+      ? `<div class="ans"><h3>الجواب مثل ما تكتبه</h3>${answer(t)}<p class="gl">كيف كان جوابك؟</p>${gradeRow('grade', t.id, g)}
+         <button type="button" class="link" data-act="hide" data-id="${t.id}" id="hide-${t.id}">خبّ الجواب وحلها من جديد</button></div>`
+      : `<button type="button" class="btn pri" data-act="show" data-id="${t.id}" id="show-${t.id}">كتبت جوابي، قارن</button>`}
+  </article>`;
+}
+const find = id => (TWIN[id] ? TWIN[id].tw.find(t => t.id === id) : X.find(x => x.id === id));
+
+/* ---------- home ---------- */
+function map() {
+  return `<div class="map">${QM.map(([q, ss]) => `<div class="mr">${ss.map(s => {
+    const k = right(s), ok = mastered(s);
+    const lab = `السؤال ${s.id.length > 1 ? s.q + '(' + s.id[1] + ')' : s.q}: ${plain(SHORT[s.id])}، ${s.m} درجة${ok ? '، مضبوطة' : ''}`;
+    return `<a class="mb${s.five ? ' five' : ''}${ok ? ' ok' : k ? ' half' : ''}" style="flex-grow:${s.m}" href="#r-${s.id}" aria-label="${esc(lab)}">
+      <b dir="ltr">${s.id.length > 1 ? s.q + '(' + s.id[1] + ')' : s.q}</b><span class="mk">${ok ? '✓' : ''} ${n(s.m)}</span><i>${ar(SHORT[s.id])}</i></a>`;
+  }).join('')}</div>`).join('')}</div>`;
+}
+function need() {
+  const p = pre();
+  if (!S.pre.trim()) return `<p>${ar('اكتب مجموعك، ويطلع لك كم تحتاج لكل تقدير.')}</p>`;
+  if (p == null) return `<p class="bad">${ar('اكتب رقم من `0` إلى `60`.')}</p>`;
+  const rows = SCALE.map(([t, l]) => [t, l, r1(t - p)]).filter(r => r[2] > 0 && r[2] <= 40);
+  const sec = secured(), best = rows[rows.length - 1];
+  return `<ul class="need">${rows.map(([t, l, x]) => `<li><span class="nl">${n(t)} ${n('(' + l + ')')}</span>
+      <span class="nb"><i style="width:${x / 40 * 100}%"></i></span><span class="nv">${n(x)} من ${n(40)}</span></li>`).join('')}</ul>
+    ${best ? `<p>${ar(best[2] < 40 ? `عشان توصل \`${best[0]}\` تقدر تخسر \`${r1(40 - best[2])}\` بس من الـ \`40\`، يعني ما فيه خانة تنترك.` : `عشان توصل \`${best[0]}\` لازم الـ \`40\` كاملة.`)}</p>` : ''}
+    <p class="small">${ar(`أعلى مجموع ممكن \`${r1(p + 40)}\`. ${sec ? `واللي ضبطته للحين \`${r1(sec)}\` من \`40\`: لو جبته كامل وما جبت غيره، مجموعك \`${r1(p + sec)}\`.` : ''}`)}</p>`;
+}
+function home() {
+  const sec = secured();
+  return `<header class="hero"><div class="in">
+    <h1>${ar('كل سؤال جابه له أصل عندك')}</h1>
+    <p class="lead">${ar('تتبعت نهائي `1448` وميد `2` سؤال سؤال. كل درجة طلعت من السلايدات أو تمارين الخطة أو أوراق `1447`. فالأرجح إن البديل نفس الخانات، بأسئلة ثانية من نفس المكان.')}</p>
+    ${map()}
+    <p class="cap">${ar(`خريطة الـ \`40\` درجة. اضغط أي خانة وتدرب عليها. الأبيض ابدأ فيه، والأخضر ضبطته: \`${r1(sec)}\` من \`40\`.`)}</p>
+  </div></header>
+  <div class="wrap">
+    <section><h2>وش تحتاج في البديل</h2>
+      <p class="pre"><label for="pre">مجموعك قبل النهائي</label> <input id="pre" inputmode="decimal" autocomplete="off" dir="ltr" value="${esc(S.pre)}"> <span>${ar('من `60`')}</span></p>
+      <div id="need">${need()}</div>
+      <p class="small">${ar('حسبتها على خطة المقرر: الميدين `50`، والتمارين `10`، والنهائي `40`. والتقديرات على سلم الجامعة المعروف.')}</p>
+    </section>
+    <section><h2>${ar('ابدأ بهذي الخمس: `20` درجة، نصف الورقة')}</h2>
+      <ol class="recipes">${[['3a', '3b'], ['6'], ['4a'], ['5a'], ['2a']].map(g => {
+        const ss = g.map(i => SLOT[i]), m = ss.reduce((a, s) => a + s.m, 0), ok = ss.every(mastered);
+        const t = g.length > 1 ? 'الاستقراء' : SLOT[g[0]].name;
+        return `<li class="${ok ? 'ok' : ''}"><a href="#r-${(ss.find(s => !mastered(s)) || ss[0]).id}"><span class="fm">${n(m)}</span><span><b>${ar(t)}</b><small>${ar(FIVE[g[0]])}</small></span></a></li>`;
+      }).join('')}</ol>
+    </section>
+    <section><h2>كيف تذاكر من هالصفحة</h2>
+      <ol class="num">
+        <li>${ar('افتح الخانة، واقرأ الفكرة والخطوات وحل سؤاله الأصلي.')}</li>
+        <li>${ar('حل أسئلة «الأقرب» على ورق، وبعدها قارن وقيّم نفسك. سؤالين صح يعني الخانة مضبوطة.')}</li>
+        <li>${ar('لما تخضر الخريطة، سوّ نموذج كامل بالوقت.')}</li>
+      </ol>
+      <p class="row"><a class="btn pri" href="#r-${(ORDER.map(i => SLOT[i]).find(s => !mastered(s)) || SLOT['3a']).id}">${sec ? 'كمّل' : 'ابدأ'}</a><a class="btn" href="#prof">شف كيف يكتب</a></p>
+    </section>
+    <section><h2>وش ممكن يفاجئك</h2>
+      <ul class="ul">
+        <li>${ar('**النهايات، قسم `14.3`.** كانت `5` درجات في نهائي `1447`، وهي في الخطة، وما جابها. إذا بقي لك وقت بعد الخانات ابدأ فيها:')} <a href="#x4">سؤال نهايات محلول</a></li>
+        <li>${ar('**تبديل خانتين أو ثلاث** بأنواع من أوراق `1447`: تجزئة، أو برهان بالحالات، أو تقييم برهان.')}</li>
+        <li>${ar('كلها محلولة في قسم «احتياط» آخر صفحة «تدرّب».')}</li>
+      </ul>
+      <p class="small">${ar('هذا توقع مبني على ورقتين فقط، والقرار عند الدكتور. نصوص تمارين الكتاب للفصول `1` إلى `6` والفصل `15` مو كلها عندي، فاللي كتبت جنبه «من ذاكرتي» قارنه بكتابك.')}</p>
+    </section>
+  </div>`;
+}
+const FIVE = {
+  '3a': 'قالب واحد لسؤالين: مجموع وقسمة', '6': 'سؤال كامل من التعويض', '4a': 'ثلاث خواص، وصنف واحد', '5a': 'متباينة وشاملة، والمعكوس يطلع معهم', '2a': 'برهانين قصيرين'
+};
+
+/* ---------- how he writes ---------- */
+const bar = (rows, tot) => `<ul class="bars">${rows.map(([t, v, c]) => `<li><span class="bl">${ar(t)}</span><span class="bb"><i class="${c}" style="width:${v / tot * 100}%"></i></span><span class="bv">${n(v)}</span></li>`).join('')}</ul>`;
+const KIND = { v: ['بالنص', 'v'], c: ['غيّر شي واحد', 'c'], k: ['نفس النوع', 'k'] };
+/* where each question is practised here: the final's own slots, and the closest slot for the midterm's questions */
+const MIDS = { 1.1: 'r-2d', 1.2: 'r-2c', 1.3: 'r-2c', 1.4: 'r-3a', 2: 'x10', 3: 'r-3b' };
+const trace = rows => `<ul class="trace">${rows.map(([q, m, src, did, k]) => `<li><a class="tq" href="#${rows === PROF.mid ? MIDS[q] : 'r-' + q.replace(/[()]/g, '')}">${n(q)}</a><span class="tm">${marks(m)}</span><span class="tk ${KIND[k][1]}">${KIND[k][0]}</span>
+  <span class="ts">${ar(src)}</span><span class="td">${ar(did)}</span></li>`).join('')}</ul>`;
+function prof() {
+  const sum = (rows, f) => r1(rows.filter(f).reduce((a, r) => a + r[1], 0));
+  const F = PROF.final, M = PROF.mid, st = w => r => r[2].startsWith(w), kd = k => r => r[4] === k;
+  return `<div class="wrap">
+    <h1>كيف يكتب دكتورك الاختبار</h1>
+    <p class="lead">${ar('من ورقتين كتبهم بنفسه: ميد `2` (`25` درجة) ونهائي `1448` (`40` درجة).')}</p>
+    <section><h2>${ar('نصف النهائي من أمثلة السلايدات')}</h2>
+      <h3>${ar('النهائي، `40` درجة')}</h3>${bar([['السلايدات', sum(F, st('سلايدات')), 's'], ['تمارين الخطة', sum(F, st('تمرين')), 'p'], ['نهائي `1447`', sum(F, st('نهائي')), 'o']], 40)}
+      <h3>${ar('ميد `2`، `25` درجة')}</h3>${bar([['السلايدات', sum(M, st('سلايدات')), 's'], ['تمارين الخطة', sum(M, r => !st('سلايدات')(r)), 'p']], 25)}
+      <p>${ar(`وكم يغيّر؟ في النهائي \`${sum(F, kd('v'))}\` درجة بالنص، و\`${sum(F, kd('c'))}\` بتغيير شي واحد، و\`${sum(F, kd('k'))}\` جدول جمعه من نتائج السلايدات. وفي الميد \`${sum(M, kd('v'))}\` درجة بالنص من \`25\`.`)}</p>
+    </section>
+    <section><h2>عاداته، ودليل كل وحدة</h2>
+      <ol class="num">
+        <li>${ar('**ما يخترع نوع سؤال.** الـ `65` درجة في الورقتين كلها من أنواع موجودة في السلايدات أو الخطة أو أوراق `1447`.')}</li>
+        <li>${ar('**يبدأ من ورقة السنة الماضية ويبدل اللي داخلها.** `19` درجة من النهائي على نفس أنواع نهائي `1447`. وفي الميد نقل سؤالين من ميد `1447` بالنص.')}</li>
+        <li>${ar('**يغيّر شي واحد.** رقم: `a + b − 1` صارت `a + b + 3`. أو مجموعة: `real` صارت `rational`، و`2Z` صارت `3N`. أو يزيد طلب صغير: «أوجد المعكوس»، `Explain`.')}</li>
+        <li>${ar('**اللي في الميد يرجع معدّل.** أصغر عدد حقيقي صار أصغر عدد نسبي، وتمرين `6.4` صار `6.5`، و`5n + 3` صارت `7x + 4`.')}</li>
+        <li>${ar('**يكتب لك الطريقة في السؤال:** بالاستقراء، بالتناقض، بجدول الصدق.')}</li>
+        <li>${ar('**يحب البرهان القصير.** الخانات اللي يقول فيها «أثبت» عليها `22.5` من `40`، وأكبرها علاقة التكافؤ. ما طلب البرهان القطري ولا كانتور.')}</li>
+        <li>${ar('**يمشي بترتيب الفصول:** السؤال `1` للفصل `1` و`2`، والسؤال `2` للفصول `3` إلى `5`، والسؤال `3` للاستقراء، والسؤال `4` للفصل `9`، والسؤال `5` للفصل `10` و`11`، والسؤال `6` للفصل `15`.')}</li>
+      </ol>
+    </section>
+    <section><h2>كيف سووا بديل قبل</h2>
+      <p>${ar('عندنا بديل واحد نقدر نقارنه بأصله: بديل ميد `1` لسنة `1447`، وكاتبه غير دكتورك. نفس الـ `10` أسئلة، بنفس الترتيب ونفس الدرجات: سؤالين ما تغيّر فيهم شي، و`8` تغيّر فيها شي بسيط، مثل `∪` صارت `∩` و`tautology` صارت `contradiction`.')}</p>
+    </section>
+    <section><h2>وش أتوقع في بديلك</h2>
+      <ol class="num">
+        <li>${ar('**الأرجح:** نفس الخانات الـ `18` بأسئلة ثانية من نفس المصدر. هذي أسئلة «الأقرب» في كل خانة.')}</li>
+        <li>${ar('**ممكن:** نفس الهيكل، ويبدل خانتين أو ثلاث بأنواع جات في `1447`. هذي في «احتياط».')}</li>
+        <li>${ar('**أبعد:** ورقة مختلفة بالكامل. وحتى هذي بتجي من نفس الأماكن، فالخطوات نفسها تنفعك.')}</li>
+      </ol>
+      <p class="row"><a class="btn pri" href="#train">تدرّب على الخانات</a></p>
+    </section>
+    <section><h2>النهائي، خانة خانة</h2><p class="small">اضغط رقم السؤال وتدرب على خانته.</p>${trace(F)}</section>
+    <section><h2>${ar('ميد `2`، سؤال سؤال')}</h2>${trace(M)}</section>
+  </div>`;
+}
+
+/* ---------- training ---------- */
+function rowOf(id) {
+  const s = SLOT[id], k = Math.min(right(s), 2), ok = mastered(s);
+  return `<li class="${ok ? 'ok' : ''}"><a href="#r-${id}"><span class="fm">${n(s.m)}</span><span><b>${ar(s.name)}</b><small>${ar(`السؤال \`${s.id.length > 1 ? s.q + '(' + s.id[1] + ')' : s.q}\` · ${s.kind}`)}</small></span>
+    <span class="pg">${ok ? '✓' : n(k + '/2')}</span></a></li>`;
+}
+function train(one) {
+  return `<div class="wrap">
+    <h1>تدرّب خانة خانة</h1>
+    <p class="lead">${ar('كل خانة فيها الفكرة، وسؤاله محلول، وأسئلة مشابهة تكتبها بيدك وتقارن. سؤالين صح يكفون.')}</p>
+    <section><h2>${ar('ابدأ بهذي: `20` درجة')}</h2><ol class="list">${FIRST.map(rowOf).join('')}</ol></section>
+    <section><h2>${ar('وبعدها: `20` درجة')}</h2><ol class="list">${REST.map(rowOf).join('')}</ol></section>
+    <section id="extra"><h2>احتياط: أنواع ما جابها هالمرة</h2>
+      <p>${ar('بعد ما تخلص الخانات. مرتبة: القصير اللي تكرر أول، والبراهين الطويلة آخر شي.')}</p>
+      ${X.map(x => `<details${S.sh[x.id] || x.id === one ? ' open' : ''} id="d-${x.id}"><summary><span>${ar(x.name)}${S.g[x.id] === 1 ? ' <span class="okm">✓</span>' : ''}</span></summary><p class="small">${ar(x.why)}</p>${card(x)}</details>`).join('')}
+    </section>
+  </div>`;
+}
+function slot(id) {
+  const s = SLOT[id], at = ORDER.indexOf(id), nx = SLOT[ORDER[at + 1]], pv = SLOT[ORDER[at - 1]];
+  const near = s.tw.filter(t => t.top), more = s.tw.filter(t => !t.top), k = right(s);
+  const openMore = more.some(t => S.sh[t.id] || S.g[t.id] != null) || near.every(t => S.g[t.id] === 1);
+  return `<div class="wrap">
+    <p class="crumb"><a href="#train">كل الخانات</a></p>
+    <p class="no">${ar(`السؤال \`${s.id.length > 1 ? s.q + '(' + s.id[1] + ')' : s.q}\` · `)}${marks(s.m)} · ${ar(s.ch.replace(/(\d+)/, '`$1`'))}</p>
+    <h1>${ar(s.name)}</h1>
+    <p class="from"><b>أصله:</b> ${ar(s.from)}. <b>وش سوى:</b> ${ar(s.did)}.</p>
+    <section class="card idea"><h2>الفكرة</h2><p>${ar(s.idea)}</p>
+      <h3>خطوات الحل</h3><ol class="num">${s.how.map(x => `<li>${ar(x)}</li>`).join('')}</ol>
+      <div class="trap"><h3>ينقص الدرجة</h3><ul>${s.trap.map(x => `<li>${ar(x)}</li>`).join('')}</ul></div>
+    </section>
+    ${s.grid ? `<section class="card"><h2>كل التركيبات الثمان</h2><p>${ar('لو طلب أي تركيبة من الخواص، جوابها هنا.')}</p>${rels()}</section>` : ''}
+    <section class="card"><h2>سؤاله محلول</h2>${E(s.orig.q, 'ask')}<h3>الجواب مثل ما تكتبه</h3>${answer(s.orig)}</section>
+    <section><h2>الأقرب للبديل</h2><p class="small">${ar('اكتب جوابك على ورق أول، وبعدها اضغط «قارن».')} <span id="cnt">${cnt(s)}</span></p>${near.map(card).join('')}</section>
+    <section><details${openMore ? ' open' : ''}><summary><span>${ar(`زيادة: \`${more.length}\` أسئلة من نفس النوع`)}</span></summary>${more.map(card).join('')}</details></section>
+    <p class="row end">${nx ? `<a class="btn pri" href="#r-${nx.id}"><span>الجاي: ${ar(SHORT[nx.id])}</span></a>` : '<a class="btn pri" href="#paper">سوّ نموذج كامل</a>'}${pv ? `<a class="btn" href="#r-${pv.id}"><span>السابق: ${ar(SHORT[pv.id])}</span></a>` : ''}</p>
+  </div>`;
+}
+const cnt = s => { const k = right(s); return k >= 2 ? '<b class="okm">✓ الخانة مضبوطة</b>' : k ? ar('باقي سؤال واحد صح وتنضبط الخانة.') : ''; };
+function rels() {
+  return `<div class="rels">${RELS.map(([a, b, c, r, miss]) => `<div><p class="rp">${[['انعكاسية', a], ['تناظرية', b], ['متعدية', c]].map(([t, v]) => `<span class="${v === 'نعم' ? 'y' : 'x'}">${v === 'نعم' ? '✓' : '✗'} ${t}</span>`).join('')}</p>
+    ${E('R = ' + r.replace(/\((\d),(\d)\)/g, '($1,\u00a0$2)'), 'paper')}${miss ? `<p class="why">${ar(miss)}</p>` : ''}</div>`).join('')}</div>`;
+}
+
+/* ---------- full paper ---------- */
+const PG = [[1, 'كاملة', 'ok'], [.5, 'نصفها', 'mid'], [0, 'صفر', 'no']];
+const partName = s => (s.id.length > 1 ? `(${s.id[1]})` : '');
+const score = p => r1(B.reduce((a, s) => a + s.m * (p.gr[s.id] || 0), 0));
+const hms = t => { const s = Math.max(0, Math.floor(t / 1000)), p = x => String(x).padStart(2, '0'); return `${Math.floor(s / 3600)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
+function result(p) {
+  const g = B.filter(s => p.gr[s.id] != null).length, v = score(p), b = pre();
+  return `<p class="big">${n(v)} من ${n(40)}</p><p>${g < B.length ? ar(`صححت \`${g}\` من \`${B.length}\` خانة.`) : b != null ? ar(`مع مجموعك \`${b}\` يصير \`${r1(b + v)}\`.`) : ''}</p>`;
+}
+function paper() {
+  const p = S.paper;
+  if (!p) {
+    return `<div class="wrap"><h1>نموذج بديل كامل</h1>
+      <p class="lead">${ar('`18` خانة و`40` درجة، بنفس ترتيب ورقته. وكل مرة تطلع لك أسئلة ثانية.')}</p>
+      <section class="card"><p>${ar('حلّه على ورق وبدون ما تفتح شي. إذا خلصت، يطلع الحل وتصحح لنفسك خانة خانة.')}</p>
+        <p class="row"><button type="button" class="btn pri big" data-act="start" data-id="top" id="start-top">ابدأ بالأسئلة الأقرب</button>
+        <button type="button" class="btn big" data-act="start" data-id="any" id="start-any">ابدأ نموذج عشوائي</button></p>
+        <p class="small">${ar('الوقت يمشي قدامك. نهائي `1447` كان `3` ساعات، ووقت البديل ما أعرفه.')}</p></section>
+      ${S.hist.length ? `<section><h2>نتائجك</h2><ul class="hist">${S.hist.map((h, i) => `<li><span>${ar(`النموذج \`${i + 1}\``)}</span><span class="bb"><i class="s" style="width:${h.s / 40 * 100}%"></i></span><span>${n(h.s)}</span></li>`).join('')}</ul></section>` : ''}
+    </div>`;
+  }
+  const sub = !!p.t1;
+  return `<div class="wrap"><h1>${sub ? 'صحّح نموذجك' : 'نموذج تدريب'}</h1>
+    <div class="clock${sub ? ' off' : ''}"><span>${sub ? 'خلصت في' : 'الوقت'} <bdi id="clock" class="m" dir="ltr">${hms((p.t1 || Date.now()) - p.t0)}</bdi></span>
+      ${sub ? '' : '<button type="button" class="btn pri" data-act="submit" id="submit">خلصت، ورني الحل</button>'}</div>
+    ${sub ? `<section class="card res" id="res">${result(p)}</section>` : ''}
+    ${QM.map(([q, ss]) => `<section class="pq"><h2 dir="ltr" lang="en">Question ${q} <span>[${ss.reduce((a, s) => a + s.m, 0)}]</span></h2>
+      ${ss.map(s => { const t = s.tw.find(x => x.id === p.ids[s.id]);
+        return `<div class="pp" id="p-${s.id}"><p class="pn" dir="ltr">${partName(s)} [${s.m}]</p>${E(t.q, 'ask')}
+          ${sub ? `<details class="sol"><summary>الحل</summary>${answer(t)}</details>${gradeRow('pg', s.id, p.gr[s.id], PG)}` : ''}</div>`; }).join('')}</section>`).join('')}
+    <p class="row end">${sub ? '<button type="button" class="btn pri" data-act="new" id="new">احفظ النتيجة، ونموذج جديد</button>' : '<button type="button" class="btn pri" data-act="submit" id="submit2">خلصت، ورني الحل</button>'}
+      ${sub ? '' : '<button type="button" class="btn" data-act="drop" id="drop">الغ هذا النموذج</button>'}</p>
+  </div>`;
+}
+/* one question per slot; prefer the ones not yet graded right */
+function draw(mode) {
+  const ids = {};
+  for (const s of B) {
+    const pool = mode === 'top' ? s.tw.filter(t => t.top) : s.tw;
+    const fresh = pool.filter(t => S.g[t.id] !== 1), from = fresh.length ? fresh : pool;
+    ids[s.id] = from[Math.floor(Math.random() * from.length)].id;
+  }
+  return { ids, t0: Date.now(), t1: 0, gr: {} };
+}
+
+/* ---------- routing and events ---------- */
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const isX = h => X.some(x => x.id === h);                      /* #x4 opens one of the extra types on the training page */
+function route() {
+  const h = location.hash.slice(1);
+  return ['home', 'prof', 'train', 'paper'].includes(h) || (h.startsWith('r-') && SLOT[h.slice(2)]) || isX(h) ? h : 'home';
+}
+function render(top) {
+  view = route();
+  const v = view.startsWith('r-') || isX(view) ? 'train' : view;
+  main.innerHTML = view.startsWith('r-') ? slot(view.slice(2)) : isX(view) ? train(view) : { home, prof, train: () => train(), paper }[view]();
+  document.querySelectorAll('.top a').forEach(a => (a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+  clearInterval(tick);
+  if (view === 'paper' && S.paper && !S.paper.t1) tick = setInterval(() => { const c = $('#clock'); if (c && S.paper) c.textContent = hms(Date.now() - S.paper.t0); }, 1000);
+  if (isX(view)) $('#d-' + view).scrollIntoView();
+  else if (top) window.scrollTo(0, 0);
+}
+function swap(id, focus) {
+  const t = find(id), el = $('#q-' + id);
+  if (!el) return;
+  el.outerHTML = card(t);
+  const c = $('#cnt');
+  if (c && TWIN[id]) c.innerHTML = cnt(TWIN[id]);
+  const f = focus && document.getElementById(focus);
+  if (f) f.focus({ preventScroll: true });
+}
+const ACT = {
+  show(id) { S.sh[id] = 1; save(); swap(id, `grade-${id}-1`); },
+  hide(id) { delete S.sh[id]; save(); swap(id, 'show-' + id); $('#q-' + id).scrollIntoView({ block: 'nearest' }); },
+  grade(id, b) { S.g[id] = +b.dataset.g; save(); swap(id, b.id); },
+  start(id) { S.paper = draw(id); save(); render(true); },
+  submit() { S.paper.t1 = Date.now(); save(); render(true); },
+  pg(id, b) {
+    const p = S.paper, g = +b.dataset.g;
+    p.gr[id] = g;
+    S.g[p.ids[id]] = g;
+    save();
+    b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $('#res').innerHTML = result(p);
+  },
+  new() { if (Object.keys(S.paper.gr).length) S.hist = [...S.hist, { s: score(S.paper) }].slice(-6); S.paper = null; save(); render(true); },
+  drop() { S.paper = null; save(); render(true); }
+};
+function start(kept) {
+  S = kept && kept.v ? clean(kept) : load();
+  main.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACT[b.dataset.act](b.dataset.id, b); });
+  main.addEventListener('input', e => { if (e.target.id === 'pre') { S.pre = e.target.value.slice(0, 5); save(); $('#need').innerHTML = need(); } });
+  window.addEventListener('hashchange', () => { render(true); main.focus({ preventScroll: true }); });
+  render();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
