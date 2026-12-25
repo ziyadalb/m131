@@ -3,12 +3,13 @@
 Run: python3 prof_1448_checks.py        (needs node, to read bank.js)
 
 Three parts:
-A. Every question (18 originals, their twins, the extra types) has a check here that works the answer out again by
+A. Every question (18 slots of the final, two types of the make-up midterm, their twins, the extra types) has a check here that works the answer out again by
    computation and looks for it in the answer text. A question without a check fails the run.
 B. An equation audit: every chain of equalities and inequalities in the written answers is parsed and evaluated on random
    numbers that satisfy the assumptions the proof itself states. Equations that are meant to be false (the assumption of a
    proof by contradiction, "would give 0 = -2") are listed by hand in HYPO and must really be false.
-C. The source table of both papers adds up, and agrees with final_1448_questions.csv.
+C. The source tables of the three papers add up, the final's agrees with final_1448_questions.csv, and the second practice
+   paper has 40 marks.
 """
 import csv, itertools, json, math, os, random, re, subprocess, sys
 from fractions import Fraction as F
@@ -16,7 +17,7 @@ from fractions import Fraction as F
 HERE = os.path.dirname(os.path.abspath(__file__))
 BANKJS = os.path.join(HERE, '..', '..', 'site', 'alt', 'bank.js')
 DUMP = ('global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify('
-        '{BANK:window.BANK,EXTRA:window.EXTRA,RELS:window.RELS,PROF:window.PROF}))')
+        '{BANK:window.BANK,MORE:window.MORE,EXTRA:window.EXTRA,RELS:window.RELS,PROF:window.PROF,FORM2:window.FORM2}))')
 if os.environ.get('BANK_JSON'):                                               # a changed copy, to test the checks themselves
     D = json.load(open(os.environ['BANK_JSON'], encoding='utf-8'))
 else:
@@ -34,7 +35,7 @@ def check(ok, msg):
 
 
 ITEMS = {}
-for s in D['BANK']:
+for s in D['BANK'] + D['MORE']:
     for t in [s['orig']] + s['tw']:
         check(t['id'] not in ITEMS, 'duplicate id ' + t['id'])
         ITEMS[t['id']] = t
@@ -90,6 +91,42 @@ def truths(t):
     return [w == 'True' for w in re.findall(r'\((?:i|ii|iii)\) (True|False)\.', text(t))]
 
 
+def read(s):
+    """a set as printed, such as {0, {∅}, (1, {2})}: braces give a frozenset, brackets a tuple"""
+    toks = re.findall(r'[{}(),]|∅|−?\d+|[a-z]', s)
+    assert ''.join(toks) == re.sub(r'\s', '', s), s
+    pos = 0
+
+    def one_():
+        nonlocal pos
+        c = toks[pos]
+        pos += 1
+        if c in '{(':
+            out = [one_()]
+            while toks[pos] == ',':
+                pos += 1
+                out.append(one_())
+            assert toks[pos] == ('}' if c == '{' else ')'), s
+            pos += 1
+            assert c == '(' or len(set(out)) == len(out), 'an element written twice in ' + s
+            return frozenset(out) if c == '{' else tuple(out)
+        return frozenset() if c == '∅' else c if c.isalpha() else int(c.replace('−', '-'))
+    v = one_()
+    assert pos == len(toks), s
+    return v
+
+
+def named(name, txt):
+    """the set printed after 'name = ' in a text; it ends where its braces close"""
+    a = re.search(r'(?<!× )(?<!\w)' + re.escape(name) + r' = (?=\{)', txt).end()
+    d = 0
+    for j in range(a, len(txt)):
+        d += (txt[j] == '{') - (txt[j] == '}')
+        if d == 0:
+            return read(txt[a:j + 1])
+    raise ValueError(name)
+
+
 SETS = {
     '1a-0': (lambda A: [S(1) in A, S(1) <= A, S(E, S(1)) <= A], S(E, S(1), S(1, 2))),
     '1a-1': (lambda A: [S(2) in A, S(1, 2) <= A, S(1, S(2)) <= A], S(1, S(2), S(1, 2))),
@@ -104,6 +141,27 @@ SETS = {
 def _(i, t):
     f, A = SETS[i]
     check(truths(t) == f(A), f'{i}: true/false answers {truths(t)} should be {f(A)}')
+
+
+MEMBER = {   # what the question asks for, in the letters of the answer
+    '1a-6': (['A ∈ B', 'A ⊆ C'], lambda A, B, C: A in B and A <= C), '1a-7': (['A ∈ B', 'B ∈ C', 'A ∉ C'], lambda A, B, C: A in B and B in C and A not in C),
+    '1a-8': (['A ∈ B', 'A ⊆ B'], lambda A, B: A in B and A <= B),
+}
+
+
+@item(*MEMBER)
+def _(i, t):
+    says, f = MEMBER[i]
+    ls = text(t)
+    check(f(*[named(x, ls) for x in ('AB' if i == '1a-8' else 'ABC')]), f'{i}: the example does not work')
+    for m in says:
+        check(m in ls and (m in t['q'] or i == '1a-8'), f'{i}: {m}')
+    sets = {x: named(x, ls) for x in ('AB' if i == '1a-8' else 'ABC')}
+    val = lambda u: sets[u] if u in sets else read(u)
+    facts = [(x, '∈', y) for x, y in re.findall(r'since (\S+) is (?:one of )?the elements? of ([ABC])', ls)]
+    facts += re.findall(r'(?:since |Also |^)(\S+) (∈|∉|⊆) ([ABC])\b', ls, re.M) + [(b, '∈', a) for a, b in re.findall(r'the only element of ([ABC]) is (\S+),', ls)]
+    check(len(facts) == 2 * len(says) and all({'∈': lambda a, b: a in b, '∉': lambda a, b: a not in b, '⊆': lambda a, b: a <= b}[o](val(x), val(y)) for x, o, y in facts), f'{i}: {facts}')
+    check(i != '1a-7' or 'and {1} ≠ {{1}}.' in ls, i)
 
 
 check(len(powerset(S(1, S(1)))) == 4 and 'P(A) = {∅, {1}, {{1}}, {1, {1}}}' in text(ITEMS['1a-5']), '1a-5: P(A)')
@@ -197,6 +255,8 @@ def negate(s):
         rest = p + ' ∧ ' + flip(q)
     elif ' ∨ ' in rest:
         rest = ' ∧ '.join(flip(u) for u in rest.split(' ∨ '))
+    elif ' ∧ ' in rest:
+        rest = ' ∨ '.join(flip(u) for u in rest.split(' ∧ '))
     else:
         rest = flip(rest)
     return quant + ('(' + rest + ')' if par else rest)
@@ -208,6 +268,23 @@ def _(i, t):
     check(q in t['q'], f'{i}: question text')
     check(negate(q) == ans, f'{i}: mechanical negation gives {negate(q)}')
     check(lines(t) == [ans], f'{i}: answer text')
+
+
+NEG2 = {   # two statements each, and what the negation says in numbers
+    '1c-6': (['∃x ∈ R, x² = 4', '∀n ∈ N, n < 4 ∨ n > 7'], ['∀x ∈ R, x² ≠ 4', '∃n ∈ N, n ≥ 4 ∧ n ≤ 7'], [False, True]),
+    '1c-7': (['∀x ∈ R, x² > 0', '∃n ∈ Z, n ≥ 2 ∧ n < 5'], ['∃x ∈ R, x² ≤ 0', '∀n ∈ Z, n < 2 ∨ n ≥ 5'], [True, False]),
+}
+
+
+@item(*NEG2)
+def _(i, t):
+    qs, ans, true = NEG2[i]
+    check(t['q'] == f'Negate the following statements:\n(a) {qs[0]}   (b) {qs[1]}', f'{i}: question text')
+    check([negate(q) for q in qs] == ans, f'{i}: mechanical negation gives {[negate(q) for q in qs]}')
+    check(lines(t) == ['(a) ' + ans[0], '(b) ' + ans[1]], f'{i}: answer text')
+    val = {'1c-6': [all(x * x != 4 for x in range(-5, 6)), any(4 <= n <= 7 for n in range(1, 20))],
+           '1c-7': [any(x * x <= 0 for x in range(-5, 6)), all(n < 2 or n >= 5 for n in range(-20, 20))]}[i]
+    check(val == true, f'{i}: truth values {val}')
 
 
 for _r in range(300):                                                          # ∀∃∀(A⇒B) against ∃∀∃(A∧∼B) on random models
@@ -242,7 +319,10 @@ FAM = {
     '1d-3': (lambda n: (F(1), 2 + F(1, n), 1, 0), '[1, 3)', '[1, 2]', '[1, 2 + 1/n)'),
     '1d-4': (lambda n: (F(1, n), 2 - F(1, n), 1, 1), '(0, 2)', '{1}', '[1/n, 2 − 1/n]'),
     '1d-5': (lambda n: (F(-1, n), 2 - F(1, n), 0, 0), '(−1, 2)', '[0, 1)', '(−1/n, 2 − 1/n)'),
+    '1d-7': (lambda n: (F(-1, n), F(1, n), 0, 0), '(−1, 1)', '{0}', '(−1/n, 1/n)'),
 }
+for i in ('1d-1', '1d-7'):
+    check('0 ∈ Aₙ for every n. If x ≠ 0, then 1/n < |x| for n large enough, so x ∉ Aₙ.' in text(ITEMS[i]), f'{i}: the reason for the intersection')
 
 
 @item(*FAM)
@@ -282,6 +362,11 @@ PAR = {
     '2a-2': (lambda x: even(11 * x - 7) == (not even(x)), '11x − 7 is even if and only if x is odd'),
     '2a-3': (lambda x: not even(7 * x + 4) or not even(3 * x - 11), 'if 7x + 4 is even, then 3x − 11 is odd'),
     '2a-4': (lambda x: (not even(5 * x + 3)) == even(x), '5x + 3 is odd if and only if x is even'),
+    '2a-6': (lambda x: not even(3 * x + 1) or not even(x), 'if 3n + 1 is even, then n is odd'),
+    '2a-7': (lambda x: not even(5 * x - 7) or not even(x), 'if 5x − 7 is even, then x is odd'),
+    '2a-8': (lambda x: even(5 * x - 7) or even(9 * x + 2), 'if 5x − 7 is odd, then 9x + 2 is even'),
+    '2a-9': (lambda x: even(x) or even(3 * x + 7), 'if n is an odd integer, then 3n + 7 is an even integer'),
+    '2a-10': (lambda x: even(7 * x + 5) or even(x), 'if 7x + 5 is odd, then x is even'),
 }
 
 
@@ -327,6 +412,13 @@ def _(i, t):
     check(all((x * x - 1) % 4 == 0 for x in Z if (x * x - 1) % 2 == 0), i)
 
 
+@item('2b-7', must=['Assume that 5 | (n − 1) or 5 | (n + 1).', 'Case 1. 5 | (n − 1). Then n = 5a + 1', 'Case 2. 5 | (n + 1). Then n = 5b − 1',
+                    '5(5a² + 2a + 1), and 5 | (n² + 4)', '5(5b² − 2b + 1), and 5 | (n² + 4)'])
+def _(i, t):
+    check(all((n * n + 4) % 5 == 0 or ((n - 1) % 5 and (n + 1) % 5) for n in Z), i)
+    check(all(((n - 1) % 5 == 0) == any(n == 5 * a + 1 for a in Z) for n in Z) and all(((n + 1) % 5 == 0) == any(n == 5 * b - 1 for b in Z) for n in Z), i)
+
+
 @item('2c-0')
 def _(i, t):
     for _r in range(200):
@@ -346,6 +438,27 @@ def _(i, t):
 def _(i, t):
     check(not any(a * a == 2 * b * b for b in range(1, 400) for a in range(b, 2 * b)), i)
     check(all(even(a) for a in Z if even(a * a)), i)
+
+
+@item('2c-10', must=['Assume, to the contrary, that √3 is rational.', 'Therefore, √3 is irrational.', 'Then √3 = a/b, where a, b ∈ Z, b ≠ 0', 'So 3 = a²/b², that is, a² = 3b². So 3 | a², and hence 3 | a. Let a = 3c, where c ∈ Z.',
+                     'Then 9c² = 3b², so b² = 3c². So 3 | b², and hence 3 | b.', 'So 3 divides both a and b'])
+def _(i, t):
+    check(not any(a * a == 3 * b * b for b in range(1, 400) for a in range(b, 2 * b)), i)
+    check(all((a * a % 3 == 0) == (a % 3 == 0) for a in Z), i)
+    check('3 | a² if and only if 3 | a' in t['q'], i)
+
+
+@item('2c-9', must=['a nonzero rational number y such that xy = z is rational', 'where a, b, c, d ∈ Z and a, b, d ≠ 0. So x = z/y = (bc)/(ad)', 'ad ≠ 0, x is rational'])
+def _(i, t):
+    for _r in range(200):
+        a, b, d = (random.choice([x for x in range(-9, 10) if x]) for _x in range(3))
+        c = random.randint(-9, 9)
+        check(F(c, d) / F(a, b) == F(b * c, a * d), i)
+
+
+@item('2c-11', must=['5 ∤ xy, and that 5 | x or 5 | y', 'Without loss of generality, 5 | x. Then x = 5k for some k ∈ Z.', 'So xy = 5(ky). Since ky ∈ Z, 5 | xy.'])
+def _(i, t):
+    check(all((x * y) % 5 == 0 or (x % 5 and y % 5) for x in Z for y in Z), i)
 
 
 @item('2c-3', must=['(bc − ad)/(bd)'])
@@ -370,6 +483,21 @@ def _(i, t):
 @item('2c-6')
 def _(i, t):
     check(all(not even(5 * n + 3) for n in Z if even(n)), i)
+
+
+@item('2c-7', must=['a largest positive real number r', 'Then r + 1 is a positive real number, and r + 1 > r.', 'So r + 1 is a positive real number larger than r. This is a contradiction.'])
+def _(i, t):
+    for _r in range(200):
+        r = F(random.randint(1, 99), random.randint(1, 99))
+        check(r + 1 > r > 0 and not r / 2 > r, i)                              # r/2 would not do here
+
+
+@item('2c-8', must=['a largest positive rational number r', 'r = a/b with a, b ∈ N', 'r + 1 = (a + b)/b is a positive rational number, and r + 1 > r',
+                    'So r + 1 is a positive rational number larger than r. This is a contradiction.'])
+def _(i, t):
+    for _r in range(200):
+        a, b = random.randint(1, 99), random.randint(1, 99)
+        check(F(a, b) + 1 == F(a + b, b) > F(a, b) > 0, i)
 
 
 def prime(n):
@@ -414,6 +542,11 @@ def _(i, t):
     check(all(even(n * n - n) for n in Z), i)
 
 
+@item('2d-7', must=['n² + 3n = 4 + 6 = 10 is even, but n is not odd', 'n = 2 is a counterexample'])
+def _(i, t):
+    check(all(even(n * n + 3 * n) for n in Z), i)                              # so every even n breaks the statement
+
+
 SUMS = {   # term, closed form, the last term and the closed form as printed
     '3a-0': (lambda n: 4 * n - 3, lambda n: 2 * n * n - n, '(4n − 3) = 2n² − n'),
     '3a-1': (lambda n: F(1, (n + 1) * (n + 2)), lambda n: F(n, 2 * n + 4), '1/((n + 1)(n + 2)) = n/(2n + 4)'),
@@ -422,6 +555,8 @@ SUMS = {   # term, closed form, the last term and the closed form as printed
     '3a-4': (lambda n: 4 * n - 2, lambda n: 2 * n * n, '(4n − 2) = 2n²'),
     '3a-5': (lambda n: 2 ** (n - 1), lambda n: 2 ** n - 1, '2ⁿ⁻¹ = 2ⁿ − 1'),
     '3a-6': (lambda n: n * n, lambda n: F(n * (n + 1) * (2 * n + 1), 6), 'n² = n(n + 1)(2n + 1)/6'),
+    '3a-7': (lambda n: n, lambda n: F(n * (n + 1), 2), '+ n = n(n + 1)/2'),
+    '3a-8': (lambda n: F(1, (n + 2) * (n + 3)), lambda n: F(n, 3 * n + 9), '1/((n + 2)(n + 3)) = n/(3n + 9)'),
 }
 
 
@@ -439,6 +574,7 @@ DIV = {
     '3b-0': (lambda n: (n ** 3 - n) % 6 == 0, 1), '3b-1': (lambda n: (4 ** n - 1) % 3 == 0, 0),
     '3b-2': (lambda n: (64 ** n - 1) % 9 == 0, 0), '3b-3': (lambda n: (5 ** n - 1) % 4 == 0, 1),
     '3b-4': (lambda n: (n ** 3 + 2 * n) % 3 == 0, 1), '3b-5': (lambda n: 2 ** n > n * n, 5),
+    '3b-7': (lambda n: 3 ** n > n * n, 1), '3b-8': (lambda n: (3 ** (4 * n + 1) - 5 ** (2 * n - 1)) % 7 == 0, 1),
 }
 
 
@@ -449,6 +585,33 @@ def _(i, t):
     check(f'For n = {lo}:' in text(t), f'{i}: the base step starts at {lo}')
     if i == '3b-5':
         check(not f(4), 'n = 4 fails, so the base step is 5')
+    if i == '3b-7':                                                            # the step fails from 1 to 2, so 2 is checked by hand
+        for m in ('For n = 1: 3 > 1. For n = 2: 9 > 4.', 'Assume that 3ᵏ > k² for some integer k ≥ 2.', '3ᵏ⁺¹ = 3 · 3ᵏ > 3k² = k² + k² + k² ≥ k² + 2k + 4 > k² + 2k + 1 = (k + 1)².',
+                  'So 3ᵏ⁺¹ > (k + 1)².', '3ⁿ > n² for every positive integer n.'):
+            check(m in text(t), f'{i}: {m}')
+        check(not 3 >= 4 and all(3 * k * k >= k * k + 2 * k + 4 for k in range(2, 60)), i)
+    if i == '3b-8':
+        check('Since 81m + 8 · 5²ᵏ⁻¹ ∈ Z, 7 | (3⁴ᵏ⁺⁵ − 5²ᵏ⁺¹). By the Principle of Mathematical Induction, 7 | (3⁴ⁿ⁺¹ − 5²ⁿ⁻¹) for every' in text(t), i)
+
+
+@item('3b-9', must=['a₁ = 1, a₂ = 2, a₃ = 4 and a₄ = 8', 'aₙ = 2ⁿ⁻¹ for every n ∈ N', 'Base step. For n = 1: a₁ = 1 = 2⁰.', 'Assume that aₖ = 2ᵏ⁻¹ for some positive integer k.',
+                    'Since k + 1 ≥ 2, aₖ₊₁ = 2aₖ = 2 · 2ᵏ⁻¹ = 2ᵏ', 'By the Principle of Mathematical Induction'])
+def _(i, t):
+    a = 1
+    for n in range(1, 40):
+        check(a == 2 ** (n - 1), i)
+        a *= 2
+
+
+@item('3b-10', must=['Base step. For n = 1: the left side is 1, and 2 − 1/1 = 1.', 'Assume that 1 + 1/4 + ⋯ + 1/k² ≤ 2 − 1/k',
+                     '1 + 1/4 + ⋯ + 1/k² + 1/(k + 1)² ≤ 2 − 1/k + 1/(k + 1)² < 2 − 1/k + 1/(k(k + 1)).',
+                     '2 − 1/k + 1/(k(k + 1)) = 2 − 1/k + 1/k − 1/(k + 1) = 2 − 1/(k + 1).'])
+def _(i, t):
+    tot = F(0)
+    for n in range(1, 60):
+        tot += F(1, n * n)
+        check(tot <= 2 - F(1, n), i)
+        check(F(1, (n + 1) ** 2) < F(1, n * (n + 1)) == F(1, n) - F(1, n + 1), i)
 
 
 @item('3b-6', must=['a₁ = 1 = 1² and a₂ = 4 = 2²', 'By the Strong Principle'])
@@ -719,6 +882,89 @@ def _(i, t):
     check(not any(all(op(e, x) == x for x in s) for e in s) and op('a', 'b') != op('b', 'a'), i)
 
 
+# power sets and products: every set is read from the text and compared with the computed one
+@item('p-0', 'p-1', 'p-2', 'p-3')
+def _(i, t):
+    A = named('A', t['q'])
+    PA = named('P(A)', text(t))
+    check(PA == powerset(A), f'{i}: P(A)')
+    if i != 'p-3':
+        name = 'P(A) × A' if i == 'p-2' else 'A × P(A)'
+        want = frozenset(itertools.product(PA, A) if i == 'p-2' else itertools.product(A, PA))
+        got = named(name, text(t))
+        check(f'(b) {name}' in t['q'] and got == want and len(got) == 8, f'{i}: {name}')
+    else:
+        check('|P(A)| = 2³ = 8.' in text(t) and len(PA) == 8, i)
+
+
+@item('p-4')
+def _(i, t):
+    AB = named('A × B', text(t))
+    check(AB == frozenset(itertools.product(named('A', t['q']), named('B', t['q']))), f'{i}: A × B')
+    check(named('P(A × B)', text(t)) == powerset(AB), f'{i}: P(A × B)')
+
+
+@item('p-5', must=['No. For example, (x, 1) ∈ A × B, but (x, 1) ∉ B × A.'])
+def _(i, t):
+    A, B = named('A', t['q']), named('B', t['q'])
+    AB, BA = named('A × B', text(t)), named('B × A', text(t))
+    check(AB == frozenset(itertools.product(A, B)) and BA == frozenset(itertools.product(B, A)), i)
+    check(('x', 1) in AB and ('x', 1) not in BA, i)
+
+
+INF = 10 ** 9
+
+
+def blocks(s):
+    """'(−∞, 0), {0}, (0, ∞)' as a list of tests"""
+    out = []
+    for m in re.finditer(r'([\[(])([^\[\](){}]*), ([^\[\](){}]*)([\])])|\{([^{}]*)\}', s):
+        if m[5] is not None:
+            out.append(lambda x, v=F(m[5].replace('−', '-')): x == v)
+        else:
+            lo, hi = (F(u.replace('−', '-').replace('∞', str(INF))) for u in (m[2], m[3]))
+            out.append(lambda x, I=(lo, hi, m[1] == '[', m[4] == ']'): inside(x, I))
+    return out
+
+
+GRID = [F(k, 12) for k in range(-90, 91)]
+
+
+@item('t-0', must=['P = {(−∞, 0), {0}, (0, ∞)}', '(−∞, 0) ∪ {0} ∪ (0, ∞) = R', 'P is a partition of R'])
+def _(i, t):
+    bl = blocks('(−∞, 0), {0}, (0, ∞)')
+    check(len(bl) == 3 and all(sum(b(x) for b in bl) == 1 for x in GRID) and all(any(b(x) for x in GRID) for b in bl), i)
+
+
+@item('t-1', must=['A = {x ∈ Q : x < 0}, B = {0} and C = {x ∈ Q : x > 0}', 'A ∪ B ∪ C = Q'])
+def _(i, t):
+    check(all((x < 0) + (x == 0) + (x > 0) == 1 for x in GRID), i)
+
+
+@item('t-2', must=['A = {3k : k ∈ Z}, B = {3k + 1 : k ∈ Z} and C = {3k + 2 : k ∈ Z}'])
+def _(i, t):
+    K = range(-60, 61)
+    A, B, C = ({3 * k + r for k in K} for r in (0, 1, 2))
+    check(all((x in A) + (x in B) + (x in C) == 1 for x in range(-150, 151)) and min(len(A), len(B), len(C)) == len(K), i)
+
+
+@item('t-3')
+def _(i, t):
+    A, P = named('A', t['q']), named('S', text(t))
+    check(A == frozenset(range(1, 13)) and len(P) == 5 and all(P) and sum(map(len, P)) == 12 and frozenset().union(*P) == A, i)
+
+
+@item('t-4', must=['No. 0 ∈ (−∞, 0] and 0 ∈ [0, 1), so these two different sets are not disjoint.'])
+def _(i, t):
+    bl = blocks('(−∞, 0], [0, 1), [1, ∞)')
+    check('{(−∞, 0], [0, 1), [1, ∞)}' in t['q'] and [x for x in GRID if sum(b(x) for b in bl) != 1] == [0] and sum(b(F(0)) for b in bl) == 2, i)
+
+
+@item('t-5', must=['1 ∈ Z⁺, −1 ∈ Z⁻ and 0 ∈ {0}', 'Z⁺ ∪ Z⁻ ∪ {0} = Z', '(ii) Z is nonempty'])
+def _(i, t):
+    check(all((x > 0) + (x < 0) + (x == 0) == 1 for x in Z), i)
+
+
 # the extra types
 @item('x1', must=['S₁ is a partition of A', 'S₂ is not: ∅ ∈ S₂', 'S₃ is not: 5 belongs to two of the sets', 'S₄ is not: 6 belongs to none of the sets'])
 def _(i, t):
@@ -730,11 +976,11 @@ def _(i, t):
         check((x < -1) + (-1 <= x <= 1) + (x > 1) == 1, i)
 
 
-@item('x10', must=['(i) Assume that n is odd.', '(ii) Assume that 3n + 7 is odd.', 'n is even.', '(iii) Assume, to the contrary, that n is odd and 3n + 7 is odd.',
-                   'Since 3a + 5 − b ∈ Z, 1 is even. This is a contradiction.'])
+@item('x10', must=['(i) Assume that n is odd.', '(ii) Assume that 7n − 5 is odd.', 'n is even.', '(iii) Assume, to the contrary, that n is odd and 7n − 5 is odd.',
+                   'Since 7a + 1 − b ∈ Z, 1 is even. This is a contradiction.'])
 def _(i, t):
-    check(all(even(3 * n + 7) for n in Z if not even(n)), i)
-    check(all((6 * a + 10 == 2 * b + 1) == (1 == 2 * (3 * a + 5 - b)) for a in Z for b in Z), i)
+    check(all(even(7 * n - 5) for n in Z if not even(n)) and '7n − 5 is even' in t['q'], i)
+    check(all((14 * a + 2 == 2 * b + 1) == (1 == 2 * (7 * a + 1 - b)) for a in Z for b in Z), i)
 
 
 @item('x2')
@@ -949,7 +1195,7 @@ RESET = re.compile(r'\(⇐\)|\(⇒\)|\(⊆\)|\(⊇\)|Case \d|Reflexive|Symmetric
 # a sentence that introduces a new letter; anywhere else an equation with unknown letters must be an identity
 INTRO = re.compile(r'\bfor some\b|\bwhere\b|\bwith\b|\b[Ll]et\b|\bChoose\b|\bIf\b|\bCase \d|\bsay\b|\bsuch that\b')
 UNREAD, TRUE, HYPOS = [], 0, []
-LOOSE = {('x3', 'x = y'), ('3b-6', '1 ≤ i ≤ k')}                              # "only the case x = y"; a range, not a claim
+LOOSE = {('x3', 'x = y'), ('3b-6', '1 ≤ i ≤ k'), ('3b-7', 'n = 2')}             # "only the case x = y"; a range; a second base case
 
 
 def sentence(line, at):
@@ -1116,16 +1362,18 @@ POS = lambda lo, hi: lambda: F(random.randint(lo, hi))
 VALS = {
     '1d-1': None, '2c-2': None,                                               # text checked in part A (sets; √2 has no rational model)
     '2c-0': {'r': lambda: F(random.randint(1, 30), random.randint(1, 9))}, '2c-1': {'r': lambda: -F(random.randint(1, 30), random.randint(1, 9))},
+    '2c-7': {'r': lambda: F(random.randint(1, 30), random.randint(1, 9))}, '2d-7': {'n': POS(2, 2)},
     '2d-0': {'n': POS(3, 3)}, '2d-1': {'n': POS(2, 2)}, '2d-2': {'n': POS(4, 4)}, '2d-3': {'n': POS(3, 3)}, '2d-4': {'n': POS(3, 3)},
     '2d-5': {'a': POS(1, 1), 'b': POS(2, 2)}, '2d-6': {'n': POS(1, 1)},
-    '3b-5': {'n': POS(5, 5), 'k': POS(5, 30)},
-    **{x: {'n': POS(1, 1), 'k': POS(1, 12)} for x in ('3a-0', '3a-1', '3a-2', '3a-3', '3a-4', '3a-5', '3a-6', '3b-0', '3b-3', '3b-4')},
+    '3b-5': {'n': POS(5, 5), 'k': POS(5, 30)}, '3b-7': {'n': POS(1, 1), 'k': POS(2, 30)}, '3b-8': {'n': POS(1, 1)},
+    '3b-9': None, '3b-10': None, '2c-10': None,                               # a sequence, a sum with ⋯, √3: text checked in part A
+    **{x: {'n': POS(1, 1), 'k': POS(1, 12)} for x in ('3a-0', '3a-1', '3a-2', '3a-3', '3a-4', '3a-5', '3a-6', '3a-7', '3a-8', '3b-0', '3b-3', '3b-4')},
     **{x: {'n': POS(0, 0), 'k': POS(0, 9)} for x in ('3b-1', '3b-2')},
     '3b-6': {'k': POS(2, 12), 'n': POS(1, 9), 'i': POS(1, 9)},
-    **{x: None for x in ITEMS if x[:2] in ('1a', '1b', '1c', '4b', '4c', '5b', '5c', '5d')},
+    **{x: None for x in ITEMS if x[:2] in ('1a', '1b', '1c', '4b', '4c', '5b', '5c', '5d', 'p-', 't-')},
     '1d-0': None, '1d-6': None, '6-5': None, '6-6': None, 'x1': None, 'x4': None, 'x5': None, 'x6': None, 'x7': None, 'x9': None,
 }
-for x in ('1d-2', '1d-3', '1d-4', '1d-5'):
+for x in ('1d-2', '1d-3', '1d-4', '1d-5', '1d-7'):
     VALS[x] = None                                                            # interval ends, checked in part A
 
 
@@ -1240,14 +1488,33 @@ for h in HYPO:
 # ---------------------------------------------------------------- C. the source tables
 P = D['PROF']
 tot = lambda rows, k=None: sum(r[1] for r in rows if k is None or r[4] == k)
-check(tot(P['final']) == 40 and tot(P['mid']) == 25, 'totals of the two papers')
+check(tot(P['final']) == 40 and tot(P['mid']) == 25 and tot(P['alt']) == 25, 'totals of the three papers')
 check([tot(P['final'], k) for k in 'vck'] == [18, 20.5, 1.5], 'final: word for word, one change, known type')
-check([tot(P['mid'], k) for k in 'vck'] == [16, 6, 3], 'midterm: word for word, one change, known type')
+check([tot(P['mid'], k) for k in 'vck'] == [19, 6, 0], 'midterm: word for word, one change, known type')
+check([tot(P['alt'], k) for k in 'vck'] == [3, 18, 4], 'make-up midterm: word for word, one change, known type')
 where = lambda rows, w: sum(r[1] for r in rows if r[2].startswith(w))
 check([where(P['final'], w) for w in ('سلايدات', 'تمرين', 'نهائي')] == [20, 16.5, 3.5], 'final: marks by source')
-check([where(P['mid'], w) for w in ('سلايدات', 'تمرين', 'قسم')] == [15, 4, 6], 'midterm: marks by source')
+check([where(P['mid'], w) for w in ('سلايدات', 'تمرين', 'مثال')] == [12, 10, 3], 'midterm: marks by source')
+check([where(P['alt'], w) for w in ('سلايدات', 'نهائي')] == [23, 2], 'make-up midterm: marks by source')
+CH = {'1(i)': 1, '1(ii)(a)': 1, '1(ii)(b)': 1, '2': 1, '3': 1, '4(i)': 3, '4(ii)': 5, '4(iii)(a)': 2, '4(iii)(b)': 2, '5': 6}
+check([sum(r[1] for r in P['alt'] if CH[r[0]] == c) for c in range(1, 7)] == [12, 4, 3, 0, 3, 3], 'make-up midterm: marks by chapter')
+check(all('الفصل `%d`' % CH[r[0]] in r[2] for r in P['alt'] if r[2].startswith('سلايدات')), 'make-up midterm: chapters in the sources')
+# the six types of the make-up midterm that came again in the final: 19 of its 25 marks, 13 of the final's 40
+AGAIN = {'1(i)': '1a', '2': '1d', '4(i)': '2a', '4(ii)': '2c', '4(iii)(a)': '1c', '4(iii)(b)': '1c', '5': '3a'}
+check([sum(r[1] for r in P[k] if CHAIN[r[0]] in ('2a', '2c', '3a')) for k, CHAIN in (
+    ('mid', {'1.1': '', '1.2': '2c', '1.3': '', '1.4': '3a', '2': '2a', '3': ''}), ('alt', {**{r[0]: '' for r in P['alt']}, **AGAIN}),
+    ('final', {r[0]: r[0].replace('(', '').replace(')', '') for r in P['final']}))] == [13, 9, 8], 'the three types of all three papers')
+check(sum(r[1] for r in P['alt'] if r[0] in AGAIN) == 19, 'make-up midterm: marks on types that came again')
+check(sum(s['m'] for s in D['BANK'] if s['id'] in AGAIN.values()) == 13, 'final: marks on those six types')
+check(sorted(r[1] for r in P['same']) == sorted(set(AGAIN.values())) and sum(1 for r in P['same'] if r[2]) == 3, 'the table of the types he came back to')
+check([r[1] for r in P['alt'] if r[0] == '4(ii)'] + [r[1] for r in P['mid'] if r[0] == '1.2'] == [3, 3], 'no smallest / no largest: 3 marks in both midterms')
+# the second practice paper: 40 marks, every question exists, and no question is in two places
+F2 = D['FORM2']
+check(sum(r[2] for r in F2) == 40 and all(q in ITEMS and not q.endswith('-0') for r in F2 for q in r[3]), 'second paper: marks and questions')
+check(len({q for r in F2 for q in r[3]}) == sum(len(r[3]) for r in F2), 'second paper: a question in two places')
+check([r[0] for r in F2] == sorted(r[0] for r in F2) and len({(r[0], r[1]) for r in F2}) == len(F2), 'second paper: numbering')
 check([s['m'] for s in D['BANK']] == [r[1] for r in P['final']], 'slots and source table have the same marks')
-check(sum(s['m'] for s in D['BANK'] if s.get('five')) == 20, 'the five recipes carry 20 marks')
+check(sum(s['m'] for s in D['BANK'] if s.get('first')) == 22, 'the first seven slots carry 22 marks')
 check(sum(s['m'] for s in D['BANK'] if re.search(r'\b[Pp]rove\b', s['orig']['q'])) == 22.5, 'slots that say "prove" carry 22.5 marks')
 by_q = {}
 for s in D['BANK']:

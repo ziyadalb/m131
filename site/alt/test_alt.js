@@ -1,9 +1,10 @@
 // Check of the make-up final page in Chromium (Playwright).
 // Run from anywhere: node site/alt/test_alt.js [screenshot-dir]
-// Static: bidi rules on every string of bank.js, unique ids, 40 marks, two closest twins per slot, balanced brackets.
+// Static: bidi rules on every string of bank.js, unique ids, 40 marks in both practice papers, two closest twins per slot,
+// balanced brackets, a link for every question of the three papers.
 // In the browser: every slot (answers hidden, compare, grade, redo, mastered after two right), the map and the marks-needed
-// table, the extra types, a full paper from start to total (timer, reload in the middle, history), saved progress, broken or
-// blocked storage, the kept state of claude.hot, a DOM bidi scan, no sideways scroll at 320-1280 px, tap targets, text size
+// table, the two types outside the map, the extra types, both practice papers from start to total (timer, reload in the
+// middle, history, which questions are drawn), a paper saved by an older version, saved progress, broken or blocked storage, the kept state of claude.hot, a DOM bidi scan, no sideways scroll at 320-1280 px, tap targets, text size
 // and contrast in both themes. (The mathematics is checked by analysis/final/prof_1448_checks.py.)
 'use strict';
 const { chromium } = require('playwright');
@@ -19,7 +20,8 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails.push(msg); console.
 /* ---------- static ---------- */
 global.window = {};
 require('./bank.js');
-const { BANK: B, EXTRA: X, RELS, PROF } = global.window;
+const { BANK: B, MORE, EXTRA: X, RELS, PROF, FORM2 } = global.window;
+const ALL = [...B, ...MORE];
 const AR = /[؀-ۿ]/;
 const FORBID = /[A-Za-z0-9=<>+−×÷≤≥≠≡∈∉⊆⊂⊇∩∪∅⟹⟸⟺→←↔∣∤ℤℕℝℚ⁻¹²³ⁿ₀-₉∀∃\[\]{}|\/\\^_%#~@$&*π√∞–-]/;
 function checkAr(s, where) {
@@ -53,8 +55,9 @@ function checkSol(sol, where) {
 const ids = new Set();
 const qcheck = (t, where) => { ok(t.id && !ids.has(t.id), `repeated id ${t.id}`); ids.add(t.id); checkEn(t.q, where); checkSol(t.sol, where); };
 ok(B.length === 18 && B.reduce((a, s) => a + s.m, 0) === 40, '18 slots, 40 marks');
-ok(B.filter(s => s.five).reduce((a, s) => a + s.m, 0) === 20, 'the five recipes carry 20 marks');
-for (const s of B) {
+ok(B.filter(s => s.first).reduce((a, s) => a + s.m, 0) === 22, 'the slots to start with carry 22 marks');
+for (const s of ALL) {
+  if (s.at) checkAr(s.at, `${s.id}.at`);
   for (const k of ['name', 'kind', 'from', 'did', 'idea']) checkAr(s[k], `${s.id}.${k}`);
   s.how.concat(s.trap).forEach(x => checkAr(x, `${s.id} steps`));
   ok(s.tw.filter(t => t.top).length === 2 && s.tw.length >= 4, `${s.id}: two closest twins, and more`);
@@ -63,7 +66,19 @@ for (const s of B) {
 }
 for (const x of X) { for (const k of ['name', 'from', 'why']) checkAr(x[k], `${x.id}.${k}`); qcheck(x, x.id); }
 RELS.forEach(r => { checkEn(r[3], 'RELS'); checkAr(r[4], 'RELS'); });
-[...PROF.final, ...PROF.mid].forEach(r => { checkEn(r[0], 'PROF'); checkAr(r[2], 'PROF'); checkAr(r[3], 'PROF'); });
+[...PROF.final, ...PROF.mid, ...PROF.alt].forEach(r => { checkEn(r[0], 'PROF'); checkAr(r[2], 'PROF'); checkAr(r[3], 'PROF'); });
+PROF.same.forEach(([t, id, ...qs]) => { checkAr(t, 'PROF.same'); qs.forEach(q => checkEn(q, 'PROF.same')); ok(B.some(s => s.id === id) && qs.length === 3 && qs[1] && qs[2], `PROF.same ${id}`); });
+/* the piece shown for a paper is in that paper's question here (a sum is shown with two terms before the dots) */
+const flat = x => x.replace(/\s+/g, ' ').replace(/(\d \+ \d) \+ \d \+ ⋯/, '$1 + ⋯');
+PROF.same.forEach(([, id, mid, alt, fin]) => {
+  const s = B.find(x => x.id === id), of = re => s.tw.filter(t => re.test(t.src)).map(t => flat(t.q));
+  const all = (qs, piece) => qs.some(q => piece.split(', A ').every((x, i) => q.includes(i ? 'A ' + x : x)));
+  ok(all([flat(s.orig.q)], fin), `${id}: the final asked "${fin}"`);
+  ok(all(of(/^بديل ميد/), alt), `${id}: the make-up midterm asked "${alt}"`);
+  ok(!mid || id === '2c' || all([...of(/ميد `2`/), ...B.find(x => x.id === '2c').tw.map(t => t.q)], mid), `${id}: the midterm asked "${mid}"`);
+});
+ok(FORM2.reduce((a, r) => a + r[2], 0) === 40 && FORM2.every(r => r[3].length > 1 && r[3].every(q => ALL.some(s => s.tw.some(t => t.id === q)))), 'the second paper: 40 marks, known questions');
+ok(FORM2.every(r => !r[1] || r[3].every(q => !ALL.flatMap(s => s.tw).find(t => t.id === q).q.includes(`(${r[1][0] === 'i' ? 'i' : 'a'})`))), 'the second paper: a part and its question never use the same labels');
 
 /* ---------- in the browser ---------- */
 function domScan() {
@@ -188,15 +203,21 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       await p.$eval('details', d => { d.open = true; });
       for (const t of rest) { await p.click('#show-' + t.id); await p.click(`#grade-${t.id}-1`); }
       ok((await p.$$('.card.q.done')).length === s.tw.length, `${s.id}: all graded right`);
+      if (s.at) {
+        ok(/^بديل ميد 2، السؤال [13]/.test(await txt(p, '.no')), `${s.id}: says where it came from`);
+        await go(p, 'home');
+        ok((await txt(p, '.cap')).includes(`${sec} من 40`), `${s.id}: not counted in the 40 marks`);
+        continue;
+      }
       sec += s.m;
-      if (s === slots[0] || s === slots[slots.length - 1]) {
+      if (s === slots[0] || s === slots.filter(x => !x.at).pop()) {
         await go(p, 'home');
         ok((await txt(p, '.cap')).includes(`${sec} من 40`), `the map counts ${sec} marks`);
         ok((await p.$$('.mb.ok')).length === slots.indexOf(s) + 1, 'mastered tiles');
       }
     }
     await p.reload(); await p.waitForSelector('.map');
-    ok((await p.$$('.mb.ok')).length === slots.length, 'progress kept after a reload');
+    ok((await p.$$('.mb.ok')).length === slots.filter(s => !s.at).length, 'progress kept after a reload');
     await p.context().close();
   }
 
@@ -205,9 +226,12 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     const g = Object.fromEntries(B.flatMap(s => s.tw.filter(t => t.top).map(t => [t.id, 1])));
     const p = await open({}, `if (!localStorage.getItem('m131-alt-v1')) localStorage.setItem('m131-alt-v1', ${JSON.stringify(JSON.stringify({ v: 1, g, sh: {}, pre: '36', paper: null, hist: [] }))});`);
     await go(p, 'prof');
-    ok(await p.$$eval('.trace .tq', (l, ok) => l.length === 24 && l.every(a => ok.includes(a.getAttribute('href').slice(1))), [...B.map(s => 'r-' + s.id), ...X.map(x => x.id)]), 'each question of the two papers links to its slot');
+    ok(await p.$$eval('.trace .tq', (l, ok) => l.length === 34 && l.every(a => ok.includes(a.getAttribute('href').slice(1))), [...ALL.map(s => 'r-' + s.id), ...X.map(x => x.id)]), 'each question of the three papers links to its slot');
+    ok((await p.$$('.vs tbody tr')).length === 5 && await p.$$eval('.vs tr', r => r.every(x => x.children.length === 3)), 'the midterm against its make-up');
+    ok((await p.$$('.chain li')).length === PROF.same.length && (await p.$$('.chain dd')).length === PROF.same.flatMap(r => r.slice(2)).filter(Boolean).length, 'the types he came back to');
+    ok(await p.$$eval('.bars', l => l.length === 3 && l.every(u => { const v = [...u.querySelectorAll('.bv')].map(x => +x.textContent); return [40, 25].includes(v.reduce((a, x) => a + x, 0)); })), 'the bars of each paper add up');
     await go(p, 'train');
-    ok((await p.$$('.list li')).length === 18 && (await p.$$('.list li.ok')).length === 18, 'the training list shows 18 mastered slots');
+    ok((await p.$$('.list li')).length === 20 && (await p.$$('.list li.ok')).length === 18, 'the training list shows 18 mastered slots and the two others');
     for (const x of [X[0], X[4]]) {
       await go(p, x.id);
       ok(await p.$eval('#d-' + x.id, d => d.open && Math.abs(d.getBoundingClientRect().top - 72) < 400 && !d.querySelector('.ans')), `#${x.id} opens its extra type`);
@@ -220,6 +244,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     }
     await go(p, 'home');
     ok(/40 من 40/.test(await txt(p, '.cap')), 'all 40 marks');
+    ok(await p.$$eval('.wrap a[href^="#r-"], .wrap a[href^="#x"]', (l, ok) => l.length > 6 && l.every(a => ok.includes(a.getAttribute('href').slice(1))), [...ALL.map(s => 'r-' + s.id), ...X.map(x => x.id)]), 'the links of the first screen open something');
     ok(/مجموعك 76/.test(await txt(p, '#need')), 'total with 36 before the final');
     await p.reload(); await p.waitForSelector('.map');
     ok((await p.$$('.mb.ok')).length === 18, 'progress kept after a reload');
@@ -256,51 +281,65 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     await c.close();
   }
 
-  /* 3. a full paper */
-  async function paper() {
+  /* 3. a full paper, in each form */
+  const F1 = B.map(s => ({ k: s.id, m: s.m, pool: s.tw }));
+  const F2 = FORM2.map(([, , m, q], i) => ({ k: 'n' + i, m, pool: q.map(id => ALL.flatMap(s => s.tw).find(t => t.id === id)) }));
+  async function paper(form, rows, heads) {
     const p = await open();
     await p.fill('#pre', '36');
     await go(p, 'paper');
-    await p.click('#start-top');
+    ok((await p.$$('[data-act="start"]')).length === 2, 'two forms to choose from');
+    await p.click('#start-' + form);
     const got = () => p.evaluate(() => JSON.parse(localStorage.getItem('m131-alt-v1')).paper);
     let a = await got();
-    ok(B.every(s => s.tw.find(t => t.id === a.ids[s.id]).top), 'the first paper takes the closest questions');
-    ok((await p.$$('.pp')).length === 18 && (await p.$$('.pp .sol')).length === 0, '18 questions, no solutions yet');
-    ok((await p.$$eval('.pq h2', h => h.map(x => x.textContent.trim()))).join(' ') === 'Question 1 [7] Question 2 [9] Question 3 [6] Question 4 [7] Question 5 [7] Question 6 [4]', 'the six questions and their marks');
+    ok(a.f === form && rows.every(r => { const t = r.pool.find(x => x.id === a.ids[r.k]); return t && (t.top || !r.pool.some(x => x.top)); }), `form ${form}: the first paper takes the closest questions`);
+    ok((await p.$$('.pp')).length === rows.length && (await p.$$('.pp .sol')).length === 0, `form ${form}: ${rows.length} questions, no solutions yet`);
+    ok((await p.$$eval('.pq h2', h => h.map(x => x.textContent.trim()))).join(' ') === heads, `form ${form}: the questions and their marks`);
+    ok(await p.$$eval('.pp .en.ask', (l, qs) => l.map(e => e.textContent.replace(/\u00a0/g, ' ')).join('|') === qs.join('|'), rows.map(r => r.pool.find(x => x.id === a.ids[r.k]).q)), `form ${form}: the drawn questions are shown, in order`);
     const c1 = await txt(p, '#clock');
     await p.waitForTimeout(1300);
     ok(c1 !== await txt(p, '#clock'), 'the clock runs');
     await p.reload(); await p.waitForSelector('.pp');
     ok(JSON.stringify((await got()).ids) === JSON.stringify(a.ids), 'the paper survives a reload');
     await p.click('#submit');
-    ok((await p.$$('.pp .sol')).length === 18, 'solutions after submitting');
+    ok((await p.$$('.pp .sol')).length === rows.length, 'solutions after submitting');
     ok(/^0 من 40/.test(await txt(p, '#res')), 'starts at 0');
-    for (const s of B) await p.click(`#pg-${s.id}-1`);
+    for (const r of rows) await p.click(`#pg-${r.k}-1`);
     ok(/^40 من 40/.test(await txt(p, '#res')) && /يصير 76/.test(await txt(p, '#res')), 'full marks: ' + await txt(p, '#res'));
-    await p.click('#pg-4a-05'); await p.click('#pg-1a-0');
-    ok(/^36.5 من 40/.test(await txt(p, '#res')), 'half and zero: ' + await txt(p, '#res'));
+    const [x, y] = [rows[2], rows[rows.length - 1]], left = 40 - x.m - y.m / 2;
+    await p.click(`#pg-${y.k}-05`); await p.click(`#pg-${x.k}-0`);
+    ok((await txt(p, '#res')).startsWith(left + ' من 40'), 'half and zero: ' + await txt(p, '#res'));
     await p.click('#new');
-    ok((await p.$$('.hist li')).length === 1 && /36.5/.test(await txt(p, '.hist')), 'the result is kept');
-    await p.click('#start-any');
-    a = await got();
-    ok(B.every(s => s.tw.some(t => t.id === a.ids[s.id])), 'a random paper has one question for each slot');
-    ok(a.ids['2a'] !== undefined && !Object.keys(a.gr).length, 'a new paper starts ungraded');
+    ok((await p.$$('.hist li')).length === 1 && (await txt(p, '.hist')).includes(String(left)), 'the result is kept');
+    await p.click('#start-' + form);
+    const c = await got();
+    ok(rows.every(r => {                                          // graded right before: another question comes, the closest one left first
+      const t = r.pool.find(q => q.id === c.ids[r.k]), was = a.ids[r.k];
+      if (r === x || r === y) return !!t;
+      return t.id !== was && (t.top || !r.pool.some(q => q.top && q.id !== was));
+    }), `form ${form}: the second paper brings other questions`);
+    ok(!Object.keys(c.gr).length, 'a new paper starts ungraded');
     await p.click('#drop');
-    ok(!!(await p.$('#start-top')), 'a paper can be dropped');
+    ok(!!(await p.$('#start-1')), 'a paper can be dropped');
     await go(p, 'home');
-    ok((await p.$$('.mb.half')).length >= 15, 'questions graded right in a paper count on the map');
+    ok((await p.$$('.mb.half')).length >= (form === 1 ? 15 : 9), `form ${form}: questions graded right in a paper count on the map`);
     await p.context().close();
   }
 
   /* 4. storage: broken, blocked, and the state kept by the host page */
   async function storage() {
-    for (const bad of ['nonsense', '{"v":1,"g":5,"sh":null,"pre":9,"paper":{"ids":{"1a":"zz"}},"hist":[1,{"s":"x"}]}', '{"v":7}', 'null']) {
+    for (const bad of ['nonsense', '{"v":1,"g":5,"sh":null,"pre":9,"paper":{"ids":{"1a":"zz"}},"hist":[1,{"s":"x"}]}', '{"v":1,"paper":{"f":2,"ids":{"n0":"zz"}}}', '{"v":7}', 'null']) {
       const p = await open({}, `try { localStorage.setItem('m131-alt-v1', ${JSON.stringify(bad)}); } catch (e) {}`);
       ok((await p.$$('.mb')).length === 18, 'opens with broken storage: ' + bad.slice(0, 20));
       await go(p, 'paper');
-      ok(!!(await p.$('#start-top')), 'no broken paper');
+      ok(!!(await p.$('#start-1')), 'no broken paper');
       await p.context().close();
     }
+    const old = JSON.stringify({ v: 1, g: {}, sh: {}, pre: '', hist: [], paper: { ids: Object.fromEntries(B.map(s => [s.id, s.tw[0].id])), t0: 1, t1: 2, gr: { '1a': 1 } } });
+    const o = await open({}, `if (!localStorage.getItem('m131-alt-v1')) localStorage.setItem('m131-alt-v1', ${JSON.stringify(old)});`);
+    await go(o, 'paper');
+    ok((await o.$$('.pp')).length === 18 && (await txt(o, '#res')).startsWith(B[0].m + ' من 40'), 'a paper saved before there were two forms');
+    await o.context().close();
     const p = await open({}, `Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });`);
     await go(p, 'r-3a'); await p.click('#show-3a-1'); await p.click('#grade-3a-1-1');
     ok(/باقي سؤال/.test(await txt(p, '#cnt')), 'works without storage');
@@ -312,13 +351,18 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
   }
 
   /* 5. layout of every view, in both themes */
-  const VIEWS = ['home', 'prof', 'train', ...B.map(s => 'r-' + s.id), 'paper'];
-  async function looks(theme, views, shot) {
+  const VIEWS = ['home', 'prof', 'train', ...ALL.map(s => 'r-' + s.id), 'paper', 'paper2'];
+  async function looks(theme, views) {
     const p = await open({ colorScheme: theme });
     for (const v of views) {
-      await go(p, v);
-      if (v === 'paper') { await p.click('#start-any'); ok(!(await p.evaluate(domScan)).length, 'paper: bidi'); await p.click('#submit'); }
-      if (v === 'home' || v === 'paper' || v === 'prof') { /* as is */ } else {
+      const pp = /^paper/.test(v);
+      await go(p, pp ? 'paper' : v);
+      if (pp) {
+        const at = await p.evaluate(layout, theme);
+        ok(!at.length && !(await p.evaluate(domScan)).length, `${v}: the two forms: ${at.join(' | ')}`);
+        await p.click(v === 'paper' ? '#start-1' : '#start-2'); ok(!(await p.evaluate(domScan)).length, v + ': bidi'); await p.click('#submit');
+      }
+      if (v === 'home' || pp || v === 'prof') { /* as is */ } else {
         await p.$$eval('details', d => d.forEach(x => { x.open = true; }));
         for (const b of await p.$$eval('[data-act="show"]', l => l.map(x => x.id))) await p.click('#' + b);
       }
@@ -327,7 +371,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
       ok(!bad.length, `${v} bidi: ${bad.slice(0, 4).join(' | ')}`);
       if (/^r-/.test(v) || v === 'train') {                                                // the page shows each English line whole
         const shown = new Set(await p.$$eval('.en', l => l.map(e => e.textContent.replace(/\u00a0/g, ' '))));
-        const qs = v === 'train' ? X : (s => [s.orig, ...s.tw])(B.find(s => 'r-' + s.id === v));
+        const qs = v === 'train' ? X : (s => [s.orig, ...s.tw])(ALL.find(s => 'r-' + s.id === v));
         const lost = qs.flatMap(t => [t.q, ...t.sol.flatMap(b => (b.st || []).map(l => l[1]))]).filter(l => l && !shown.has(l));
         ok(!lost.length, `${v}: lines shown as written: ${lost.slice(0, 3).join(' | ')}`);
       }
@@ -337,6 +381,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
         ok(!r.length, `${v} at ${w}px (${theme}): ${r.join(' | ')}`);
       }
       await p.setViewportSize({ width: 390, height: 844 });
+      if (pp) await p.click('#new');
     }
     await p.context().close();
   }
@@ -344,19 +389,20 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     if (!SHOTS) return;
     fs.mkdirSync(SHOTS, { recursive: true });
     const seed = `localStorage.setItem('m131-alt-v1', JSON.stringify({ v: 1, g: { '3a-1': 1, '3a-2': 1, '1c-1': 1, '1c-2': 1, '4a-1': 1, '6-1': .5 }, sh: { '4a-1': 1 }, pre: '36', paper: null, hist: [] }));`;
-    for (const [nm, opt, list] of [['m-light', { viewport: { width: 390, height: 844 }, colorScheme: 'light' }, ['home', 'prof', 'train', 'r-4a', 'r-4c', 'r-1b', 'r-5d', 'r-3b']],
+    for (const [nm, opt, list] of [['m-light', { viewport: { width: 390, height: 844 }, colorScheme: 'light' }, ['home', 'prof', 'train', 'paper', 'r-p', 'r-t', 'r-4a', 'r-3b']],
       ['m-dark', { viewport: { width: 390, height: 844 }, colorScheme: 'dark' }, ['home', 'r-4a']],
       ['d-light', { viewport: { width: 1280, height: 900 }, colorScheme: 'light' }, ['home', 'prof', 'r-6']]]) {
       const p = await open(opt, seed);
       await p.evaluate(() => document.fonts.ready);
       for (const v of list) { await go(p, v); await p.waitForTimeout(150); await p.screenshot({ path: path.join(SHOTS, `${nm}-${v}.png`), fullPage: true }); }
-      if (nm === 'm-light') { await go(p, 'paper'); await p.click('#start-top'); await p.screenshot({ path: path.join(SHOTS, `${nm}-paper.png`), fullPage: true }); }
+      if (nm === 'm-light') { await go(p, 'paper'); await p.click('#start-2'); await p.screenshot({ path: path.join(SHOTS, `${nm}-paper2.png`), fullPage: true }); }
       await p.context().close();
     }
   }
   const timed = async (nm, f) => { const t = Date.now(); await f; if (process.env.TIMES) console.log(nm, ((Date.now() - t) / 1000).toFixed(1) + ' s'); };
   const part = (i, k) => VIEWS.filter((_, j) => j % k === i);
-  await Promise.all([...[0, 1, 2, 3].map(i => timed('flow ' + i, flow(B.filter((_, j) => j % 4 === i)))), timed('extras', extras()), timed('needs', needs()), timed('paper', paper()), timed('storage', storage()), timed('shots', shots()),
+  await Promise.all([...[0, 1, 2, 3].map(i => timed('flow ' + i, flow(ALL.filter((_, j) => j % 4 === i)))), timed('extras', extras()), timed('needs', needs()), timed('paper 1', paper(1, F1, 'Question 1 [7] Question 2 [9] Question 3 [6] Question 4 [7] Question 5 [7] Question 6 [4]')),
+    timed('paper 2', paper(2, F2, 'Question 1 [6] Question 2 [3] Question 3 [2] Question 4 [8] Question 5 [3] Question 6 [6] Question 7 [5] Question 8 [3] Question 9 [4]')), timed('storage', storage()), timed('shots', shots()),
     ...['light', 'dark'].flatMap(t => [0, 1, 2, 3].map(i => timed(`looks ${t} ${i}`, looks(t, part(i, 4)))))]);
   await browser.close();
   server.close();

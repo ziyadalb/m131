@@ -1,6 +1,7 @@
 'use strict';
 {
-/* Question bank for the make-up final. One entry per slot of the 1448 final (18 slots, 40 marks).
+/* Question bank for the make-up final. BANK: one entry per slot of the 1448 final (18 slots, 40 marks). MORE: two types he
+   used in the make-up midterm and not in the final, with the same fields. EXTRA: a safety net, one question each.
    Every slot: the original question with a full answer, a short recipe, and "twins": questions of the same kind made the
    way the paper was made (same source, or one change). analysis/final/prof_1448_checks.py checks every answer by id.
    Text rules: Arabic strings wrap every number, Latin letter and math symbol in backticks; English lives in q and in the
@@ -14,13 +15,14 @@ const H = (...x) => ({ top: 1, ...T(...x) });          /* top: the closest guess
 window.BANK = [
 /* ============================================================ Q1 */
 {
-  id: '1a', q: 1, m: 1.5, ch: 'الفصل 1', name: '`∈` و `⊆`', kind: 'صح أو خطأ على مجموعة',
+  id: '1a', q: 1, m: 1.5, ch: 'الفصل 1', name: '`∈` و `⊆`', kind: 'صح أو خطأ، أو أعط مثال',
   from: 'مثال `7` ومثال `9` في سلايدات الفصل `1`', did: 'غيّر عناصر المجموعة',
   idea: '`∈` تسأل: هل الشي نفسه مكتوب بين العناصر؟ و`⊆` تسأل: هل كل اللي داخل القوس الخارجي مكتوب بين العناصر؟',
   how: [
     'عدّ العناصر أول. في `{1, {2}, {1, 2}}` ثلاثة: `1` و`{2}` و`{1, 2}`.',
     '`x ∈ A`: دوّر `x` بشكله بالضبط بين العناصر.',
     '`X ⊆ A`: شيل القوس الخارجي من `X`، وكل شي يطلع لازم يكون عنصر في `A`.',
+    'إذا طلب مثال: ابدأ بـ `A = {1}`. عشان `A ∈ B` اكتب `{1}` داخل `B`، وعشان `A ⊆ C` اكتب `1` داخل `C`.',
     'اكتب السبب بجملة جنب كل جواب.'],
   trap: ['`{1} ⊆ A` تحتاج `1 ∈ A`، مو `{1} ∈ A`.', '`∅ ⊆ A` دايماً صح، بس `∅ ∈ A` لازم تشوفها مكتوبة.'],
   orig: T('1a-0', '', 'Let A = {∅, {1}, {1, 2}}. True or False?\n(i) {1} ∈ A   (ii) {1} ⊆ A   (iii) {∅, {1}} ⊆ A',
@@ -32,7 +34,7 @@ window.BANK = [
       st(['`{2}` مكتوب بين العناصر.', '(i) True. {2} is one of the elements of S.'],
         ['يطلع `1` و`2`. الأول موجود، والثاني لا.', '(ii) False. 2 ∉ S.'],
         ['يطلع `1` و`{2}`، والاثنين موجودين.', '(iii) True. 1 ∈ S and {2} ∈ S.'])),
-    H('1a-2', 'مثال `9` في سلايدات الفصل `1`', 'Let C = {∅, {∅}}. True or False?\n(i) {∅} ∈ C   (ii) {∅} ⊆ C   (iii) {{∅}} ∈ C',
+    T('1a-2', 'مثال `9` في سلايدات الفصل `1`', 'Let C = {∅, {∅}}. True or False?\n(i) {∅} ∈ C   (ii) {∅} ⊆ C   (iii) {{∅}} ∈ C',
       st(['عناصر `C` اثنين: `∅` و`{∅}`.', '(i) True. {∅} is one of the elements of C.'],
         ['شيل القوس يطلع `∅`، وهو عنصر.', '(ii) True. ∅ ∈ C.'],
         ['`{{∅}}` مو واحد من الاثنين.', '(iii) False. The only elements of C are ∅ and {∅}.'])),
@@ -48,7 +50,19 @@ window.BANK = [
       st(['عنصرين، يعني `2² = 4` مجموعات جزئية.', 'P(A) = {∅, {1}, {{1}}, {1, {1}}}.'],
         ['`X ∈ P(A)` معناها `X ⊆ A`.', '(i) True. {1} ⊆ A since 1 ∈ A.'],
         [null, '(ii) True. {{1}} ⊆ A since {1} ∈ A.'],
-        ['عناصر `P(A)` كلها مجموعات جزئية من `A`.', '(iii) False. 1 is not one of the four subsets above.']))]
+        ['عناصر `P(A)` كلها مجموعات جزئية من `A`.', '(iii) False. 1 is not one of the four subsets above.'])),
+    H('1a-8', 'مثال `6` في سلايدات الفصل `1`', 'Find two sets A and B such that A is both an element of and a subset of B.',
+      st(['لازم تنكتب `{1}` و`1` الاثنين داخل `B`.', 'Let A = {1} and B = {1, {1}}.'],
+        ['العنصر.', 'A ∈ B, since {1} is one of the elements of B.'],
+        ['والجزئية.', 'A ⊆ B, since 1 ∈ B.'])),
+    T('1a-6', 'بديل ميد `2`، السؤال `1(i)`', 'Give examples of three sets A, B and C such that A ∈ B and A ⊆ C.',
+      st(['ابدأ بمجموعة صغيرة وابنِ عليها.', 'Let A = {1}, B = {{1}, 2} and C = {1, 2}.'],
+        ['`{1}` نفسها مكتوبة عنصر في `B`.', 'A ∈ B, since {1} is one of the elements of B.'],
+        ['عنصر `A` الوحيد موجود في `C`.', 'A ⊆ C, since 1 ∈ C.'])),
+    T('1a-7', 'أخو سؤاله في البديل', 'Give examples of three sets A, B and C such that A ∈ B, B ∈ C and A ∉ C.',
+      st(['كل وحدة داخل قوس جديد.', 'Let A = {1}, B = {{1}} and C = {{{1}}}.'],
+        [null, 'A ∈ B, since {1} is the element of B. Also B ∈ C, since {{1}} is the element of C.'],
+        ['عنصر `C` الوحيد هو `{{1}}`، مو `{1}`.', 'A ∉ C, since the only element of C is {{1}}, and {1} ≠ {{1}}.']))]
 },
 {
   id: '1b', q: 1, m: 2, ch: 'الفصل 2', name: 'جدول الصدق', kind: 'صنّف عبارة بجدول صدق',
@@ -98,14 +112,20 @@ window.BANK = [
   tw: [
     H('1c-1', 'نفس الشكل للمتتابعات (`1/n → 0`)', 'Negate, without using ∼ in front of a quantifier:\n∀ε > 0, ∃N ∈ N, ∀n ∈ N, (n > N ⇒ 1/n < ε)',
       st(['نفس الخطوات: الشرط `n > N` يبقى، والنتيجة تنقلب.', '∃ε > 0, ∀N ∈ N, ∃n ∈ N, (n > N ∧ 1/n ≥ ε)'])),
-    H('1c-2', 'مثال `8` في سلايدات الفصل `2`، بالكلام', 'State the negation of:\nFor all integers a and b, if ab is even, then a is even and b is even.',
+    T('1c-2', 'مثال `8` في سلايدات الفصل `2`، بالكلام', 'State the negation of:\nFor all integers a and b, if ab is even, then a is even and b is even.',
       st(['`For all` صارت `There exist`، والشرط بقى، و`and` صارت `or`.', 'There exist integers a and b such that ab is even and a is odd or b is odd.'])),
     T('1c-3', 'نهائي `1447` بالنص', 'Negate, without using ∼ in front of a quantifier:\n∀ε > 0, ∃δ > 0, ∀x ∈ D, (|x − 1| < δ ⇒ |f(x) − 3| < ε)',
       st([null, '∃ε > 0, ∀δ > 0, ∃x ∈ D, (|x − 1| < δ ∧ |f(x) − 3| ≥ ε)'])),
     T('1c-4', 'ميد `1` لسنة `1447`', 'Negate, without using ∼ in front of a quantifier:\n∀x ∈ R, ∃y ∈ R, x + 1 < y',
       st(['ما فيه `⇒` هنا، فتقلب الأسوار والمتباينة بس.', '∃x ∈ R, ∀y ∈ R, x + 1 ≥ y'])),
     T('1c-5', 'غيّرت الأسوار وحطيت `∨`', 'Negate, without using ∼ in front of a quantifier:\n∃x ∈ R, ∀y ∈ R, (x < y ∨ x² = y)',
-      st(['`∨` صارت `∧`، و`=` صارت `≠`.', '∀x ∈ R, ∃y ∈ R, (x ≥ y ∧ x² ≠ y)']))]
+      st(['`∨` صارت `∧`، و`=` صارت `≠`.', '∀x ∈ R, ∃y ∈ R, (x ≥ y ∧ x² ≠ y)'])),
+    H('1c-7', 'شكل بديل ميد `2`، وقلبت الأسوار', 'Negate the following statements:\n(a) ∀x ∈ R, x² > 0   (b) ∃n ∈ Z, n ≥ 2 ∧ n < 5',
+      st(['`∀` صارت `∃`، و`>` صارت `≤`.', '(a) ∃x ∈ R, x² ≤ 0'],
+        ['`∃` صارت `∀`، و`∧` صارت `∨`، وكل متباينة انقلبت.', '(b) ∀n ∈ Z, n < 2 ∨ n ≥ 5'])),
+    T('1c-6', 'بديل ميد `2`، السؤال `4(iii)`', 'Negate the following statements:\n(a) ∃x ∈ R, x² = 4   (b) ∀n ∈ N, n < 4 ∨ n > 7',
+      st(['`∃` صارت `∀`، و`=` صارت `≠`.', '(a) ∀x ∈ R, x² ≠ 4'],
+        ['`∨` صارت `∧`، يعني `n` من `4` إلى `7`.', '(b) ∃n ∈ N, n ≥ 4 ∧ n ≤ 7']))]
 },
 {
   id: '1d', q: 1, m: 1.5, ch: 'الفصل 1', name: '`⋃` و `⋂` لعائلة `Aₙ`', kind: 'اتحاد وتقاطع فترات',
@@ -121,7 +141,7 @@ window.BANK = [
     st(['`A₁ = [−1, 3]`، `A₂ = [−1/2, 5/2]`: تصغر، فالأولى تغطي الكل.', 'A₁ = [−1, 3] contains every Aₙ, so ⋃ Aₙ = [−1, 3].'],
       ['`−1/n` أصغر من `0` دايماً، و`2 + 1/n` أكبر من `2` دايماً، فالطرفين `0` و`2` داخلين.', 'If 0 ≤ x ≤ 2, then −1/n < x < 2 + 1/n for every n. If x < 0 or x > 2, then x ∉ Aₙ for n large enough.\nSo ⋂ Aₙ = [0, 2].'])),
   tw: [
-    H('1d-1', 'مثال `19` في سلايدات الفصل `1`، بالنص', 'For n ∈ N let Aₙ = [−1/n, 1/n]. Find ⋃ Aₙ and ⋂ Aₙ.',
+    T('1d-1', 'مثال `19` في سلايدات الفصل `1`، بالنص', 'For n ∈ N let Aₙ = [−1/n, 1/n]. Find ⋃ Aₙ and ⋂ Aₙ.',
       st(['تصغر، فالأولى هي الاتحاد.', 'A₁ = [−1, 1] contains every Aₙ, so ⋃ Aₙ = [−1, 1].'],
         ['`0` داخل الكل، وأي رقم غيره يطلع لما `n` تكبر.', '0 ∈ Aₙ for every n. If x ≠ 0, then 1/n < |x| for n large enough, so x ∉ Aₙ. So ⋂ Aₙ = {0}.'])),
     H('1d-2', 'غيّرت الطرف اليسار', 'For n ∈ N let Aₙ = [1/n, 2 + 1/n]. Find ⋃ Aₙ and ⋂ Aₙ.',
@@ -133,17 +153,20 @@ window.BANK = [
     T('1d-4', 'هذي تكبر بدل ما تصغر', 'For n ∈ N let Aₙ = [1/n, 2 − 1/n]. Find ⋃ Aₙ and ⋂ Aₙ.',
       st(['`A₁ = [1, 1] = {1}`، `A₂ = [1/2, 3/2]`: تكبر. الطرفين يقربون من `0` و`2` وما يوصلونهم.', '0 < 1/n and 2 − 1/n < 2 for every n, and the two ends get as close to 0 and 2 as we want. So ⋃ Aₙ = (0, 2).'],
         ['تكبر، فالتقاطع هو الأولى.', 'A₁ = {1} is contained in every Aₙ, so ⋂ Aₙ = {1}.'])),
-    T('1d-5', 'مفتوحة من الطرفين', 'For n ∈ N let Aₙ = (−1/n, 2 − 1/n). Find ⋃ Aₙ and ⋂ Aₙ.',
+    H('1d-5', 'تمرين الخطة `1.45`، ونصه من ذاكرتي', 'For n ∈ N let Aₙ = (−1/n, 2 − 1/n). Find ⋃ Aₙ and ⋂ Aₙ.',
       st(['`A₁ = (−1, 1)`، `A₂ = (−1/2, 3/2)`. أصغر يسار `−1`، واليمين يقرب من `2`.', 'The smallest left end is −1 (n = 1), and 2 − 1/n < 2 gets as close to 2 as we want. So ⋃ Aₙ = (−1, 2).'],
         ['`0` داخل الكل لأن `−1/n < 0`. و`1` برا لأن `A₁ = (−1, 1)`.', 'If 0 ≤ x < 1, then −1/n < x < 2 − 1/n for every n. If x < 0, then x ∉ Aₙ for n large enough, and if x ≥ 1, then x ∉ A₁.\nSo ⋂ Aₙ = [0, 1).'])),
     T('1d-6', 'تمرين الخطة `1.36`', 'For r ∈ R let Sᵣ = [r − 1, r + 2], and let A = {1, 3, 4}.\nFind ⋃ Sᵣ and ⋂ Sᵣ over r ∈ A.',
       st(['ثلاث فترات بس، فاكتبهم.', 'S₁ = [0, 3], S₃ = [2, 5], S₄ = [3, 6].'],
         [null, '⋃ Sᵣ = [0, 6].'],
-        ['النقطة الوحيدة المشتركة بين الثلاث.', '⋂ Sᵣ = {3}.']))]
+        ['النقطة الوحيدة المشتركة بين الثلاث.', '⋂ Sᵣ = {3}.'])),
+    T('1d-7', 'بديل ميد `2`، السؤال `2`', 'For n ∈ N let Aₙ = (−1/n, 1/n). Determine ⋃ Aₙ and ⋂ Aₙ.',
+      st(['تصغر، فالأولى هي الاتحاد. والقوس مفتوح، فـ `1` و`−1` برا.', 'A₁ = (−1, 1) contains every Aₙ, so ⋃ Aₙ = (−1, 1).'],
+        ['`0` داخل الكل حتى والقوس مفتوح، لأن `−1/n < 0 < 1/n`.', '0 ∈ Aₙ for every n. If x ≠ 0, then 1/n < |x| for n large enough, so x ∉ Aₙ. So ⋂ Aₙ = {0}.']))]
 },
 /* ============================================================ Q2 */
 {
-  id: '2a', q: 2, m: 3, ch: 'الفصل 3', name: 'زوجي وفردي: إذا وفقط إذا', kind: 'برهان اتجاهين', five: 1,
+  id: '2a', q: 2, m: 3, ch: 'الفصل 3', name: 'زوجي وفردي: إذا وفقط إذا', kind: 'برهان اتجاهين', first: 1,
   from: 'تمرين الخطة `3.18`، ولمة من نفس القسم (الأغلب تمرين `3.19`)', did: 'جمع اللمة وعكسها في سؤال واحد',
   idea: '«إذا وفقط إذا» برهانين. ابدأ من `x` في الاتجاهين: واحد مباشر، والثاني عكس نقيض.',
   how: [
@@ -174,7 +197,22 @@ window.BANK = [
         ['نفي «فردي» هو «زوجي».', '(⇒) We use a proof by contrapositive. Assume that x is odd. Then x = 2k + 1 for some k ∈ Z.\nSo 5x + 3 = 10k + 8 = 2(5k + 4). Since 5k + 4 ∈ Z, 5x + 3 is even.'])),
     T('2a-5', 'ميد `2` لسنة `1447`', 'Let x, y ∈ Z. Prove that x and y are of the same parity if and only if x + y is even.',
       st(['نفس النوع: الاثنين زوجيين أو الاثنين فرديين.', '(⇒) Case 1. x = 2a and y = 2b. Then x + y = 2(a + b).\nCase 2. x = 2a + 1 and y = 2b + 1. Then x + y = 2(a + b + 1).\nIn both cases x + y is even.'],
-        ['عكس النقيض: واحد زوجي والثاني فردي.', '(⇐) We use a proof by contrapositive. Assume that x and y are of opposite parity, say x = 2a and y = 2b + 1.\nThen x + y = 2(a + b) + 1. Since a + b ∈ Z, x + y is odd.']))]
+        ['عكس النقيض: واحد زوجي والثاني فردي.', '(⇐) We use a proof by contrapositive. Assume that x and y are of opposite parity, say x = 2a and y = 2b + 1.\nThen x + y = 2(a + b) + 1. Since a + b ∈ Z, x + y is odd.'])),
+    T('2a-6', 'بديل ميد `2`، السؤال `4(i)`: اتجاه واحد', 'Prove that if 3n + 1 is even, then n is odd.',
+      st(['المعطى عن `3n + 1`، فنعكس النقيض عشان نبدأ من `n`.', 'We use a proof by contrapositive. Assume that n is even. Then n = 2k for some k ∈ Z.\nSo 3n + 1 = 6k + 1 = 2(3k) + 1.'],
+        [null, 'Since 3k ∈ Z, 3n + 1 is odd.'])),
+    T('2a-7', 'مثال `6` في سلايدات الفصل `3`: اتجاه واحد', 'Let x ∈ Z. Prove that if 5x − 7 is even, then x is odd.',
+      st([null, 'We use a proof by contrapositive. Assume that x is even. Then x = 2k for some k ∈ Z.\nSo 5x − 7 = 10k − 7 = 2(5k − 4) + 1.'],
+        ['`−7 = −8 + 1`، عشان يطلع `+ 1`.', 'Since 5k − 4 ∈ Z, 5x − 7 is odd.'])),
+    T('2a-8', 'مثال `8` في سلايدات الفصل `3`: لمة وبعدها مباشر', 'Let x ∈ Z. Prove that if 5x − 7 is odd, then 9x + 2 is even.',
+      st(['ما فيه طريق مباشر بينهم، فنمر على `x`. واللمة بعكس النقيض.', 'Lemma. If 5x − 7 is odd, then x is even.\nProof (contrapositive). If x = 2k + 1, then 5x − 7 = 10k − 2 = 2(5k − 1) is even.'],
+        [null, 'Now assume that 5x − 7 is odd. By the lemma, x = 2k for some k ∈ Z.\nSo 9x + 2 = 18k + 2 = 2(9k + 1). Since 9k + 1 ∈ Z, 9x + 2 is even.'])),
+    T('2a-9', 'مثال `4` في سلايدات الفصل `3`: مباشر', 'Prove that if n is an odd integer, then 3n + 7 is an even integer.',
+      st(['المعطى عن `n` نفسه، فنبدأ منه على طول.', 'Assume that n is odd. Then n = 2k + 1 for some k ∈ Z.\nSo 3n + 7 = 6k + 10 = 2(3k + 5).'],
+        [null, 'Since 3k + 5 ∈ Z, 3n + 7 is even.'])),
+    T('2a-10', 'تمرين الخطة `3.16`', 'Let x ∈ Z. Prove that if 7x + 5 is odd, then x is even.',
+      st(['اتجاه واحد مثل سؤاله في بديل الميد.', 'We use a proof by contrapositive. Assume that x is odd. Then x = 2k + 1 for some k ∈ Z.\nSo 7x + 5 = 14k + 12 = 2(7k + 6).'],
+        [null, 'Since 7k + 6 ∈ Z, 7x + 5 is even.']))]
 },
 {
   id: '2b', q: 2, m: 2, ch: 'الفصل 4', name: 'التطابق والقسمة', kind: 'برهان قصير في `mod n`',
@@ -213,15 +251,19 @@ window.BANK = [
     T('2b-6', 'مثال `2` في سلايدات الفصل `4`', 'Let x ∈ Z. Prove that if 2 | (x² − 1), then 4 | (x² − 1).',
       st(['من المعطى نعرف إن `x` فردي.', 'Assume that 2 | (x² − 1). Then x² − 1 = 2y for some y ∈ Z, so x² = 2y + 1 is odd. Hence x is odd.'],
         ['نعوض `x = 2z + 1`.', 'So x = 2z + 1 for some z ∈ Z, and x² − 1 = 4z² + 4z = 4(z² + z).'],
-        [null, 'Since z² + z ∈ Z, 4 | (x² − 1).']))]
+        [null, 'Since z² + z ∈ Z, 4 | (x² − 1).'])),
+    T('2b-7', 'مثال `3` في سلايدات الفصل `4`، وجا في ميد `2` لسنة `1447`', 'Let n ∈ Z. Prove that if 5 ∤ (n² + 4), then 5 ∤ (n − 1) and 5 ∤ (n + 1).',
+      st(['عكس النقيض: نفي «ما يقسم وما يقسم» هو «يقسم أو يقسم». و«أو» تعني حالتين.', 'We use a proof by contrapositive. Assume that 5 | (n − 1) or 5 | (n + 1).'],
+        [null, 'Case 1. 5 | (n − 1). Then n = 5a + 1 for some a ∈ Z.\nSo n² + 4 = 25a² + 10a + 5 = 5(5a² + 2a + 1), and 5 | (n² + 4).'],
+        [null, 'Case 2. 5 | (n + 1). Then n = 5b − 1 for some b ∈ Z.\nSo n² + 4 = 25b² − 10b + 5 = 5(5b² − 2b + 1), and 5 | (n² + 4).']))]
 },
 {
-  id: '2c', q: 2, m: 2, ch: 'الفصل 5', name: 'البرهان بالتناقض', kind: 'أثبت بالتناقض',
-  from: 'مثال `5` في سلايدات الفصل `5`، وجابه في ميد `2`', did: 'حوّل `real` لـ `rational`',
+  id: '2c', q: 2, m: 2, ch: 'الفصل 5', name: 'البرهان بالتناقض', kind: 'أثبت بالتناقض', first: 1,
+  from: 'مثال `5` في سلايدات الفصل `5`، وجابه في ميد `2` وفي بديله', did: 'حوّل `real` لـ `rational`',
   idea: 'افرض إن المطلوب غلط، وامشِ لين توصل لشي مستحيل. فالمطلوب صح.',
   how: [
     'أول سطر دايماً: `Assume, to the contrary, that …` وبعدها نفي المطلوب كامل.',
-    'في «ما فيه أصغر» أو «ما فيه أكبر»: خذ `r/2` أو المتوسط، وأثبت إنه من نفس المجموعة وأصغر أو أكبر.',
+    'أصغر موجب أو أكبر سالب: خذ `r/2`. وأكبر موجب: خذ `r + 1`. وأثبت إنه من نفس المجموعة.',
     'في «غير نسبي»: اكتب العدد `a/b` وامشِ.',
     'اختم: `This is a contradiction. Therefore, …`'],
   trap: ['لازم تكتب ليش العدد الجديد من نفس المجموعة (نسبي، موجب).', 'لا تنسَ جملة التناقض في النهاية.'],
@@ -234,7 +276,7 @@ window.BANK = [
       st([null, 'Assume, to the contrary, that there is a largest negative rational number r.'],
         ['`r` سالب، فنصه أقرب للصفر، يعني أكبر.', 'Then r = a/b with a, b ∈ Z and b ≠ 0, so r/2 = a/(2b) is also a negative rational number, and r < r/2 < 0.'],
         [null, 'So r/2 is a negative rational number larger than r. This is a contradiction.\nTherefore, there is no largest negative rational number.'])),
-    H('2c-2', 'نظرية في سلايدات الفصل `5`، وجابها في ميد `2`', 'Prove that √2 is irrational.',
+    T('2c-2', 'نظرية في سلايدات الفصل `5`، وجابها في ميد `2`', 'Prove that √2 is irrational.',
       st(['نسبي يعني كسر مبسّط لآخر شي.', 'Assume, to the contrary, that √2 is rational. Then √2 = a/b, where a, b ∈ Z, b ≠ 0 and a/b is in lowest terms.'],
         ['نربّع الطرفين.', 'So 2 = a²/b², that is, a² = 2b². So a² is even, and hence a is even. Let a = 2c, where c ∈ Z.'],
         ['نعوض ونكرر نفس الفكرة لـ `b`.', 'Then 4c² = 2b², so b² = 2c² is even, and hence b is even.'],
@@ -253,7 +295,28 @@ window.BANK = [
         [null, 'Since a + b + c ∈ Z, n is even. This is a contradiction.'])),
     T('2c-6', 'ميد `2`، السؤال `2`، بالتناقض', 'Prove by contradiction that if n is an even integer, then 5n + 3 is odd.',
       st([null, 'Assume, to the contrary, that n is even and 5n + 3 is even. Then n = 2k and 5n + 3 = 2m, where k, m ∈ Z.'],
-        ['عوّض واعزل العدد.', 'So 10k + 3 = 2m, and 3 = 2m − 10k = 2(m − 5k). Since m − 5k ∈ Z, 3 is even. This is a contradiction.']))]
+        ['عوّض واعزل العدد.', 'So 10k + 3 = 2m, and 3 = 2m − 10k = 2(m − 5k). Since m − 5k ∈ Z, 3 is even. This is a contradiction.'])),
+    H('2c-8', 'سؤاله في البديل، و`real` صارت `rational` مثل ما سوى في النهائي', 'Prove by contradiction that there is no largest positive rational number.',
+      st([null, 'Assume, to the contrary, that there is a largest positive rational number r.'],
+        ['نبي أكبر منه، فنزيد `1`. ولازم تثبت إنه نسبي.', 'Then r = a/b with a, b ∈ N, so r + 1 = (a + b)/b is a positive rational number, and r + 1 > r.'],
+        [null, 'So r + 1 is a positive rational number larger than r. This is a contradiction.\nTherefore, there is no largest positive rational number.'])),
+    T('2c-7', 'بديل ميد `2`، السؤال `4(ii)`', 'Prove that there is no largest positive real number.',
+      st([null, 'Assume, to the contrary, that there is a largest positive real number r.'],
+        ['هنا `r/2` ما ينفع، لأنه أصغر. نزيد `1`.', 'Then r + 1 is a positive real number, and r + 1 > r.'],
+        [null, 'So r + 1 is a positive real number larger than r. This is a contradiction.\nTherefore, there is no largest positive real number.'])),
+    T('2c-10', 'تمرين الخطة `5.21`، أخو `√2` اللي جابها في ميد `2`', 'Prove that √3 is irrational.\n(You may use: for an integer a, 3 | a² if and only if 3 | a.)',
+      st([null, 'Assume, to the contrary, that √3 is rational. Then √3 = a/b, where a, b ∈ Z, b ≠ 0 and a/b is in lowest terms.'],
+        ['نربّع الطرفين.', 'So 3 = a²/b², that is, a² = 3b². So 3 | a², and hence 3 | a. Let a = 3c, where c ∈ Z.'],
+        ['نفس الفكرة لـ `b`.', 'Then 9c² = 3b², so b² = 3c². So 3 | b², and hence 3 | b.'],
+        ['`3` يقسم الاثنين يعني الكسر مو مبسّط.', 'So 3 divides both a and b, and a/b is not in lowest terms. This is a contradiction. Therefore, √3 is irrational.'])),
+    T('2c-9', 'تمرين الخطة `5.18`', 'Prove that the product of an irrational number and a nonzero rational number is irrational.',
+      st(['انتبه للنفي: حاصل الضرب نسبي.', 'Assume, to the contrary, that there are an irrational number x and a nonzero rational number y such that xy = z is rational.'],
+        ['نعزل `x`. والقسمة على `y` مسموحة لأنه مو صفر.', 'Then y = a/b and z = c/d, where a, b, c, d ∈ Z and a, b, d ≠ 0. So x = z/y = (bc)/(ad).'],
+        ['طلع `x` كسر، والفرض إنه غير نسبي.', 'Since bc ∈ Z, ad ∈ Z and ad ≠ 0, x is rational. This is a contradiction. Therefore, xy is irrational.'])),
+    T('2c-11', 'تمرين الخطة `5.33`', 'Let x, y ∈ Z. Prove by contradiction that if 5 ∤ xy, then 5 ∤ x and 5 ∤ y.',
+      st(['الشرط صح والنتيجة غلط. ونفي «و» هو «أو».', 'Assume, to the contrary, that 5 ∤ xy, and that 5 | x or 5 | y.'],
+        ['الحالتين متشابهة، فتكفي وحدة.', 'Without loss of generality, 5 | x. Then x = 5k for some k ∈ Z.'],
+        [null, 'So xy = 5(ky). Since ky ∈ Z, 5 | xy. This is a contradiction.']))]
 },
 {
   id: '2d', q: 2, m: 2, ch: 'الفصل 5', name: 'المثال المضاد', kind: 'انفِ بمثال واحد',
@@ -269,10 +332,10 @@ window.BANK = [
     st(['`n = 1` يعطي `3`، و`n = 2` يعطي `9`: الاثنين يقبلون. و`n = 3` لا.', 'Let n = 3. Then n ∈ {1, 2, 3, 4, 5} and 2n² + 1 = 2 · 9 + 1 = 19.'],
       [null, 'Since 3 ∤ 19, n = 3 is a counterexample, and the statement is false.'])),
   tw: [
-    H('2d-1', 'من قسم `5.1`، نص تمرين `5.4` من ذاكرتي', 'Let n ∈ N. Disprove: If n(n + 1)/2 is odd, then (n + 1)(n + 2)/2 is odd.',
+    H('2d-1', 'تمرين الخطة `5.4`', 'Let n ∈ N. Disprove: If n(n + 1)/2 is odd, then (n + 1)(n + 2)/2 is odd.',
       st(['`n = 1` يعطي `1` و`3`، الاثنين فردي. جرّب `2`.', 'Let n = 2. Then n(n + 1)/2 = 3 is odd, but (n + 1)(n + 2)/2 = 6 is even.'],
         [null, 'So n = 2 is a counterexample, and the statement is false.'])),
-    H('2d-2', 'من قسم `5.1`، نص تمرين `5.2` من ذاكرتي', 'Disprove: If n ∈ {0, 1, 2, 3, 4}, then 2ⁿ + 3ⁿ + n(n − 1)(n − 2) is prime.',
+    H('2d-2', 'تمرين الخطة `5.2`', 'Disprove: If n ∈ {0, 1, 2, 3, 4}, then 2ⁿ + 3ⁿ + n(n − 1)(n − 2) is prime.',
       st(['القيم بالترتيب: `2`، `5`، `13`، `41`، `121`. كلها أولية إلا الأخير.', 'Let n = 4. Then 2⁴ + 3⁴ + 4 · 3 · 2 = 16 + 81 + 24 = 121.'],
         [null, 'Since 121 = 11 · 11 is not prime, n = 4 is a counterexample, and the statement is false.'])),
     T('2d-3', 'ميد `2` لسنة `1447`', 'Disprove: For every odd positive integer n, 3 | (n² − 1).',
@@ -284,14 +347,17 @@ window.BANK = [
     T('2d-5', 'تمرين الخطة `5.5`', 'Disprove: For every two positive integers a and b,\n(a + b)³ = a³ + 2a²b + 2ab + 2ab² + b³.',
       st(['`a = b = 1` يعطي `8` من الطرفين، فما ينفع. خذ قيمتين مختلفة.', 'Let a = 1 and b = 2. Then (a + b)³ = 27, but a³ + 2a²b + 2ab + 2ab² + b³ = 1 + 4 + 4 + 8 + 8 = 25.'],
         [null, 'Since 27 ≠ 25, a = 1, b = 2 is a counterexample, and the statement is false.'])),
-    T('2d-6', 'ميد `2`، السؤال `1`', 'Prove or disprove: If n is an odd integer, then n² − n is odd.',
+    T('2d-6', 'ميد `2`، السؤال `1`، وهو مثال `5.6` في الكتاب', 'Prove or disprove: If n is an odd integer, then n² − n is odd.',
       st(['`n² − n` هو ضرب عددين متتاليين، فهو زوجي دايماً. أي فردي ينفع.', 'The statement is false. Let n = 1, which is odd. Then n² − n = 0 is even.'],
-        [null, 'So n = 1 is a counterexample.']))]
+        [null, 'So n = 1 is a counterexample.'])),
+    T('2d-7', 'مثال `5.5` في الكتاب، اللي قبل مثاله', 'Let n ∈ Z. Disprove: If n² + 3n is even, then n is odd.',
+      st(['`n² + 3n` زوجي دايماً، فأي عدد زوجي يكسرها.', 'Let n = 2. Then n² + 3n = 4 + 6 = 10 is even, but n is not odd.'],
+        [null, 'So n = 2 is a counterexample, and the statement is false.']))]
 },
 /* ============================================================ Q3 */
 {
-  id: '3a', q: 3, m: 3, ch: 'الفصل 6', name: 'استقراء: مجموع', kind: 'أثبت قانون مجموع', five: 1,
-  from: 'تمرين الخطة `6.5`', did: 'نقله بالنص. وفي ميد `2` جاب اللي قبله، `6.4`',
+  id: '3a', q: 3, m: 3, ch: 'الفصل 6', name: 'استقراء: مجموع', kind: 'أثبت قانون مجموع', first: 1,
+  from: 'تمرين الخطة `6.5`', did: 'نقله بالنص. وفي ميد `2` جاب `6.4`، وفي بديله جاب مثال `1` من السلايدات',
   idea: 'تثبت أول حالة، وبعدها تثبت إن كل حالة تجر اللي بعدها. فتمشي على الكل.',
   how: [
     'الأساس `n = 1`: احسب الطرفين بالأرقام.',
@@ -314,7 +380,7 @@ window.BANK = [
         ['وحّد المقامات: `2k + 4 = 2(k + 2)`.', 'k/(2k + 4) + 1/((k + 2)(k + 3)) = (k(k + 3) + 2)/(2(k + 2)(k + 3)) = (k² + 3k + 2)/(2(k + 2)(k + 3)).'],
         ['حلل البسط واختصر `k + 2`.', '= (k + 1)(k + 2)/(2(k + 2)(k + 3)) = (k + 1)/(2(k + 3)) = (k + 1)/(2k + 6).'],
         [null, 'By the Principle of Mathematical Induction, the formula holds for every positive integer n.'])),
-    H('3a-2', 'أخوه: زاد `3` بدل `4`', 'Use mathematical induction to prove that, for every positive integer n,\n1 + 4 + 7 + ⋯ + (3n − 2) = n(3n − 1)/2.',
+    T('3a-2', 'أخوه: زاد `3` بدل `4`', 'Use mathematical induction to prove that, for every positive integer n,\n1 + 4 + 7 + ⋯ + (3n − 2) = n(3n − 1)/2.',
       st([null, 'Base step. For n = 1: 3(1) − 2 = 1 and 1(3 − 1)/2 = 1.'],
         [null, 'Inductive step. Assume that 1 + 4 + ⋯ + (3k − 2) = k(3k − 1)/2 for some positive integer k.'],
         ['الحد الجديد `3(k + 1) − 2 = 3k + 1`.', 'We show that 1 + 4 + ⋯ + (3k + 1) = (k + 1)(3k + 2)/2.'],
@@ -340,10 +406,23 @@ window.BANK = [
         [null, 'Inductive step. Assume that 1² + ⋯ + k² = k(k + 1)(2k + 1)/6 for some positive integer k.'],
         ['المطلوب.', 'We show that 1² + ⋯ + (k + 1)² = (k + 1)(k + 2)(2k + 3)/6.'],
         ['لا تفك الأقواس: خذ `k + 1` عامل مشترك.', 'k(k + 1)(2k + 1)/6 + (k + 1)² = (k + 1)[k(2k + 1) + 6(k + 1)]/6 = (k + 1)(2k² + 7k + 6)/6.'],
-        [null, '= (k + 1)(k + 2)(2k + 3)/6. By the Principle of Mathematical Induction, the formula holds for every positive integer n.']))]
+        [null, '= (k + 1)(k + 2)(2k + 3)/6. By the Principle of Mathematical Induction, the formula holds for every positive integer n.'])),
+    H('3a-8', 'تمرين الخطة `6.11`، اللي بعد `6.5` في الخطة', 'Use mathematical induction to prove that, for every positive integer n,\n1/(3 · 4) + 1/(4 · 5) + ⋯ + 1/((n + 2)(n + 3)) = n/(3n + 9).',
+      st([null, 'Base step. For n = 1: 1/(3 · 4) = 1/12 and 1/(3 + 9) = 1/12.'],
+        [null, 'Inductive step. Assume that 1/(3 · 4) + ⋯ + 1/((k + 2)(k + 3)) = k/(3k + 9) for some positive integer k.'],
+        ['المطلوب.', 'We show that 1/(3 · 4) + ⋯ + 1/((k + 3)(k + 4)) = (k + 1)/(3(k + 1) + 9) = (k + 1)/(3k + 12).'],
+        ['وحّد المقامات: `3k + 9 = 3(k + 3)`.', 'k/(3k + 9) + 1/((k + 3)(k + 4)) = (k(k + 4) + 3)/(3(k + 3)(k + 4)) = (k² + 4k + 3)/(3(k + 3)(k + 4)).'],
+        ['حلل البسط واختصر `k + 3`.', '= (k + 1)(k + 3)/(3(k + 3)(k + 4)) = (k + 1)/(3(k + 4)) = (k + 1)/(3k + 12).'],
+        [null, 'By the Principle of Mathematical Induction, the formula holds for every positive integer n.'])),
+    T('3a-7', 'بديل ميد `2`، السؤال `5`، وهو مثال `1` في سلايدات الفصل `6`', 'Use mathematical induction to prove that, for every positive integer n,\n1 + 2 + 3 + ⋯ + n = n(n + 1)/2.',
+      st(['المجموع عند `n = 1` هو الحد الأول بس.', 'Base step. For n = 1: the left side is 1, and 1(1 + 1)/2 = 1.'],
+        [null, 'Inductive step. Assume that 1 + 2 + ⋯ + k = k(k + 1)/2 for some positive integer k.'],
+        ['المطلوب.', 'We show that 1 + 2 + ⋯ + (k + 1) = (k + 1)(k + 2)/2.'],
+        ['الحد الجديد `k + 1`، وهو عامل مشترك.', '1 + 2 + ⋯ + k + (k + 1) = k(k + 1)/2 + (k + 1) = (k(k + 1) + 2(k + 1))/2 = (k + 1)(k + 2)/2.'],
+        [null, 'By the Principle of Mathematical Induction, the formula holds for every positive integer n.']))]
 },
 {
-  id: '3b', q: 3, m: 3, ch: 'الفصل 6', name: 'استقراء: قسمة ومتباينة', kind: 'أثبت لكل `n`', five: 1,
+  id: '3b', q: 3, m: 3, ch: 'الفصل 6', name: 'استقراء: قسمة ومتباينة', kind: 'أثبت لكل `n`', first: 1,
   from: 'مثال `9` في سلايدات الفصل `6`', did: 'نفس السؤال، وطلب الاستقراء بدل طريقة السلايد',
   idea: 'نفس الاستقراء، والشغل كله إنك تطلّع حالة `k` من داخل حالة `k + 1`.',
   how: [
@@ -388,11 +467,33 @@ window.BANK = [
       st(['حالتين أساس، لأن القاعدة ترجع لاثنين قبلها.', 'Base step. a₁ = 1 = 1² and a₂ = 4 = 2².'],
         ['الفرض القوي: كل اللي قبل، مو `k` بس.', 'Inductive step. Let k ≥ 2 and assume that aᵢ = i² for every integer i with 1 ≤ i ≤ k.'],
         ['نستعمل الفرض لـ `k` و`k − 1`.', 'Since k + 1 ≥ 3, aₖ₊₁ = 2aₖ − aₖ₋₁ + 2 = 2k² − (k − 1)² + 2 = k² + 2k + 1 = (k + 1)².'],
-        [null, 'By the Strong Principle of Mathematical Induction, aₙ = n² for every n ∈ N.']))]
+        [null, 'By the Strong Principle of Mathematical Induction, aₙ = n² for every n ∈ N.'])),
+    T('3b-7', 'تمرين الخطة `6.22`، متباينة', 'Prove that 3ⁿ > n² for every positive integer n.',
+      st(['الخطوة تحت تحتاج `k ≥ 2`، فنتأكد من `1` و`2` بأيدينا.', 'Base step. For n = 1: 3 > 1. For n = 2: 9 > 4.'],
+        [null, 'Inductive step. Assume that 3ᵏ > k² for some integer k ≥ 2.'],
+        ['المطلوب `(k + 1)² = k² + 2k + 1`. و`k ≥ 2` تعطي `k² ≥ 2k` و`k² ≥ 4`.', '3ᵏ⁺¹ = 3 · 3ᵏ > 3k² = k² + k² + k² ≥ k² + 2k + 4 > k² + 2k + 1 = (k + 1)².'],
+        [null, 'So 3ᵏ⁺¹ > (k + 1)². By the Principle of Mathematical Induction, 3ⁿ > n² for every positive integer n.'])),
+    T('3b-8', 'تمرين الخطة `6.16`، قسمة بأساسين', 'Prove that 7 | (3⁴ⁿ⁺¹ − 5²ⁿ⁻¹) for every positive integer n.',
+      st([null, 'Base step. For n = 1: 3⁵ − 5 = 243 − 5 = 238 = 7 · 34, so 7 | 238.'],
+        ['نعزل القوة الأولى عشان نعوض فيها.', 'Inductive step. Assume that 7 | (3⁴ᵏ⁺¹ − 5²ᵏ⁻¹) for some positive integer k. Then 3⁴ᵏ⁺¹ − 5²ᵏ⁻¹ = 7m for some m ∈ Z, so 3⁴ᵏ⁺¹ = 7m + 5²ᵏ⁻¹.'],
+        ['`3⁴ = 81` و`5² = 25`، والفرق `56 = 7 · 8`.', '3⁴ᵏ⁺⁵ − 5²ᵏ⁺¹ = 81 · 3⁴ᵏ⁺¹ − 25 · 5²ᵏ⁻¹ = 81(7m + 5²ᵏ⁻¹) − 25 · 5²ᵏ⁻¹ = 7 · 81m + 56 · 5²ᵏ⁻¹ = 7(81m + 8 · 5²ᵏ⁻¹).'],
+        [null, 'Since 81m + 8 · 5²ᵏ⁻¹ ∈ Z, 7 | (3⁴ᵏ⁺⁵ − 5²ᵏ⁺¹). By the Principle of Mathematical Induction, 7 | (3⁴ⁿ⁺¹ − 5²ⁿ⁻¹) for every positive integer n.'])),
+    T('3b-9', 'تمرين الخطة `6.33`، متتابعة', 'A sequence is defined by a₁ = 1 and aₙ = 2aₙ₋₁ for n ≥ 2.\nConjecture a formula for aₙ and prove that it is correct.',
+      st(['احسب أول أربع حدود وخمّن القانون.', 'a₁ = 1, a₂ = 2, a₃ = 4 and a₄ = 8. So we conjecture that aₙ = 2ⁿ⁻¹ for every n ∈ N.'],
+        [null, 'Base step. For n = 1: a₁ = 1 = 2⁰.'],
+        ['القاعدة ترجع لحد واحد قبلها، فالاستقراء العادي يكفي.', 'Inductive step. Assume that aₖ = 2ᵏ⁻¹ for some positive integer k.'],
+        ['وهذا هو القانون عند `n = k + 1`.', 'Since k + 1 ≥ 2, aₖ₊₁ = 2aₖ = 2 · 2ᵏ⁻¹ = 2ᵏ.'],
+        [null, 'By the Principle of Mathematical Induction, aₙ = 2ⁿ⁻¹ for every n ∈ N.'])),
+    T('3b-10', 'تمرين الخطة `6.27`، مجموع ومتباينة', 'Prove that 1 + 1/4 + 1/9 + ⋯ + 1/n² ≤ 2 − 1/n for every positive integer n.',
+      st([null, 'Base step. For n = 1: the left side is 1, and 2 − 1/1 = 1.'],
+        [null, 'Inductive step. Assume that 1 + 1/4 + ⋯ + 1/k² ≤ 2 − 1/k for some positive integer k.'],
+        ['زد الحد الجديد على الطرفين. و`(k + 1)² > k(k + 1)`، فمقلوبه أصغر.', '1 + 1/4 + ⋯ + 1/k² + 1/(k + 1)² ≤ 2 − 1/k + 1/(k + 1)² < 2 − 1/k + 1/(k(k + 1)).'],
+        ['لأن `1/(k(k + 1)) = 1/k − 1/(k + 1)`.', 'And 2 − 1/k + 1/(k(k + 1)) = 2 − 1/k + 1/k − 1/(k + 1) = 2 − 1/(k + 1).'],
+        [null, 'So the inequality holds for k + 1. By the Principle of Mathematical Induction, it holds for every positive integer n.']))]
 },
 /* ============================================================ Q4 */
 {
-  id: '4a', q: 4, m: 4, ch: 'الفصل 9', name: 'علاقة تكافؤ وصنف', kind: 'برهان `3` درجات، والصنف درجة', five: 1,
+  id: '4a', q: 4, m: 4, ch: 'الفصل 9', name: 'علاقة تكافؤ وصنف', kind: 'برهان `3` درجات، والصنف درجة', first: 1,
   from: 'تمرين الخطة `9.51`', did: 'نقله بالنص، وطلب صنف واحد بدل الكل',
   idea: 'ثلاث خواص، كل وحدة سطرين: حوّل العلاقة لمساواة، ووصّل لمضاعف `n`.',
   how: [
@@ -512,7 +613,7 @@ window.BANK = [
 },
 /* ============================================================ Q5 */
 {
-  id: '5a', q: 5, m: 3, ch: 'الفصل 10', name: 'دالة كسرية: تقابل ومعكوس', kind: 'أثبت إنها `bijective` وأوجد `f⁻¹`', five: 1,
+  id: '5a', q: 5, m: 3, ch: 'الفصل 10', name: 'دالة كسرية: تقابل ومعكوس', kind: 'أثبت إنها `bijective` وأوجد `f⁻¹`', first: 1,
   from: 'تمرين الخطة `11.6(a)`', did: 'نقله، وزاد «أوجد المعكوس»',
   idea: 'متباينة: من `f(a) = f(b)` توصل `a = b`. شاملة: تحل `y = f(x)` لـ `x`. ونفس الحل هو المعكوس.',
   how: [
@@ -654,7 +755,7 @@ window.BANK = [
 },
 /* ============================================================ Q6 */
 {
-  id: '6', q: 6, m: 4, ch: 'الفصل 15', name: 'عملية `∗` كاملة', kind: 'تجميع، إبدال، محايد، نظير، زمرة', five: 1,
+  id: '6', q: 6, m: 4, ch: 'الفصل 15', name: 'عملية `∗` كاملة', kind: 'تجميع، إبدال، محايد، نظير، زمرة', first: 1,
   from: 'مثال `3` في سلايدات الفصل `15`: `a + b − 1`', did: 'غيّر `−1` لـ `+3`',
   idea: '`∗` قاعدة جديدة للجمع. تفحص خمس أشياء بالتعويض: النتيجة من نفس المجموعة، والتجميع، والإبدال، والمحايد، والنظير.',
   how: [
@@ -705,6 +806,77 @@ window.BANK = [
 }
 ];
 
+/* the two types he used in the make-up midterm and not in the final: same fields as a slot, outside the 40 marks */
+window.MORE = [
+{
+  id: 'p', at: 'بديل ميد `2`، السؤال `1(ii)`', m: 4, ch: 'الفصل 1', name: 'مجموعة القوى والضرب', kind: 'اكتب كل العناصر',
+  from: 'مثال `9` ومثال `22` في سلايدات الفصل `1`', did: 'بدّل `∅` بـ `0`، وطلب الضرب بعدها',
+  idea: '`P(A)` فيها كل المجموعات الجزئية من `A`، من `∅` إلى `A` نفسها. و`A × B` فيها كل زوج: الأول من `A` والثاني من `B`.',
+  how: [
+    'إذا `A` فيها `n` عنصر، فـ `P(A)` فيها `2ⁿ`. احسب العدد أول عشان ما تنسى شي.',
+    'اكتبها بالترتيب: `∅`، ثم كل عنصر لحاله داخل قوس، ثم كل عنصرين، وآخرها `A`.',
+    'العنصر ياخذ قوس جديد مهما كان شكله: `0` يصير `{0}`، و`{0}` يصير `{{0}}`.',
+    'في الضرب ثبّت أول عنصر من `A` ومشّه على كل عناصر الثانية، وبعده العنصر اللي بعده.',
+    'تأكد من العدد: `|A × B| = |A| · |B|`.'],
+  trap: ['لا تنسَ `∅` و`A` نفسها.', '`{0}` غير `{{0}}`: الأولى عنصرها `0`، والثانية عنصرها `{0}`.', 'الزوج ينكتب بقوس `( , )`، وترتيبه يفرق.'],
+  orig: T('p-0', '', 'Let A = {0, {0}}. Find:\n(a) P(A)   (b) A × P(A)',
+    st(['عنصرين، `0` و`{0}`، يعني `2² = 4`.', '(a) P(A) = {∅, {0}, {{0}}, {0, {0}}}'],
+      ['`2 · 4 = 8` أزواج: `0` مع الأربع، وبعده `{0}` مع الأربع.', '(b) A × P(A) = {(0, ∅), (0, {0}), (0, {{0}}), (0, {0, {0}}),\n({0}, ∅), ({0}, {0}), ({0}, {{0}}), ({0}, {0, {0}})}'])),
+  tw: [
+    H('p-1', 'مثال `9` في سلايدات الفصل `1`، ومعه الضرب', 'Let A = {∅, {∅}}. Find:\n(a) P(A)   (b) A × P(A)',
+      st(['العنصرين هنا `∅` و`{∅}`. فـ `∅` تطلع مرتين: مرة مجموعة جزئية، ومرة داخل القوس.', '(a) P(A) = {∅, {∅}, {{∅}}, {∅, {∅}}}'],
+        [null, '(b) A × P(A) = {(∅, ∅), (∅, {∅}), (∅, {{∅}}), (∅, {∅, {∅}}),\n({∅}, ∅), ({∅}, {∅}), ({∅}, {{∅}}), ({∅}, {∅, {∅}})}'])),
+    H('p-2', 'غيّرت العناصر وقلبت الضرب', 'Let A = {1, {1, 2}}. Find:\n(a) P(A)   (b) P(A) × A',
+      st(['عنصرين بس: `1` و`{1, 2}`. الـ `2` لحاله مو عنصر.', '(a) P(A) = {∅, {1}, {{1, 2}}, {1, {1, 2}}}'],
+        ['الأول الحين من `P(A)`، والثاني من `A`.', '(b) P(A) × A = {(∅, 1), (∅, {1, 2}), ({1}, 1), ({1}, {1, 2}),\n({{1, 2}}, 1), ({{1, 2}}, {1, 2}), ({1, {1, 2}}, 1), ({1, {1, 2}}, {1, 2})}'])),
+    T('p-3', 'مثال `8` في سلايدات الفصل `1`: ثلاث عناصر', 'Let A = {1, 2, 3}. Find P(A) and |P(A)|.',
+      st(['`∅`، ثم واحد واحد، ثم اثنين اثنين، ثم الكل.', 'P(A) = {∅, {1}, {2}, {3}, {1, 2}, {1, 3}, {2, 3}, {1, 2, 3}}'],
+        [null, '|P(A)| = 2³ = 8.'])),
+    T('p-4', 'بديل ميد `1` لسنة `1447`', 'Let A = {1} and B = {3}. Find A × B and P(A × B).',
+      st(['زوج واحد.', 'A × B = {(1, 3)}'],
+        ['مجموعة فيها عنصر واحد لها مجموعتين جزئية. والعنصر هنا هو الزوج كامل.', 'P(A × B) = {∅, {(1, 3)}}'])),
+    T('p-5', 'مثال `22` في سلايدات الفصل `1`', 'Let A = {x, y} and B = {1, 2, 3}. Find A × B and B × A. Are they equal?',
+      st([null, 'A × B = {(x, 1), (x, 2), (x, 3), (y, 1), (y, 2), (y, 3)}'],
+        [null, 'B × A = {(1, x), (1, y), (2, x), (2, y), (3, x), (3, y)}'],
+        ['زوج واحد موجود هنا وما هو هناك يكفي.', 'No. For example, (x, 1) ∈ A × B, but (x, 1) ∉ B × A.']))]
+},
+{
+  id: 't', at: 'بديل ميد `2`، السؤال `3`', m: 2, ch: 'الفصل 1', name: 'التجزئة: `partition`', kind: 'أعط مثال، أو احكم وعلّل',
+  from: 'نهائي `1447`، السؤال `2.4`: تجزئة `R` لثلاث', did: 'بدل ما يعطيك التجزئة ويسألك عنها، طلبها منك',
+  idea: 'التجزئة تقسيم كامل: كل عنصر يطيح في مجموعة وحدة بالضبط، وما فيه مجموعة فاضية.',
+  how: [
+    'اختر وين تقص. أسهل تقسيم: السالب، والصفر لحاله، والموجب.',
+    'نقطة القص تدخل في مجموعة وحدة بس. فإذا أغلقت القوس من جهة، افتحه من الثانية.',
+    'اكتب السبب بثلاث أشياء: مو فاضية، وما بينها مشترك، واتحادها الكل.',
+    'إذا السؤال «هل هي تجزئة؟» يكفيك شرط واحد مكسور عشان تقول لا.'],
+  trap: ['`{(−∞, 0], [0, ∞)}` مو تجزئة: `0` في الثنتين.', '`{(−∞, 0), (0, ∞)}` مو تجزئة لـ `R`: `0` ضايع.', '`∅` ما تكون وحدة من المجموعات.'],
+  orig: T('t-0', '', 'Give an example of a partition of R into three subsets.',
+    st(['السالب، والصفر، والموجب.', 'P = {(−∞, 0), {0}, (0, ∞)}'],
+      ['ما طلب السبب، بس سطر واحد يحمي الدرجة.', 'Each set is nonempty, every two different sets are disjoint, and (−∞, 0) ∪ {0} ∪ (0, ∞) = R.\nSo P is a partition of R.'])),
+  tw: [
+    H('t-1', 'سؤاله في البديل، و`R` صارت `Q`', 'Give an example of a partition of Q into three subsets.',
+      st(['نفس التقسيم، بس العناصر نسبية. فلا تكتب فترات: الفترة فيها أعداد غير نسبية.', 'Let A = {x ∈ Q : x < 0}, B = {0} and C = {x ∈ Q : x > 0}. Then P = {A, B, C}.'],
+        [null, 'Each set is nonempty, every two different sets are disjoint, and A ∪ B ∪ C = Q. So P is a partition of Q.'])),
+    H('x1', 'نهائي `1447`، ومثال `20` في سلايدات الفصل `1`', '(i) Is P = {(−∞, −1), [−1, 1], (1, ∞)} a partition of R? Explain.\n(ii) Let A = {1, 2, 3, 4, 5, 6}. Which of these are partitions of A?\nS₁ = {{1, 3, 6}, {2, 4}, {5}}, S₂ = {{1, 2, 3}, {4}, ∅, {5, 6}},\nS₃ = {{1, 2}, {3, 4, 5}, {5, 6}}, S₄ = {{1, 4}, {3, 5}, {2}}',
+      st(['ثلاث شروط: ولا وحدة فاضية، وما بينهم مشترك، واتحادهم الكل.', '(i) Yes. Each set is nonempty, every two different sets are disjoint, and their union is R.'],
+        [null, '(ii) S₁ is a partition of A.'],
+        ['كل وحدة تكسر شرط.', 'S₂ is not: ∅ ∈ S₂. S₃ is not: 5 belongs to two of the sets. S₄ is not: 6 belongs to none of the sets.'])),
+    T('t-2', 'و`R` صارت `Z`، والثلاث غير منتهية', 'Give an example of a partition of Z into three infinite subsets.',
+      st(['`{0}` منتهية، فما تنفع هنا. خذ باقي القسمة على `3`.', 'Let A = {3k : k ∈ Z}, B = {3k + 1 : k ∈ Z} and C = {3k + 2 : k ∈ Z}. Then P = {A, B, C}.'],
+        ['كل عدد له باقي واحد: `0` أو `1` أو `2`.', 'Every integer is in exactly one of A, B and C, and each of them is infinite. So P is a partition of Z.'])),
+    T('t-3', 'مثال `21` في سلايدات الفصل `1`', 'Let A = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}. Give an example of a partition S of A such that |S| = 5.',
+      st(['`|S| = 5` يعني خمس مجموعات، مو خمس عناصر في كل وحدة.', 'S = {{1, 2}, {3, 4}, {5, 6}, {7, 8, 9}, {10, 11, 12}}'],
+        [null, 'S has five sets. Each of them is nonempty, every two different sets are disjoint, and their union is A.'])),
+    T('t-4', 'سؤال نهائي `1447`، وغيّرت الأقواس', 'Is P = {(−∞, 0], [0, 1), [1, ∞)} a partition of R? Explain.',
+      st(['شف نقط القص: `0` مغلق من الجهتين.', 'No. 0 ∈ (−∞, 0] and 0 ∈ [0, 1), so these two different sets are not disjoint.'])),
+    T('t-5', 'ميد `1` لسنة `1447` وبديله', 'Let Z⁺ be the set of positive integers and Z⁻ the set of negative integers. Show that these are partitions of Z:\n(i) {Z⁺, Z⁻, {0}}   (ii) {Z}',
+      st([null, '(i) 1 ∈ Z⁺, −1 ∈ Z⁻ and 0 ∈ {0}, so each set is nonempty.'],
+        [null, 'No integer is both positive and negative, and 0 is neither, so every two different sets are disjoint.'],
+        [null, 'Every integer is positive, negative or 0, so Z⁺ ∪ Z⁻ ∪ {0} = Z.'],
+        ['مجموعة وحدة، فما فيه ثنتين مختلفة تقارنها.', '(ii) Z is nonempty, there are no two different sets to compare, and the union is Z.']))]
+}
+];
+
 /* the eight combinations of reflexive, symmetric, transitive on {1, 2, 3}; I = the diagonal */
 window.RELS = [
   ['نعم', 'نعم', 'نعم', '{(1,1), (2,2), (3,3)}', ''],
@@ -717,23 +889,15 @@ window.RELS = [
   ['لا', 'لا', 'لا', '{(1,2), (2,3)}', 'ناقص `(1,1)` و`(2,1)` و`(1,3)`']
 ];
 
-/* question types the paper did not use this time, but the 1447 papers or the slides did: a safety net, after the 18 slots */
+/* question types that are not in the final or in the make-up midterm, but are in the 1447 papers or the slides: a safety net */
 window.EXTRA = [
 {
-  id: 'x10', name: 'نفس العبارة بثلاث طرق', m: '6', from: 'ميد `2`، السؤال `2`، وقسم `5.3`',
+  id: 'x10', name: 'نفس العبارة بثلاث طرق', m: '6', from: 'تمرين الخطة `5.36`، ومنه ميد `2`، السؤال `2`',
   why: 'جابها هو نفسه في الميد بـ `6` درجات. والنهائي أخذ منها طريقتين في السؤال `2(a)`، فممكن ترجع كاملة.',
-  q: 'Prove that if n is an odd integer, then 3n + 7 is even, using:\n(i) a direct proof   (ii) a proof by contrapositive   (iii) a proof by contradiction',
-  sol: [st(['**مباشر:** نبدأ من الشرط ونعوض.', '(i) Assume that n is odd. Then n = 2k + 1 for some k ∈ Z.\nSo 3n + 7 = 6k + 10 = 2(3k + 5). Since 3k + 5 ∈ Z, 3n + 7 is even.'],
-    ['**عكس النقيض:** نبدأ من نفي النتيجة، ونوصل إن `n` زوجي. نعزل `n` بطرح `2n + 7`.', '(ii) Assume that 3n + 7 is odd. Then 3n + 7 = 2k + 1 for some k ∈ Z.\nSo n = (3n + 7) − (2n + 7) = 2k + 1 − 2n − 7 = 2(k − n − 3). Since k − n − 3 ∈ Z, n is even.'],
-    ['**تناقض:** نفرض الشرط ونفي النتيجة مع بعض.', '(iii) Assume, to the contrary, that n is odd and 3n + 7 is odd. Then n = 2a + 1 and 3n + 7 = 2b + 1, where a, b ∈ Z.\nSo 6a + 10 = 2b + 1, and 1 = 6a + 10 − 2b = 2(3a + 5 − b). Since 3a + 5 − b ∈ Z, 1 is even. This is a contradiction.'])]
-},
-{
-  id: 'x1', name: 'هل هي `partition`؟', m: '2', from: 'نهائي `1447`، ومثال `20` في سلايدات الفصل `1`',
-  why: 'أقرب نوع يرجع من أوراق `1447`: قصير، وجا في النهائي وفي ميد `1`.',
-  q: '(i) Is P = {(−∞, −1), [−1, 1], (1, ∞)} a partition of R? Explain.\n(ii) Let A = {1, 2, 3, 4, 5, 6}. Which of these are partitions of A?\nS₁ = {{1, 3, 6}, {2, 4}, {5}}, S₂ = {{1, 2, 3}, {4}, ∅, {5, 6}},\nS₃ = {{1, 2}, {3, 4, 5}, {5, 6}}, S₄ = {{1, 4}, {3, 5}, {2}}',
-  sol: [st(['ثلاث شروط: ولا وحدة فاضية، وما بينهم مشترك، واتحادهم الكل.', '(i) Yes. Each set is nonempty, every two different sets are disjoint, and their union is R.'],
-    [null, '(ii) S₁ is a partition of A.'],
-    ['كل وحدة تكسر شرط.', 'S₂ is not: ∅ ∈ S₂. S₃ is not: 5 belongs to two of the sets. S₄ is not: 6 belongs to none of the sets.'])]
+  q: 'Prove that if n is an odd integer, then 7n − 5 is even by\n(i) a direct proof   (ii) a proof by contrapositive   (iii) a proof by contradiction',
+  sol: [st(['**مباشر:** نبدأ من الشرط ونعوض.', '(i) Assume that n is odd. Then n = 2k + 1 for some k ∈ Z.\nSo 7n − 5 = 14k + 2 = 2(7k + 1). Since 7k + 1 ∈ Z, 7n − 5 is even.'],
+    ['**عكس النقيض:** نبدأ من نفي النتيجة، ونوصل إن `n` زوجي. نعزل `n` بطرح `6n − 5`.', '(ii) Assume that 7n − 5 is odd. Then 7n − 5 = 2k + 1 for some k ∈ Z.\nSo n = (7n − 5) − (6n − 5) = 2k + 1 − 6n + 5 = 2(k − 3n + 3). Since k − 3n + 3 ∈ Z, n is even.'],
+    ['**تناقض:** نفرض الشرط ونفي النتيجة مع بعض.', '(iii) Assume, to the contrary, that n is odd and 7n − 5 is odd. Then n = 2a + 1 and 7n − 5 = 2b + 1, where a, b ∈ Z.\nSo 14a + 2 = 2b + 1, and 1 = 14a + 2 − 2b = 2(7a + 1 − b). Since 7a + 1 − b ∈ Z, 1 is even. This is a contradiction.'])]
 },
 {
   id: 'x2', name: 'برهان بالحالات', m: '3', from: 'نهائي `1447`، ومثال `9` في سلايدات الفصل `3`',
@@ -751,7 +915,7 @@ window.EXTRA = [
 },
 {
   id: 'x4', name: 'نهاية بالتعريف', m: '5', from: 'نهائي `1447`، وسلايدات الفصل `14`: مثال `1` و`8` و`10`',
-  why: 'كان عليها `5` درجات في `1447`، وهي في الخطة، وما جات في ورقته. فهي أكبر شي ممكن يفاجئك.',
+  why: 'كان عليها `5` درجات في `1447`، وهي في الخطة، وما جات في أوراقه الثلاث. فهي أكبر شي ممكن يفاجئك.',
   q: 'Use the definition of the limit to prove:\n(i) 1/n → 0 as n → ∞   (ii) lim (3x − 7) = 5 as x → 4   (iii) lim x² = 4 as x → 2',
   sol: [st(['`N` يطلع من `1/n < ε`، يعني `n > 1/ε`.', '(i) Let ε > 0. Choose N = ⌈1/ε⌉ and let n > N. Then n > 1/ε, so |1/n − 0| = 1/n < ε.'],
     ['`|(3x − 7) − 5| = 3|x − 4|`، فـ `δ = ε/3`.', '(ii) Let ε > 0. Choose δ = ε/3. If 0 < |x − 4| < δ, then |(3x − 7) − 5| = |3x − 12| = 3|x − 4| < 3 · ε/3 = ε.'],
@@ -775,7 +939,7 @@ window.EXTRA = [
 },
 {
   id: 'x7', name: 'تساوي مجموعتين', m: '4', from: 'ميد `2` لسنة `1447`، قسم `4.6`',
-  why: 'جا في ميد `1447` وما استعمله لا في ميده ولا في النهائي.',
+  why: 'جا في ميد `1447` وما استعمله في أوراقه الثلاث.',
   q: 'For sets A, B and C, prove that A × (B ∪ C) = (A × B) ∪ (A × C).',
   sol: [st(['احتواءين. نبدأ بزوج من اليسار.', '(⊆) Let (x, y) ∈ A × (B ∪ C). Then x ∈ A, and y ∈ B or y ∈ C.\nIf y ∈ B, then (x, y) ∈ A × B. If y ∈ C, then (x, y) ∈ A × C. So (x, y) ∈ (A × B) ∪ (A × C).'],
     ['والعكس.', '(⊇) Let (x, y) ∈ (A × B) ∪ (A × C). Then (x, y) ∈ A × B or (x, y) ∈ A × C.\nIn both cases x ∈ A, and y ∈ B or y ∈ C, so y ∈ B ∪ C. So (x, y) ∈ A × (B ∪ C).'])]
@@ -823,12 +987,54 @@ window.PROF = {
     ['6', 4, 'سلايدات الفصل `15`، مثال `3`', '`−1` صارت `+3`', 'c']
   ],
   mid: [
-    ['1.1', 3, 'سلايدات الفصل `5`، مثال `13` و`15`، وميد `1447`', 'عبارة جديدة: `n` فردي يعطي `n² − n` فردي', 'k'],
+    ['1.1', 3, 'مثال `5.6` في الكتاب', 'بالنص', 'v'],
     ['1.2', 3, 'سلايدات الفصل `5`، مثال `5`، وميد `1447`', 'بالنص', 'v'],
     ['1.3', 4, 'سلايدات الفصل `5`، نظرية `√2`', 'بالنص', 'v'],
     ['1.4', 4, 'تمرين الخطة `6.4`', 'بالنص', 'v'],
-    ['2', 6, 'قسم `5.3`: نفس العبارة بثلاث طرق', 'العبارة `5n + 3`', 'c'],
+    ['2', 6, 'تمرين الخطة `5.36`: ثلاث طرق', '`7n − 5` صارت `5n + 3`', 'c'],
     ['3', 5, 'سلايدات الفصل `6`، مثال `6`، وميد `1447`', 'بالنص، وزاد «أوجد `a₃` و`a₄`»', 'v']
+  ],
+  /* the make-up midterm, 2 Dec 2026 */
+  alt: [
+    ['1(i)', 2, 'سلايدات الفصل `1`، مثال `6`', 'حط `A ∈ B` في مجموعة و`A ⊆ C` في مجموعة ثانية', 'c'],
+    ['1(ii)(a)', 2, 'سلايدات الفصل `1`، مثال `9`', '`∅` صارت `0`', 'c'],
+    ['1(ii)(b)', 2, 'سلايدات الفصل `1`، مثال `22`', 'ضرب المجموعة في `P(A)`', 'k'],
+    ['2', 4, 'سلايدات الفصل `1`، مثال `19`', '`[−1/n, 1/n]` صارت `(−1/n, 1/n)`', 'c'],
+    ['3', 2, 'نهائي `1447`، السؤال `2.4`', 'بدل «هل هي تجزئة؟» قال «أعط مثال»، مثل مثال `21` في السلايدات', 'c'],
+    ['4(i)', 3, 'سلايدات الفصل `3`، مثال `6`', '`5x − 7` صارت `3n + 1`', 'c'],
+    ['4(ii)', 3, 'سلايدات الفصل `5`، مثال `5`', '`smallest` صارت `largest`', 'c'],
+    ['4(iii)(a)', 2, 'سلايدات الفصل `2`، مثال `7`', '`x² = 3` صارت `x² = 4`', 'c'],
+    ['4(iii)(b)', 2, 'سلايدات الفصل `2`، مثال `9`', 'نفي `∨`، بمتباينتين بدل مجموعتين', 'k'],
+    ['5', 3, 'سلايدات الفصل `6`، مثال `1`', 'بالنص', 'v']
+  ],
+  /* the types he came back to: name, slot, what he asked in the midterm, its make-up and the final */
+  same: [
+    ['ما فيه أصغر أو أكبر', '2c', 'smallest positive real', 'largest positive real', 'smallest positive rational'],
+    ['مجموع بالاستقراء', '3a', '1 + 3 + ⋯ + (2n − 1)', '1 + 2 + ⋯ + n', '1 + 5 + ⋯ + (4n − 3)'],
+    ['زوجي وفردي', '2a', '5n + 3', '3n + 1', '7x + 4'],
+    ['العنصر والمجموعة الجزئية', '1a', '', 'A ∈ B, A ⊆ C', '{∅, {1}, {1, 2}}'],
+    ['اتحاد وتقاطع عائلة', '1d', '', '(−1/n, 1/n)', '[−1/n, 2 + 1/n]'],
+    ['نفي الأسوار', '1c', '', 'x² = 4', '|x| < δ ⇒ x² < ε']
   ]
 };
+
+/* a second practice paper, 40 marks: his types in a new order and with new marks, the way his make-up midterm was laid out.
+   [question, part, marks, the questions to draw from]. A part is (a), (b) where its questions have their own (i), (ii) */
+window.FORM2 = [
+  [1, 'i', 2, ['1a-8', '1a-7', '1a-6']],
+  [1, 'ii', 4, ['p-1', 'p-2']],
+  [2, '', 3, ['1d-5', '1d-2', '1d-3', '1d-4', '1d-1']],
+  [3, '', 2, ['t-1', 't-2', 't-4']],
+  [4, 'i', 3, ['2a-7', '2a-10', '2a-9', '2a-6', '2a-8']],
+  [4, 'ii', 3, ['2c-1', '2c-8', '2c-7']],
+  [4, 'iii', 2, ['1c-7', '1c-6', '1c-4', '1c-5']],
+  [5, '', 3, ['3a-1', '3a-8', '3a-2', '3b-1', '3b-2', '3b-4', '3b-7']],
+  [6, 'a', 4, ['4a-1', '4a-2', '4a-3', '4a-4', '4a-7']],
+  [6, 'b', 2, ['4b-1', '4b-2', '4b-3', '4b-5', '4c-1', '4c-2']],
+  [7, 'i', 3, ['5a-1', '5a-2', '5a-3', '5a-4']],
+  [7, 'ii', 2, ['5b-1', '5b-2', '5b-3']],
+  [8, 'a', 1.5, ['5c-1', '5c-2', '5c-3', '5c-4']],
+  [8, 'b', 1.5, ['5d-1', '5d-2', '5d-3', '5d-4']],
+  [9, '', 4, ['6-1', '6-2', '6-3', '6-4']]
+];
 }
