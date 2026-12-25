@@ -221,7 +221,7 @@ details > :not(summary) { margin-inline: 14px; }
   .wrap, .in { padding-inline: 16px; }
   .card { padding: 12px 14px 14px; }
   .scroll th, .scroll td { padding: 4px 7px; }
-  .scroll .truth th, .scroll .truth td { padding: 4px 5px; }
+  .scroll .truth th, .scroll .truth td { padding: 4px; }
   .truth { font-size: .86rem; }
   .need li { grid-template-columns: 5.4em 1fr 5.6em; }
 }

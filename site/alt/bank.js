@@ -1,7 +1,7 @@
 'use strict';
 {
 /* Question bank for the make-up final. BANK: one entry per slot of the 1448 final (18 slots, 40 marks). MORE: two types he
-   used in the make-up midterm and not in the final, with the same fields. EXTRA: a safety net, one question each.
+   used in the make-up midterm and not in the final, with the same fields. EXTRA: a safety net, one question each (sl: only in the slides).
    Every slot: the original question with a full answer, a short recipe, and "twins": questions of the same kind made the
    way the paper was made (same source, or one change). analysis/final/prof_1448_checks.py checks every answer by id.
    Text rules: Arabic strings wrap every number, Latin letter and math symbol in backticks; English lives in q and in the
@@ -62,7 +62,12 @@ window.BANK = [
     T('1a-7', 'أخو سؤاله في البديل', 'Give examples of three sets A, B and C such that A ∈ B, B ∈ C and A ∉ C.',
       st(['كل وحدة داخل قوس جديد.', 'Let A = {1}, B = {{1}} and C = {{{1}}}.'],
         [null, 'A ∈ B, since {1} is the element of B. Also B ∈ C, since {{1}} is the element of C.'],
-        ['عنصر `C` الوحيد هو `{{1}}`، مو `{1}`.', 'A ∉ C, since the only element of C is {{1}}, and {1} ≠ {{1}}.']))]
+        ['عنصر `C` الوحيد هو `{{1}}`، مو `{1}`.', 'A ∉ C, since the only element of C is {{1}}, and {1} ≠ {{1}}.'])),
+    T('1a-9', 'مثال `5` في سلايدات الفصل `1`، أربع من مجموعاته', 'In which of the following sets is −2 an element? Explain.\nS₁ = {−1, −2, {−1}, {−2}, {−1, −2}}\nS₂ = {x ∈ N : −x ∈ N}\nS₃ = {x ∈ Z : |x| = −x}\nS₄ = {{−1, −2}, {−2, −3}, {−1, −3}}',
+      st(['مكتوب بين العناصر بدون قوس.', 'S₁: Yes. −2 is one of the elements listed in S₁.'],
+        ['`N` ما فيها سالب.', 'S₂: No. −2 ∉ N, so −2 ∉ S₂.'],
+        ['عوّض في الشرط: `|−2| = 2`، و`−(−2) = 2`.', 'S₃: Yes. |−2| = 2 = −(−2).'],
+        ['كل عنصر فيها مجموعة، مو عدد.', 'S₄: No. Every element of S₄ is a set of two numbers, and −2 is not a set.']))]
 },
 {
   id: '1b', q: 1, m: 2, ch: 'الفصل 2', name: 'جدول الصدق', kind: 'صنّف عبارة بجدول صدق',
@@ -95,7 +100,10 @@ window.BANK = [
       st(['التكافؤ يعني إن العمودين متطابقين صف صف.', 'The columns of ∼(P ⇒ Q) and P ∧ (∼Q) are the same, so ∼(P ⇒ Q) ≡ P ∧ (∼Q).'])),
     T('1b-6', 'من قسم `2.7`، ثلاث حروف', 'Use a truth table to determine whether S: ((P ⇒ Q) ∧ (Q ⇒ R)) ⇒ (P ⇒ R)\nis a tautology, a contradiction, or neither.',
       tt(['P', 'Q', 'R', 'P ⇒ Q', 'Q ⇒ R', '(P ⇒ Q) ∧ (Q ⇒ R)', 'P ⇒ R', 'S'], 'TTTTTTTT', 'TTFTFFFT', 'TFTFTFTT', 'TFFFTFFT', 'FTTTTTTT', 'FTFTFFTT', 'FFTTTTTT', 'FFFTTTTT'),
-      st(['ثلاث حروف تعطي `8` صفوف.', 'The last column is always T, so S is a tautology.']))]
+      st(['ثلاث حروف تعطي `8` صفوف.', 'The last column is always T, so S is a tautology.'])),
+    T('1b-7', 'نظرية ومثال `5` في سلايدات الفصل `2`: نفي `⇔`', 'Use a truth table to show that ∼(P ⇔ Q) ≡ S, where\nS: (P ∧ (∼Q)) ∨ (Q ∧ (∼P)).',
+      tt(['P', 'Q', 'P ⇔ Q', '∼(P ⇔ Q)', 'P ∧ (∼Q)', 'Q ∧ (∼P)', 'S'], 'TTTFFFF', 'TFFTTFT', 'FTFTFTT', 'FFTFFFF'),
+      st(['`P ⇔ Q` صح لما يتشابهون، فنفيها صح لما يختلفون.', 'The columns of ∼(P ⇔ Q) and S are the same, so ∼(P ⇔ Q) ≡ S.']))]
 },
 {
   id: '1c', q: 1, m: 2, ch: 'الفصل 2', name: 'نفي الأسوار', kind: 'انفِ جملة فيها `∀` و `∃`',
@@ -162,7 +170,11 @@ window.BANK = [
         ['النقطة الوحيدة المشتركة بين الثلاث.', '⋂ Sᵣ = {3}.'])),
     T('1d-7', 'بديل ميد `2`، السؤال `2`', 'For n ∈ N let Aₙ = (−1/n, 1/n). Determine ⋃ Aₙ and ⋂ Aₙ.',
       st(['تصغر، فالأولى هي الاتحاد. والقوس مفتوح، فـ `1` و`−1` برا.', 'A₁ = (−1, 1) contains every Aₙ, so ⋃ Aₙ = (−1, 1).'],
-        ['`0` داخل الكل حتى والقوس مفتوح، لأن `−1/n < 0 < 1/n`.', '0 ∈ Aₙ for every n. If x ≠ 0, then 1/n < |x| for n large enough, so x ∉ Aₙ. So ⋂ Aₙ = {0}.']))]
+        ['`0` داخل الكل حتى والقوس مفتوح، لأن `−1/n < 0 < 1/n`.', '0 ∈ Aₙ for every n. If x ≠ 0, then 1/n < |x| for n large enough, so x ∉ Aₙ. So ⋂ Aₙ = {0}.'])),
+    T('1d-8', 'مثال `16` و`17` في سلايدات الفصل `1`: مجموعات منتهية', 'For i ∈ {1, 2, …, 10} let Bᵢ = {i, i + 1}. Determine:\n(a) B₁ ∪ B₂ ∪ ⋯ ∪ B₅   (b) B₁ ∩ B₂ ∩ ⋯ ∩ B₁₀   (c) Bᵢ ∩ Bᵢ₊₁ for 1 ≤ i ≤ 9',
+      st(['اكتب أول ثلاث: `{1, 2}`، `{2, 3}`، `{3, 4}`.', '(a) B₁ ∪ B₂ ∪ ⋯ ∪ B₅ = {1, 2, 3, 4, 5, 6}.'],
+        ['مجموعتين ما بينهم مشترك تكفي.', '(b) B₁ ∩ B₂ ∩ ⋯ ∩ B₁₀ = ∅, since B₁ ∩ B₃ = {1, 2} ∩ {3, 4} = ∅.'],
+        [null, '(c) Bᵢ ∩ Bᵢ₊₁ = {i, i + 1} ∩ {i + 1, i + 2} = {i + 1}.']))]
 },
 /* ============================================================ Q2 */
 {
@@ -212,7 +224,13 @@ window.BANK = [
         [null, 'Since 3k + 5 ∈ Z, 3n + 7 is even.'])),
     T('2a-10', 'تمرين الخطة `3.16`', 'Let x ∈ Z. Prove that if 7x + 5 is odd, then x is even.',
       st(['اتجاه واحد مثل سؤاله في بديل الميد.', 'We use a proof by contrapositive. Assume that x is odd. Then x = 2k + 1 for some k ∈ Z.\nSo 7x + 5 = 14k + 12 = 2(7k + 6).'],
-        [null, 'Since 7k + 6 ∈ Z, 7x + 5 is even.']))]
+        [null, 'Since 7k + 6 ∈ Z, 7x + 5 is even.'])),
+    T('2a-11', 'نظرية في سلايدات الفصل `3`، واستعملها برهان `√2`', 'Let x ∈ Z. Prove that x² is even if and only if x is even.',
+      st([null, '(⇐) Assume that x is even. Then x = 2k for some k ∈ Z.\nSo x² = 4k² = 2(2k²). Since 2k² ∈ Z, x² is even.'],
+        ['عكس النقيض، لأن من `x² = 2k` ما نقدر نطلّع `x`.', '(⇒) We use a proof by contrapositive. Assume that x is odd. Then x = 2k + 1 for some k ∈ Z.\nSo x² = 4k² + 4k + 1 = 2(2k² + 2k) + 1. Since 2k² + 2k ∈ Z, x² is odd.'])),
+    T('2a-12', 'نظرية في سلايدات الفصل `3`', 'Let a, b ∈ Z. Prove that ab is even if and only if a is even or b is even.',
+      st(['واحد زوجي يكفي. والحالتين متشابهتين، فنكتب `without loss of generality`.', '(⇐) Assume that a is even or b is even. Without loss of generality, a is even. Then a = 2k for some k ∈ Z.\nSo ab = 2(kb). Since kb ∈ Z, ab is even.'],
+        ['نفي «أو» يصير «و»: الاثنين فرديين. وبحرفين، `k` و`m`.', '(⇒) We use a proof by contrapositive. Assume that a and b are odd. Then a = 2k + 1 and b = 2m + 1, where k, m ∈ Z.\nSo ab = 4km + 2k + 2m + 1 = 2(2km + k + m) + 1. Since 2km + k + m ∈ Z, ab is odd.']))]
 },
 {
   id: '2b', q: 2, m: 2, ch: 'الفصل 4', name: 'التطابق والقسمة', kind: 'برهان قصير في `mod n`',
@@ -255,7 +273,15 @@ window.BANK = [
     T('2b-7', 'مثال `3` في سلايدات الفصل `4`، وجا في ميد `2` لسنة `1447`', 'Let n ∈ Z. Prove that if 5 ∤ (n² + 4), then 5 ∤ (n − 1) and 5 ∤ (n + 1).',
       st(['عكس النقيض: نفي «ما يقسم وما يقسم» هو «يقسم أو يقسم». و«أو» تعني حالتين.', 'We use a proof by contrapositive. Assume that 5 | (n − 1) or 5 | (n + 1).'],
         [null, 'Case 1. 5 | (n − 1). Then n = 5a + 1 for some a ∈ Z.\nSo n² + 4 = 25a² + 10a + 5 = 5(5a² + 2a + 1), and 5 | (n² + 4).'],
-        [null, 'Case 2. 5 | (n + 1). Then n = 5b − 1 for some b ∈ Z.\nSo n² + 4 = 25b² − 10b + 5 = 5(5b² − 2b + 1), and 5 | (n² + 4).']))]
+        [null, 'Case 2. 5 | (n + 1). Then n = 5b − 1 for some b ∈ Z.\nSo n² + 4 = 25b² − 10b + 5 = 5(5b² − 2b + 1), and 5 | (n² + 4).'])),
+    T('2b-8', 'مثال `4` في سلايدات الفصل `4`، أربع حالات', 'Let x, y ∈ Z. Prove that 3 | xy if and only if 3 | x or 3 | y.',
+      st([null, '(⇐) Assume that 3 | x or 3 | y. Without loss of generality, 3 | x. Then x = 3z for some z ∈ Z.\nSo xy = 3(zy). Since zy ∈ Z, 3 | xy.'],
+        ['عكس النقيض. اللي ما يقبل القسمة على `3` باقيه `1` أو `2`، فتطلع أربع حالات.', '(⇒) We use a proof by contrapositive. Assume that 3 ∤ x and 3 ∤ y. There are four cases, where p, q ∈ Z.'],
+        [null, 'Case 1. x = 3p + 1 and y = 3q + 1. Then xy = 9pq + 3p + 3q + 1 = 3(3pq + p + q) + 1.'],
+        [null, 'Case 2. x = 3p + 1 and y = 3q + 2. Then xy = 9pq + 6p + 3q + 2 = 3(3pq + 2p + q) + 2.'],
+        [null, 'Case 3. x = 3p + 2 and y = 3q + 1. Then xy = 9pq + 3p + 6q + 2 = 3(3pq + p + 2q) + 2.'],
+        [null, 'Case 4. x = 3p + 2 and y = 3q + 2. Then xy = 9pq + 6p + 6q + 4 = 3(3pq + 2p + 2q + 1) + 1.'],
+        ['الباقي في الأربع `1` أو `2`، يعني مو صفر.', 'In every case, xy is 3 times an integer plus 1 or 2. So 3 ∤ xy.']))]
 },
 {
   id: '2c', q: 2, m: 2, ch: 'الفصل 5', name: 'البرهان بالتناقض', kind: 'أثبت بالتناقض', first: 1,
@@ -352,7 +378,13 @@ window.BANK = [
         [null, 'So n = 1 is a counterexample.'])),
     T('2d-7', 'مثال `5.5` في الكتاب، اللي قبل مثاله', 'Let n ∈ Z. Disprove: If n² + 3n is even, then n is odd.',
       st(['`n² + 3n` زوجي دايماً، فأي عدد زوجي يكسرها.', 'Let n = 2. Then n² + 3n = 4 + 6 = 10 is even, but n is not odd.'],
-        [null, 'So n = 2 is a counterexample, and the statement is false.']))]
+        [null, 'So n = 2 is a counterexample, and the statement is false.'])),
+    T('2d-8', 'مثال `1` في سلايدات الفصل `5`', 'Disprove: If x ∈ R, then (x² − 1)² > 0.',
+      st(['المربع يصير صفر لما اللي داخله صفر.', 'Let x = 1. Then (x² − 1)² = (1 − 1)² = 0, and 0 is not greater than 0.'],
+        [null, 'So x = 1 is a counterexample, and the statement is false.'])),
+    T('2d-9', 'مثال `2` في سلايدات الفصل `5`: المقام صفر', 'Disprove: If x ∈ Z, then (x² + x)/(x² − x) = (x + 1)/(x − 1).',
+      st(['اختصار `x` ما يصير إذا كانت صفر. جرّبها.', 'Let x = 0. Then x² − x = 0, so (x² + x)/(x² − x) is not defined. But (x + 1)/(x − 1) = 1/(−1) = −1.'],
+        [null, 'So x = 0 is a counterexample, and the statement is false.']))]
 },
 /* ============================================================ Q3 */
 {
@@ -489,7 +521,12 @@ window.BANK = [
         [null, 'Inductive step. Assume that 1 + 1/4 + ⋯ + 1/k² ≤ 2 − 1/k for some positive integer k.'],
         ['زد الحد الجديد على الطرفين. و`(k + 1)² > k(k + 1)`، فمقلوبه أصغر.', '1 + 1/4 + ⋯ + 1/k² + 1/(k + 1)² ≤ 2 − 1/k + 1/(k + 1)² < 2 − 1/k + 1/(k(k + 1)).'],
         ['لأن `1/(k(k + 1)) = 1/k − 1/(k + 1)`.', 'And 2 − 1/k + 1/(k(k + 1)) = 2 − 1/k + 1/k − 1/(k + 1) = 2 − 1/(k + 1).'],
-        [null, 'So the inequality holds for k + 1. By the Principle of Mathematical Induction, it holds for every positive integer n.']))]
+        [null, 'So the inequality holds for k + 1. By the Principle of Mathematical Induction, it holds for every positive integer n.'])),
+    T('3b-11', 'مثال `8` في سلايدات الفصل `6`، استقراء قوي', 'Use the Strong Principle of Mathematical Induction to prove that, for every integer n ≥ 8, there are nonnegative integers a and b such that n = 3a + 5b.',
+      st(['ثلاث أعداد أساس، لأن الخطوة ترجع ثلاثة لورا.', 'Base step. 8 = 3 · 1 + 5 · 1, 9 = 3 · 3 + 5 · 0 and 10 = 3 · 0 + 5 · 2.'],
+        ['الفرض القوي: كل عدد من `8` إلى `k` ينكتب كذا.', 'Inductive step. Let k ≥ 10, and assume that every integer i with 8 ≤ i ≤ k can be written as i = 3s + 5t, where s and t are nonnegative integers.'],
+        ['نرجع ثلاثة، فنوصل لعدد داخل الفرض. وبعدها نزيد `3` واحدة.', 'Since k ≥ 10, we have 8 ≤ k − 2 ≤ k. So k − 2 = 3a + 5b, where a and b are nonnegative integers.\nThen k + 1 = 3a + 5b + 3 = 3(a + 1) + 5b, and a + 1 and b are nonnegative integers.'],
+        [null, 'By the Strong Principle of Mathematical Induction, the statement is true for every integer n ≥ 8.']))]
 },
 /* ============================================================ Q4 */
 {
@@ -542,7 +579,15 @@ window.BANK = [
       st([null, 'Reflexive: let a ∈ Z. Then 3a + 4a = 7a and 7 | 7a, so a R a.'],
         [null, 'Symmetric: assume that a R b. Then 3a + 4b = 7k for some k ∈ Z.\nSo 3b + 4a = 7a + 7b − (3a + 4b) = 7(a + b − k). Since a + b − k ∈ Z, b R a.'],
         [null, 'Transitive: assume that a R b and b R c. Then 3a + 4b = 7k and 3b + 4c = 7ℓ, where k, ℓ ∈ Z.\nAdding, 3a + 7b + 4c = 7k + 7ℓ, so 3a + 4c = 7(k + ℓ − b). Since k + ℓ − b ∈ Z, a R c.'],
-        [null, '[2] = {x ∈ Z : 3x + 8 ≡ 0 (mod 7)}. Since 3x + 8 = 3(x − 2) + 14, this holds iff 7 | (x − 2).\nSo [2] = {7k + 2 : k ∈ Z}.']))]
+        [null, '[2] = {x ∈ Z : 3x + 8 ≡ 0 (mod 7)}. Since 3x + 8 = 3(x − 2) + 14, this holds iff 7 | (x − 2).\nSo [2] = {7k + 2 : k ∈ Z}.'])),
+    T('4a-8', 'نظرية في سلايدات الفصل `9`: التطابق نفسه', 'Let n ∈ Z with n ≥ 2. A relation R is defined on Z by a R b if a ≡ b (mod n).\nProve that R is an equivalence relation.',
+      st([null, 'Reflexive: let a ∈ Z. Then a − a = 0 = n · 0, so n | (a − a). So a R a.'],
+        ['اضرب في `−1`.', 'Symmetric: assume that a R b. Then a − b = nk for some k ∈ Z.\nSo b − a = n(−k). Since −k ∈ Z, n | (b − a), and b R a.'],
+        ['اجمع المعادلتين، فتروح `b`.', 'Transitive: assume that a R b and b R c. Then a − b = nk and b − c = nℓ, where k, ℓ ∈ Z.\nSo a − c = (a − b) + (b − c) = n(k + ℓ). Since k + ℓ ∈ Z, n | (a − c), and a R c.'],
+        [null, 'So R is an equivalence relation on Z.'])),
+    T('4a-9', 'مثال `3` في سلايدات الفصل `9`: كل عنصرين مرتبطين', 'Let S = {k√2 : k ∈ Z}. A relation R is defined on S by x R y if xy ∈ Z.\nProve that R is an equivalence relation.',
+      st(['خذ أي عنصرين واضربهم: `√2 · √2 = 2`.', 'Let x, y ∈ S. Then x = k√2 and y = ℓ√2, where k, ℓ ∈ Z. So xy = 2kℓ ∈ Z, and x R y.'],
+        ['كل زوج في العلاقة، فالثلاث خواص تطلع مرة وحدة.', 'So every two elements of S are related. Therefore, R is reflexive, symmetric and transitive, and R is an equivalence relation.']))]
 },
 {
   id: '4b', q: 4, m: 1.5, ch: 'الفصل 9', name: 'الحساب في `Zₙ`', kind: 'جمع وضرب، وهل فيه نظير؟',
@@ -609,7 +654,16 @@ window.BANK = [
     T('4c-5', 'خاصية وحدة بس', 'Give an example of a relation on {1, 2, 3} that is reflexive but neither symmetric nor transitive. Explain.',
       st([null, 'R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}.'],
         [null, 'Reflexive: (1, 1), (2, 2), (3, 3) ∈ R. Not symmetric: (1, 2) ∈ R, but (2, 1) ∉ R.'],
-        [null, 'Not transitive: (1, 2) ∈ R and (2, 3) ∈ R, but (1, 3) ∉ R.']))]
+        [null, 'Not transitive: (1, 2) ∈ R and (2, 3) ∈ R, but (1, 3) ∉ R.'])),
+    T('4c-6', 'مثال `1` في سلايدات الفصل `9`: يعطيك العلاقة ويسألك عن خواصها', 'Which of the properties reflexive, symmetric and transitive does each relation on S = {a, b, c} have? Explain.\nR₁ = {(a, b), (b, a), (c, a)}\nR₂ = {(a, a), (a, c), (b, b), (c, a), (c, c)}\nR₃ = {(a, a), (a, b), (b, b), (b, c), (a, c)}\nR₄ = {(a, a), (a, c), (c, a)}',
+      st(['لكل خاصية ناقصة اكتب الزوج اللي كسرها.', 'R₁: none. (a, a) ∉ R₁. (c, a) ∈ R₁, but (a, c) ∉ R₁. (a, b) ∈ R₁ and (b, a) ∈ R₁, but (a, a) ∉ R₁.'],
+        ['`a` و`c` مع بعض، و`b` لحاله: هذي علاقة تكافؤ.', 'R₂: all three. R₂ is the equivalence relation with the classes {a, c} and {b}.'],
+        ['شوف كل زوجين يتصلون: `(a, b)` و`(b, c)` يعطون `(a, c)`، وهي موجودة.', 'R₃: transitive only. (c, c) ∉ R₃. (a, b) ∈ R₃, but (b, a) ∉ R₃.'],
+        ['`c → a → c` تحتاج `(c, c)`.', 'R₄: symmetric only. (b, b) ∉ R₄. (c, a) ∈ R₄ and (a, c) ∈ R₄, but (c, c) ∉ R₄.'])),
+    T('4c-7', 'أول مثال في سلايدات الفصل `9`، قسم `9.1`: المجال والمدى والمعكوس', 'Let A = {x, y, z} and B = {1, 2}, and let R = {(x, 2), (y, 1), (y, 2)} be a relation from A to B.\nFind dom(R), range(R) and R⁻¹.',
+      st(['المجال: كل أول. والمدى: كل ثاني.', 'dom(R) = {x, y} and range(R) = {1, 2}.'],
+        ['`z` ما لها زوج، فما تدخل المجال.', 'z ∉ dom(R), since no pair in R has first coordinate z.'],
+        ['اقلب كل زوج.', 'R⁻¹ = {(2, x), (1, y), (2, y)}.']))]
 },
 /* ============================================================ Q5 */
 {
@@ -656,7 +710,10 @@ window.BANK = [
     T('5a-5', 'تمرين الخطة `10.30`، خطية', 'Let f : R → R be defined by f(x) = 7x − 2.\nProve that f is bijective and find its inverse.',
       st(['الخطية أسهل: ما فيه قيمة ممنوعة.', 'One-to-one: assume that f(a) = f(b). Then 7a − 2 = 7b − 2, so 7a = 7b. Hence a = b.'],
         [null, 'Onto: let y ∈ R. Choose x = (y + 2)/7 ∈ R. Then f(x) = 7 · (y + 2)/7 − 2 = y. So f is onto.'],
-        [null, 'So f is bijective, and f⁻¹ : R → R, f⁻¹(x) = (x + 2)/7.']))]
+        [null, 'So f is bijective, and f⁻¹ : R → R, f⁻¹(x) = (x + 2)/7.'])),
+    T('5a-6', 'مثال `7` في سلايدات الفصل `10`: لا متباينة ولا شاملة', 'Let f : R → R be defined by f(x) = x² − 3x − 2.\nIs f one-to-one? Is f onto? Explain.',
+      st(['عددين مختلفين بنفس الصورة يكفون. `x² − 3x = x(x − 3)` تصير صفر عند `0` و`3`.', 'f is not one-to-one, since f(0) = −2 and f(3) = 9 − 9 − 2 = −2, but 0 ≠ 3.'],
+        ['كمّل المربع عشان تعرف أصغر قيمة، واختر عدد تحتها.', 'For every x ∈ R, f(x) = (x − 3/2)² − 17/4 ≥ −17/4. So there is no x ∈ R with f(x) = −5, and f is not onto.']))]
 },
 {
   id: '5b', q: 5, m: 1.5, ch: 'الفصل 10', name: 'برهان على التركيب `g ∘ f`', kind: 'متباينة أو شاملة',
@@ -687,7 +744,11 @@ window.BANK = [
         [null, 'Then g ∘ f = {(1, 1)} is one-to-one, but g is not one-to-one, since g(1) = g(2) and 1 ≠ 2. So the statement is false.'])),
     T('5b-5', 'نفس المثال ينفي هذي', 'Disprove: Let f : A → B and g : B → C. If g ∘ f is onto, then f is onto.',
       st([null, 'Let A = {1}, B = {1, 2} and C = {1}. Define f(1) = 1 and g(1) = g(2) = 1.'],
-        ['`2` ما له أصل في `A`.', 'Then g ∘ f = {(1, 1)} is onto C, but f is not onto, since 2 ∈ B is not the image of any element of A. So the statement is false.']))]
+        ['`2` ما له أصل في `A`.', 'Then g ∘ f = {(1, 1)} is onto C, but f is not onto, since 2 ∈ B is not the image of any element of A. So the statement is false.'])),
+    T('5b-6', 'مثال `13` و`14` في سلايدات الفصل `10`: احسب التركيب', '(i) Let f = {(1, b), (2, d), (3, a), (4, a)} and g = {(a, u), (b, r), (c, r), (d, s)}. Find g ∘ f.\n(ii) Let f, g : R → R be defined by f(x) = x² and g(x) = sin x. Find g ∘ f and f ∘ g. Are they equal?',
+      st(['ابدأ من `f`: `1 → b → r`، وهكذا.', '(i) g ∘ f = {(1, r), (2, s), (3, u), (4, u)}.'],
+        ['اللي على اليمين يشتغل أول.', '(ii) (g ∘ f)(x) = g(x²) = sin(x²) and (f ∘ g)(x) = f(sin x) = (sin x)².'],
+        ['مثال واحد يكفي للنفي: `(sin √π)²` مو صفر.', 'No. For x = √π, (g ∘ f)(x) = sin π = 0, but (f ∘ g)(x) = (sin √π)² ≠ 0, since 0 < √π < π.']))]
 },
 {
   id: '5c', q: 5, m: 1, ch: 'الفصل 11', name: 'أثبت إنها `denumerable`', kind: 'ابنِ تقابل من `N`',
@@ -751,7 +812,14 @@ window.BANK = [
       tt(['Set', 'Type', 'Why'], ['P(∅)', 'finite', 'P(∅) = {∅}: 1 element'], ['primes', 'denumerable', 'infinite subset of N'], ['R × R', 'uncountable', 'contains a copy of R'], ['{x ∈ R : x² = 4}', 'finite', '{−2, 2}'], ['(0, 1) ∪ N', 'uncountable', 'contains (0, 1)'], ['Q × Q', 'denumerable', 'product of two denumerable sets'])),
     T('5d-4', 'نفس النوع، مع سؤال نهائي `1447`', '(i) Give an example of a denumerable set and an example of an uncountable set.\n(ii) Classify: C, P({a, b}), {n ∈ Z : n < 0}, (2, 5)',
       st([null, '(i) N is denumerable and R is uncountable.']),
-      tt(['Set', 'Type', 'Why'], ['C', 'uncountable', 'contains R'], ['P({a, b})', 'finite', '2² = 4 elements'], ['{n ∈ Z : n < 0}', 'denumerable', 'infinite subset of Z'], ['(2, 5)', 'uncountable', 'an open interval of R']))]
+      tt(['Set', 'Type', 'Why'], ['C', 'uncountable', 'contains R'], ['P({a, b})', 'finite', '2² = 4 elements'], ['{n ∈ Z : n < 0}', 'denumerable', 'infinite subset of Z'], ['(2, 5)', 'uncountable', 'an open interval of R'])),
+    T('5d-5', 'نتيجة في سلايدات الفصل `11`: برهان قصير', 'The open interval (0, 1) is uncountable. Use this to prove that R is uncountable.',
+      st(['نفرض العكس. `R` غير منتهية، فلو كانت معدودة تصير `denumerable`.', 'Assume, to the contrary, that R is countable. Since R is infinite, R is denumerable.'],
+        ['نظرية: كل مجموعة جزئية غير منتهية من `denumerable` تطلع `denumerable`.', 'Since (0, 1) is an infinite subset of R, and every infinite subset of a denumerable set is denumerable, (0, 1) is denumerable.'],
+        [null, 'This is a contradiction, since (0, 1) is uncountable. Therefore, R is uncountable.'])),
+    T('5d-6', 'مثال `6` في سلايدات الفصل `11`', 'Prove that |N| < |R|.',
+      st(['`|N| ≤ |R|` تجي من دالة متباينة.', 'Let f : N → R be defined by f(n) = n. Then f is one-to-one, so |N| ≤ |R|.'],
+        ['و`|N| ≠ |R|` لأن وحدة `denumerable` والثانية `uncountable`.', 'Since N is denumerable and R is uncountable, there is no bijective function from N to R. So |N| ≠ |R|. Therefore, |N| < |R|.']))]
 },
 /* ============================================================ Q6 */
 {
@@ -889,7 +957,8 @@ window.RELS = [
   ['لا', 'لا', 'لا', '{(1,2), (2,3)}', 'ناقص `(1,1)` و`(2,1)` و`(1,3)`']
 ];
 
-/* question types that are not in the final or in the make-up midterm, but are in the 1447 papers or the slides: a safety net */
+/* question types that are not in the final or in the make-up midterm: a safety net. First those of earlier papers (the 1447 papers and the
+   regular midterm), then those only in the slides (sl: 1). With them, every section of the plan has a question on this page */
 window.EXTRA = [
 {
   id: 'x10', name: 'نفس العبارة بثلاث طرق', m: '6', from: 'تمرين الخطة `5.36`، ومنه ميد `2`، السؤال `2`',
@@ -931,6 +1000,13 @@ window.EXTRA = [
     [null, '|P(B)| = 2⁴ = 16 and |A × B| = 5 · 4 = 20.'])]
 },
 {
+  id: 'x7', name: 'تساوي مجموعتين', m: '4', from: 'ميد `2` لسنة `1447`، ومثال `11` في سلايدات الفصل `4`',
+  why: 'جا في ميد `1447` وما استعمله في أوراقه الثلاث.',
+  q: 'For sets A, B and C, prove that A × (B ∪ C) = (A × B) ∪ (A × C).',
+  sol: [st(['احتواءين. نبدأ بزوج من اليسار.', '(⊆) Let (x, y) ∈ A × (B ∪ C). Then x ∈ A, and y ∈ B or y ∈ C.\nIf y ∈ B, then (x, y) ∈ A × B. If y ∈ C, then (x, y) ∈ A × C. So (x, y) ∈ (A × B) ∪ (A × C).'],
+    ['والعكس.', '(⊇) Let (x, y) ∈ (A × B) ∪ (A × C). Then (x, y) ∈ A × B or (x, y) ∈ A × C.\nIn both cases x ∈ A, and y ∈ B or y ∈ C, so y ∈ B ∪ C. So (x, y) ∈ A × (B ∪ C).'])]
+},
+{
   id: 'x6', name: 'صورة مجموعة ومعكوسها', m: '1', from: 'نهائي `1447`',
   why: 'ممكن تجي فقرة مع الدالة.',
   q: 'Let f : R → R be defined by f(x) = 2x. Find f({1, 2}) and f⁻¹({0}).\nLet g : R → R be defined by g(x) = x². Find g({−2, 1, 2}) and g⁻¹({4}).',
@@ -938,22 +1014,81 @@ window.EXTRA = [
     ['`−2` و`2` لهم نفس الصورة. والعكسية تجيب كل الأصول.', 'g({−2, 1, 2}) = {1, 4} and g⁻¹({4}) = {−2, 2}.'])]
 },
 {
-  id: 'x7', name: 'تساوي مجموعتين', m: '4', from: 'ميد `2` لسنة `1447`، قسم `4.6`',
-  why: 'جا في ميد `1447` وما استعمله في أوراقه الثلاث.',
-  q: 'For sets A, B and C, prove that A × (B ∪ C) = (A × B) ∪ (A × C).',
-  sol: [st(['احتواءين. نبدأ بزوج من اليسار.', '(⊆) Let (x, y) ∈ A × (B ∪ C). Then x ∈ A, and y ∈ B or y ∈ C.\nIf y ∈ B, then (x, y) ∈ A × B. If y ∈ C, then (x, y) ∈ A × C. So (x, y) ∈ (A × B) ∪ (A × C).'],
-    ['والعكس.', '(⊇) Let (x, y) ∈ (A × B) ∪ (A × C). Then (x, y) ∈ A × B or (x, y) ∈ A × C.\nIn both cases x ∈ A, and y ∈ B or y ∈ C, so y ∈ B ∪ C. So (x, y) ∈ A × (B ∪ C).'])]
+  id: 'x15', sl: 1, name: 'عمليات على الفترات', from: 'مثال `14` في سلايدات الفصل `1`، قسم `1.3`',
+  why: 'سؤال قصير من الفصل `1`، مثل اللي زادها في بديل الميد.',
+  q: 'Let A = {x ∈ R : |x| ≤ 3},\nB = {x ∈ R : |x| > 2} and\nC = {x ∈ R : |x − 1| ≤ 4}.\n(a) Express A, B and C using interval notation.\n(b) Determine A ∩ B, A − B, B ∩ C, B ∪ C, B − C and C − B.',
+  sol: [st(['`|x| ≤ 3` يعني `−3 ≤ x ≤ 3`. و`|x − 1| ≤ 4` يعني `−4 ≤ x − 1 ≤ 4`، فزد `1`.', '(a) A = [−3, 3], B = (−∞, −2) ∪ (2, ∞) and C = [−3, 5].'],
+    ['ارسم خط الأعداد وحط الثلاث تحت بعض. `−2` و`2` برا `B`، فالقوس عندهم مفتوح في `A ∩ B`، ومغلق في `A − B`.', '(b) A ∩ B = [−3, −2) ∪ (2, 3] and A − B = [−2, 2].'],
+    [null, 'B ∩ C = [−3, −2) ∪ (2, 5] and B ∪ C = R.'],
+    [null, 'B − C = (−∞, −3) ∪ (5, ∞) and C − B = [−2, 2].'])]
 },
 {
-  id: 'x8', name: 'انفِ وجود', m: '2', from: 'مثال `13` و`15` في سلايدات الفصل `5`',
+  id: 'x16', sl: 1, name: 'صح أو خطأ: ترتيب `∀` و`∃`', from: 'مثال `10` و`11` في سلايدات الفصل `2`، قسم `2.10`',
+  why: 'سؤال قصير من الفصل `2`، وتبديل الترتيب يقلب الجواب.',
+  q: 'Let S = {2, 3} and T = {3, 4}. True or False? Explain.\n(i) ∀x ∈ S, ∃y ∈ T, x + y is prime.\n(ii) ∃y ∈ T, ∀x ∈ S, x + y is prime.',
+  sol: [st(['هنا `y` تتغير مع `x`. فلكل `x` دوّر `y` تناسبها.', '(i) True. For x = 2, choose y = 3: 2 + 3 = 5 is prime. For x = 3, choose y = 4: 3 + 4 = 7 is prime.'],
+    ['وهنا نفس `y` لازم تنفع لكل `x`. فجرّب كل `y`، وكل وحدة تنكسر.', '(ii) False. For y = 3, take x = 3: 3 + 3 = 6 is not prime. For y = 4, take x = 2: 2 + 4 = 6 is not prime.'])]
+},
+{
+  id: 'x11', sl: 1, name: 'برهان `trivial` وبرهان `vacuous`', from: 'مثال `1` و`2` في سلايدات الفصل `3`، قسم `3.1`',
+  why: 'أول قسم في الفصل `3`، وبرهانه سطرين. ما جا في أي ورقة عندنا.',
+  q: 'Prove each statement. Is the proof trivial or vacuous?\n(i) Let x ∈ R. If x < 0, then x² + 1 > 0.\n(ii) Let x ∈ R. If x² − 2x + 2 ≤ 0, then x³ ≥ 8.',
+  sol: [st(['النتيجة صح دايماً، فما نحتاج الشرط: هذا `trivial`.', '(i) For every x ∈ R, x² ≥ 0, so x² + 1 ≥ 1 > 0. The conclusion is true for every x ∈ R, so the statement is true. This is a trivial proof.'],
+    ['الشرط ما يصير أبداً: هذا `vacuous`. كمّل المربع.', '(ii) For every x ∈ R, x² − 2x + 2 = (x − 1)² + 1 ≥ 1 > 0. So x² − 2x + 2 ≤ 0 is false for every x ∈ R, and the statement is true. This is a vacuous proof.'])]
+},
+{
+  id: 'x18', sl: 1, name: 'هل هي دالة؟ متباينة؟ شاملة؟', from: 'مثال `1` و`5` و`8` في سلايدات الفصل `10`، قسم `10.1` و`10.2`',
+  why: 'سؤال قصير من أول الفصل `10`، والدالة معطاة كأزواج.',
+  q: 'Let A = {1, 2, 3} and B = {w, x, y, z}. Which of these is a function from A to B? If it is, is it one-to-one? Is it onto? Explain.\nf₁ = {(1, y), (2, w), (3, y)}\nf₂ = {(1, x), (2, z), (3, y), (2, x)}\nf₃ = {(1, z), (3, x)}\nf₄ = {(1, x), (2, z), (3, w)}',
+  sol: [st(['كل عنصر في `A` له صورة وحدة: دالة. والصورة `y` تكررت.', 'f₁ is a function from A to B. It is not one-to-one, since f₁(1) = f₁(3) = y and 1 ≠ 3. It is not onto, since x is not the image of any element of A.'],
+    ['`2` لها صورتين.', 'f₂ is not a function, since (2, z) ∈ f₂ and (2, x) ∈ f₂.'],
+    ['`2` ما لها صورة.', 'f₃ is not a function from A to B, since 2 has no image.'],
+    ['ثلاث صور مختلفة، بس `B` فيها أربع عناصر.', 'f₄ is a function from A to B. It is one-to-one, since the images x, z and w are different. It is not onto, since y is not the image of any element of A.'])]
+},
+{
+  id: 'x13', sl: 1, name: 'فرق واتحاد مجموعتين', from: 'مثال `9` و`10` في سلايدات الفصل `4`، قسم `4.5`',
+  why: 'نفس طريقة الاحتواءين في سؤال تساوي مجموعتين، بس بدون أزواج.',
+  q: 'Let A and B be subsets of a universal set U, and let B̄ = U − B.\n(i) Prove that A − B = A ∩ B̄.\n(ii) Prove that A ∪ B = A if and only if B ⊆ A.',
+  sol: [st([null, '(i) Let x ∈ A − B. Then x ∈ A and x ∉ B, so x ∈ B̄. So x ∈ A ∩ B̄. Hence A − B ⊆ A ∩ B̄.\nLet y ∈ A ∩ B̄. Then y ∈ A and y ∈ B̄, so y ∉ B. So y ∈ A − B. Hence A ∩ B̄ ⊆ A − B. Therefore, A − B = A ∩ B̄.'],
+    ['العنصر من `B` يدخل الاتحاد، والاتحاد هو `A`.', '(ii) (⇒) Assume that A ∪ B = A. Let x ∈ B. Then x ∈ A ∪ B = A. So B ⊆ A.'],
+    ['`A ⊆ A ∪ B` دايماً، فالشغل كله في الاحتواء الثاني.', '(⇐) Assume that B ⊆ A. We always have A ⊆ A ∪ B. Let x ∈ A ∪ B. Then x ∈ A or x ∈ B. If x ∈ B, then x ∈ A, since B ⊆ A. In both cases x ∈ A, so A ∪ B ⊆ A. Therefore, A ∪ B = A.'])]
+},
+{
+  id: 'x12', sl: 1, name: 'حل معادلة: ضرب يساوي صفر', from: 'مثال `7` و`8` في سلايدات الفصل `4`، قسم `4.3`',
+  why: 'قسم الأعداد الحقيقية `4.3` في الخطة، وما جا منه شي.',
+  q: '(i) Let x, y ∈ R. Prove that if xy = 0, then x = 0 or y = 0.\n(ii) Let x ∈ R. Prove that if x³ − 7x² + 3x − 21 = 0, then x = 7.',
+  sol: [st(['«أو» في النتيجة: إذا `x = 0` خلصنا. إذا لا، نقسم عليها.', '(i) Assume that xy = 0. If x = 0, then the conclusion is true. If x ≠ 0, multiply both sides by 1/x. We obtain y = 0.\nSo x = 0 or y = 0.'],
+    ['حلّل بالتجميع: أول حدين مع بعض، وآخر حدين مع بعض.', '(ii) Assume that x³ − 7x² + 3x − 21 = 0. Since x³ − 7x² + 3x − 21 = x²(x − 7) + 3(x − 7) = (x² + 3)(x − 7), we have (x² + 3)(x − 7) = 0.'],
+    ['القوس الأول ما يصير صفر أبداً.', 'By (i), x² + 3 = 0 or x − 7 = 0. Since x² + 3 ≥ 3 > 0, we have x² + 3 ≠ 0. So x − 7 = 0, and x = 7.'])]
+},
+{
+  id: 'x8', sl: 1, name: 'انفِ وجود', from: 'مثال `13` و`14` في سلايدات الفصل `5`، قسم `5.5`',
   why: 'قسم `5.5` في الخطة، وما جا منه شي.',
-  q: 'Disprove: There exists an odd integer n such that n² + 2n + 3 is odd.',
-  sol: [st(['نفي «يوجد» يحتاج برهان للكل، مو مثال واحد.', 'We show that if n is an odd integer, then n² + 2n + 3 is even.'],
+  q: 'Disprove:\n(i) There exists an odd integer n such that n² + 2n + 3 is odd.\n(ii) There is a real number x such that x⁶ + 2x⁴ + x² + 2 = 0.',
+  sol: [st(['نفي «يوجد» يحتاج برهان للكل، مو مثال واحد.', '(i) We show that if n is an odd integer, then n² + 2n + 3 is even.'],
     [null, 'Let n = 2k + 1, where k ∈ Z. Then n² + 2n + 3 = 4k² + 4k + 1 + 4k + 2 + 3 = 4k² + 8k + 6 = 2(2k² + 4k + 3).'],
-    [null, 'Since 2k² + 4k + 3 ∈ Z, n² + 2n + 3 is even. So the statement is false.'])]
+    [null, 'Since 2k² + 4k + 3 ∈ Z, n² + 2n + 3 is even. So the statement is false.'],
+    ['الأس الزوجي ما يعطي سالب، والـ `2` ترفع المجموع فوق الصفر.', '(ii) Let x ∈ R. Then x⁶ ≥ 0, x⁴ ≥ 0 and x² ≥ 0, so x⁶ + 2x⁴ + x² + 2 ≥ 2 > 0. So x⁶ + 2x⁴ + x² + 2 ≠ 0 for every x ∈ R, and the statement is false.'])]
 },
 {
-  id: 'x9', name: '`(0, 1)` غير معدودة، وكانتور', m: '3', from: 'سلايدات الفصل `11`، قسم `11.3` و`11.4`',
+  id: 'x14', sl: 1, name: 'برهان وجود', from: 'مثال `9` و`11` و`12` في سلايدات الفصل `5`، قسم `5.4`',
+  why: 'قسم `5.4` في الخطة، وما جا منه شي. مثال واحد يثبت «يوجد».',
+  q: '(i) Prove that there exist real numbers a and b such that (a + b)² = a² + b².\n(ii) Prove that the equation x⁵ + 2x − 5 = 0 has a real number solution between x = 1 and x = 2.\n(iii) Prove that this solution is unique.',
+  sol: [st(['`2ab = 0`، فواحد منهم صفر.', '(i) Let a = 1 and b = 0. Then (a + b)² = 1 = 1 + 0 = a² + b².'],
+    ['سالبة عند `1` وموجبة عند `2` ومتصلة، فتمر على الصفر.', '(ii) Let f(x) = x⁵ + 2x − 5. Since f is a polynomial function, f is continuous on [1, 2]. Also, f(1) = 1 + 2 − 5 = −2 < 0 and f(2) = 32 + 4 − 5 = 31 > 0.\nBy the Intermediate Value Theorem, there is a number c between 1 and 2 such that f(c) = 0. So c is a solution.'],
+    ['الوحدانية: افرض حلّين مختلفين، ووصّل لتناقض.', '(iii) Assume, to the contrary, that there are two solutions a and b between 1 and 2 with a < b. Then a⁵ < b⁵ and 2a < 2b, so a⁵ + 2a − 5 < b⁵ + 2b − 5.\nBut both sides are 0. This is a contradiction. So the solution is unique.'])]
+},
+{
+  id: 'x17', sl: 1, name: 'نفس الحجم بنظرية `Schröder–Bernstein`', from: 'قسم `11.5` في الخطة: النظرية بدون برهانها',
+  why: 'النظرية مذكورة في الخطة برقم صفحتها. وتختصر عليك: بدل تقابل واحد صعب، دالتين متباينتين سهلة.',
+  q: 'Use the Schröder–Bernstein Theorem to prove that |(0, 1)| = |[0, 1]|.',
+  sol: [st(['الأولى جاهزة: كل عنصر يروح لنفسه.', 'Let f : (0, 1) → [0, 1] be defined by f(x) = x. Then f is one-to-one.'],
+    ['الثانية: صغّر الفترة وحطها جوا `(0, 1)`.', 'Let g : [0, 1] → (0, 1) be defined by g(x) = (x + 1)/3. If 0 ≤ x ≤ 1, then 1/3 ≤ g(x) ≤ 2/3, so g(x) ∈ (0, 1).'],
+    [null, 'If g(a) = g(b), then (a + 1)/3 = (b + 1)/3, so a = b. So g is one-to-one.'],
+    [null, 'By the Schröder–Bernstein Theorem, |(0, 1)| = |[0, 1]|.'])]
+},
+{
+  id: 'x9', sl: 1, name: '`(0, 1)` غير معدودة، وكانتور', m: '3', from: 'سلايدات الفصل `11`، قسم `11.3` و`11.4`',
   why: 'براهين طويلة، وهو يميل للقصير. خلها آخر شي.',
   q: '(i) Prove that the open interval (0, 1) is uncountable.\n(ii) Prove that |A| < |P(A)| for every set A.',
   sol: [st(['نفرض إن فيه قائمة كاملة، ونبني عدد مو فيها.', '(i) Assume, to the contrary, that (0, 1) is countable. Since it is infinite, it is denumerable, so (0, 1) = {a₁, a₂, a₃, …}.\nWrite aₙ = 0.aₙ₁aₙ₂aₙ₃…, where no expansion ends in all 9s.'],
@@ -1025,7 +1160,7 @@ window.FORM2 = [
   [1, 'ii', 4, ['p-1', 'p-2']],
   [2, '', 3, ['1d-5', '1d-2', '1d-3', '1d-4', '1d-1']],
   [3, '', 2, ['t-1', 't-2', 't-4']],
-  [4, 'i', 3, ['2a-7', '2a-10', '2a-9', '2a-6', '2a-8']],
+  [4, 'i', 3, ['2a-7', '2a-10', '2a-11', '2a-9', '2a-6', '2a-8']],
   [4, 'ii', 3, ['2c-1', '2c-8', '2c-7']],
   [4, 'iii', 2, ['1c-7', '1c-6', '1c-4', '1c-5']],
   [5, '', 3, ['3a-1', '3a-8', '3a-2', '3b-1', '3b-2', '3b-4', '3b-7']],
@@ -1034,7 +1169,7 @@ window.FORM2 = [
   [7, 'i', 3, ['5a-1', '5a-2', '5a-3', '5a-4']],
   [7, 'ii', 2, ['5b-1', '5b-2', '5b-3']],
   [8, 'a', 1.5, ['5c-1', '5c-2', '5c-3', '5c-4']],
-  [8, 'b', 1.5, ['5d-1', '5d-2', '5d-3', '5d-4']],
+  [8, 'b', 1.5, ['5d-1', '5d-2', '5d-3', '5d-4', '5d-5']],
   [9, '', 4, ['6-1', '6-2', '6-3', '6-4']]
 ];
 }

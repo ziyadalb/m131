@@ -232,7 +232,9 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; cha
     ok(await p.$$eval('.bars', l => l.length === 3 && l.every(u => { const v = [...u.querySelectorAll('.bv')].map(x => +x.textContent); return [40, 25].includes(v.reduce((a, x) => a + x, 0)); })), 'the bars of each paper add up');
     await go(p, 'train');
     ok((await p.$$('.list li')).length === 20 && (await p.$$('.list li.ok')).length === 18, 'the training list shows 18 mastered slots and the two others');
-    for (const x of [X[0], X[4]]) {
+    ok(await p.$$eval('#extra details, #slides details', l => l.map(d => d.id.slice(2)).join()) === X.map(x => x.id).join(), 'the extra types: every one, those of earlier papers first');
+    ok((await p.$$('#extra details')).length === X.filter(x => !x.sl).length && (await p.$$('#slides details')).length === X.filter(x => x.sl).length, 'the two groups of extra types');
+    for (const x of [X[0], X[4], X.find(x => x.sl)]) {
       await go(p, x.id);
       ok(await p.$eval('#d-' + x.id, d => d.open && Math.abs(d.getBoundingClientRect().top - 72) < 400 && !d.querySelector('.ans')), `#${x.id} opens its extra type`);
     }

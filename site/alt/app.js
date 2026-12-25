@@ -63,7 +63,7 @@ function enLine(s) {
     if (!w || (w === 'a' ? !(OP.test(a) || OP.test(z)) : w !== '(mod' && WORD.test(w))) { end(); out.push({ w, h: esc(w) }); return; }
     run.push(w);
     d = deep(d, w);
-    if (!d && w !== ':' && /[.,;:?!]$/.test(w) && !(/^[a-z],$/i.test(w) && /^[a-z],?$/i.test(z))) end();
+    if (!d && w !== ':' && /[.,;:?!]$/.test(w) && !(/^[a-z],?$/i.test(z) && run.every(u => /^[a-z],$/i.test(u)))) end();   // "x, y ∈ S" is one formula
   });
   end();
   return out.reduce((L, x, i) => {
@@ -189,7 +189,7 @@ function home() {
         <li>${ar('**ترتيب ودرجات ثانية.** بديل الميد ما مشى على ترتيب العادي. فاحفظ نوع السؤال، مو رقمه.')}</li>
         <li>${ar('**أسئلة قصيرة من الفصل `1`.** بديل الميد جاب نوعين ما كانت في العادي ولا في النهائي:')} <a href="#r-p">مجموعة القوى والضرب</a>، و<a href="#r-t">التجزئة</a>.</li>
         <li>${ar('**النهايات، قسم `14.3`.** كانت `5` درجات في نهائي `1447`، وهي في الخطة، وما جابها للحين. إذا بقي لك وقت بعد الخانات افتح:')} <a href="#x4">سؤال نهايات محلول</a></li>
-        <li>${ar('**نوع من أوراق `1447` ما استعمله:** برهان بالحالات، أو تقييم برهان. محلولة في قسم «احتياط» آخر صفحة «تدرّب».')}</li>
+        <li>${ar('**نوع من السلايدات أو من أوراق `1447` ما استعمله:** مثل برهان بالحالات أو تقييم برهان. كلها محلولة في «احتياط»، آخر صفحة «تدرّب».')}</li>
       </ul>
       <p class="small">${ar('هذا توقع مبني على ثلاث أوراق، والقرار عند الدكتور. نصوص تمارين الكتاب للفصول `1` إلى `4` والفصل `15` مو كلها عندي، فاللي كتبت جنبه «من ذاكرتي» قارنه بكتابك.')}</p>
     </section>
@@ -232,6 +232,7 @@ function prof() {
         <li>${ar('**اللي دخّله:** `16` درجة قصيرة من الفصل `1` و`2`: أمثلة مجموعات، واتحاد وتقاطع، ونفي.')}</li>
       </ul>
       <p>${ar('**وأهم شي:** البديل سبق النهائي، و`19` من درجاته الـ `25` على أنواع رجعت في النهائي.')}</p>
+      <p class="small">${ar('ورقة البديل مطبوعة على نفس قالب ميد `2`: نفس الترويسة ونفس المربع. فاعتبرتها من نفس الدكتور.')}</p>
     </section>
     <section><h2>الأنواع اللي يرجع لها</h2>
       <p>${ar('أول ثلاث جات في أوراقه كلها. اضغط النوع وتدرب عليه.')}</p>${chain()}
@@ -274,6 +275,7 @@ function rowOf(id) {
   return `<li class="${ok ? 'ok' : ''}"><a href="#r-${id}"><span class="fm">${n(s.m)}</span><span><b>${ar(s.name)}</b><small>${ar(`${place(s)} · ${s.kind}`)}</small></span>
     <span class="pg">${ok ? '✓' : n(k + '/2')}</span></a></li>`;
 }
+const extra = (x, one) => `<details${S.sh[x.id] || x.id === one ? ' open' : ''} id="d-${x.id}"><summary><span>${ar(x.name)}${S.g[x.id] === 1 ? ' <span class="okm">✓</span>' : ''}</span></summary><p class="small">${ar(x.why)}</p>${card(x)}</details>`;
 function train(one) {
   return `<div class="wrap">
     <h1>تدرّب خانة خانة</h1>
@@ -281,16 +283,16 @@ function train(one) {
     <section><h2>${ar('ابدأ بهذي: `22` درجة')}</h2><ol class="list">${FIRST.map(rowOf).join('')}</ol></section>
     <section><h2>${ar('وبعدها: `18` درجة')}</h2><ol class="list">${REST.map(rowOf).join('')}</ol></section>
     <section><h2>جابها في بديل الميد بس</h2><p>${ar('ما كانت في النهائي، بس هو كتبها. وهي قصيرة، فلا تتركها.')}</p><ol class="list">${MORE.map(s => rowOf(s.id)).join('')}</ol></section>
-    <section id="extra"><h2>احتياط: أنواع ما جات في النهائي</h2>
-      <p>${ar('بعد ما تخلص كل اللي فوق. مرتبة: القصير اللي تكرر أول، والبراهين الطويلة آخر شي.')}</p>
-      ${X.map(x => `<details${S.sh[x.id] || x.id === one ? ' open' : ''} id="d-${x.id}"><summary><span>${ar(x.name)}${S.g[x.id] === 1 ? ' <span class="okm">✓</span>' : ''}</span></summary><p class="small">${ar(x.why)}</p>${card(x)}</details>`).join('')}
-    </section>
+    <section id="extra"><h2>${ar('احتياط: جات في أوراق `1447` أو في الميد')}</h2>
+      <p>${ar('بعد ما تخلص كل اللي فوق.')}</p>${X.filter(x => !x.sl).map(x => extra(x, one)).join('')}</section>
+    <section id="slides"><h2>احتياط: في السلايدات، وما جابها للحين</h2>
+      <p>${ar('بديل الميد أخذ `23` من `25` درجة من أمثلة السلايدات. هذي أنواع أمثلة ما استعملها، القصيرة أول.')}</p>${X.filter(x => x.sl).map(x => extra(x, one)).join('')}</section>
   </div>`;
 }
 function slot(id) {
   const s = SLOT[id], at = ORDER.indexOf(id), nx = SLOT[ORDER[at + 1]], pv = SLOT[ORDER[at - 1]];
   /* after the two closest guesses: questions with a source first, variations written here last */
-  const real = t => (/تمرين|مثال|ميد|نهائي|نظرية/.test(t.src) ? 0 : 1);
+  const real = t => (/تمرين|مثال|ميد|نهائي|نظرية|نتيجة/.test(t.src) ? 0 : 1);
   const near = s.tw.filter(t => t.top), more = s.tw.filter(t => !t.top).sort((p, q) => real(p) - real(q));
   const openMore = more.some(t => S.sh[t.id] || S.g[t.id] != null) || near.every(t => S.g[t.id] === 1);
   return `<div class="wrap">
